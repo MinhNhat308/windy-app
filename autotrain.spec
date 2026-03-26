@@ -4,7 +4,7 @@ block_cipher = None
 
 dataAdd=[('./img','img')]
 a = Analysis(['autoTrain.py'],
-             pathex=['E:\\programming_project\\VPT Project'],
+             pathex=[],
              binaries=[],
              datas=dataAdd,
              hiddenimports=[],

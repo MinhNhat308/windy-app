@@ -1,4 +1,4 @@
-Windy - VPT App v1.0.1
-- Add GitHub Actions Windows release pipeline
-- Add one-click launcher: Run Windy - VPT App.bat
-- Improve CI compatibility for PyInstaller spec files
+Windy - VPT App v1.0.2
+- Pack autoKs, autotrain, auto_thai_co, resetAuto as bundled EXE tools
+- Main app now prioritizes bundled EXE and avoids BAT/PY dependency in packaged mode
+- Improve build portability for additional PyInstaller spec files

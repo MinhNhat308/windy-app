@@ -29,6 +29,8 @@ if exist release rmdir /s /q release
 
 echo [4/6] Building executables with PyInstaller specs...
 %PY_CMD% -m PyInstaller --noconfirm mainFile.spec || goto :fail
+%PY_CMD% -m PyInstaller --noconfirm autoKs.spec || goto :fail
+%PY_CMD% -m PyInstaller --noconfirm autotrain.spec || goto :fail
 %PY_CMD% -m PyInstaller --noconfirm auto_thai_co.spec || goto :fail
 %PY_CMD% -m PyInstaller --noconfirm resetAuto.spec || goto :fail
 
@@ -36,8 +38,10 @@ echo [5/6] Collecting release bundle...
 mkdir release
 if exist "dist\Windy - VPT App" xcopy /e /i /y "dist\Windy - VPT App" "release\Windy - VPT App\" >nul
 if not exist "release\Windy - VPT App" if exist "dist\VPT All in One" xcopy /e /i /y "dist\VPT All in One" "release\Windy - VPT App\" >nul
-if exist "dist\auto_thai_co" xcopy /e /i /y "dist\auto_thai_co" "release\auto_thai_co\" >nul
-if exist "dist\resetAuto" xcopy /e /i /y "dist\resetAuto" "release\resetAuto\" >nul
+if exist "dist\autoKs" xcopy /e /i /y "dist\autoKs" "release\Windy - VPT App\autoKs\" >nul
+if exist "dist\autotrain" xcopy /e /i /y "dist\autotrain" "release\Windy - VPT App\autotrain\" >nul
+if exist "dist\auto_thai_co" xcopy /e /i /y "dist\auto_thai_co" "release\Windy - VPT App\auto_thai_co\" >nul
+if exist "dist\resetAuto" xcopy /e /i /y "dist\resetAuto" "release\Windy - VPT App\resetAuto\" >nul
 
 echo [INFO] Creating one-click launcher...
 (
@@ -72,8 +76,6 @@ echo.
 echo Build finished successfully.
 echo Output folders:
 echo   - release\Windy - VPT App
-echo   - release\auto_thai_co
-echo   - release\resetAuto
 echo One-click launcher:
 echo   - release\Run Windy - VPT App.bat
 echo Zip package:

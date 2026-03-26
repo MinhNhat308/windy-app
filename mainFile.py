@@ -199,16 +199,16 @@ class mainMenuUI(QMainWindow, mainMenu.Ui_mainWindow):
         return super().eventFilter(watched, event)
 
     def moAutoKs(self):
-        self.launchAutoTool('autoKs.exe', 'autoKs.py', 'autoKs.bat')
+        self.launchAutoTool('autoKs.exe', 'autoKs.py', 'autoKs.bat', 'autoKs')
 
     def moAutoThaiCo(self):
-        self.launchAutoTool('auto_thai_co.exe', 'auto_thai_co.py', 'auto_thai_co.bat')
+        self.launchAutoTool('auto_thai_co.exe', 'auto_thai_co.py', 'auto_thai_co.bat', 'auto_thai_co')
 
     def moAutoTrain(self):
-        self.launchAutoTool('autoTrain.exe', 'autoTrain.py', 'autotrain.bat')
+        self.launchAutoTool('autotrain.exe', 'autoTrain.py', 'autotrain.bat', 'autotrain')
 
     def moResetAuto(self):
-        self.launchAutoTool('resetAuto.exe', 'resetAuto.py', 'resetAuto.bat')
+        self.launchAutoTool('resetAuto.exe', 'resetAuto.py', 'resetAuto.bat', 'resetAuto')
 
     def getAppRootDir(self):
         if getattr(sys, 'frozen', False):
@@ -354,19 +354,34 @@ class mainMenuUI(QMainWindow, mainMenu.Ui_mainWindow):
         subprocess.Popen(['cmd', '/c', bat_path], cwd=root_dir, creationflags=getattr(subprocess, 'CREATE_NEW_CONSOLE', 0))
         QApplication.instance().quit()
 
-    def launchAutoTool(self, exe_name, py_name, bat_name):
-        root_dir = os.path.dirname(os.path.abspath(__file__))
-        exe_path = os.path.join(root_dir, exe_name)
+    def launchAutoTool(self, exe_name, py_name, bat_name, folder_name=''):
+        root_dir = self.getAppRootDir()
+
+        exe_candidates = [os.path.join(root_dir, exe_name)]
+        if folder_name != '':
+            exe_candidates.append(os.path.join(root_dir, folder_name, exe_name))
+
         bat_path = os.path.join(root_dir, bat_name)
         py_path = os.path.join(root_dir, py_name)
 
         try:
-            if os.path.exists(exe_path):
+            for exe_path in exe_candidates:
+                if not os.path.exists(exe_path):
+                    continue
                 try:
                     subprocess.Popen(exe_path, shell=False, cwd=root_dir)
                     return
                 except Exception as e:
                     print(f'[ERROR exe] {e}')
+
+            if getattr(sys, 'frozen', False):
+                error_msg = (
+                    'Ban dong goi dang thieu file tool EXE:\n'
+                    f'- {exe_name}\n\n'
+                    'Hay build lai release de dong goi day du tool phu.'
+                )
+                QMessageBox.warning(self, 'Khong mo duoc tool', error_msg)
+                return
 
             if os.path.exists(bat_path):
                 try:
