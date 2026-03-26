@@ -20,8 +20,8 @@ echo [2/6] Installing/refreshing dependencies...
 %PY_CMD% -m pip install --upgrade pip || goto :fail
 %PY_CMD% -m pip install --upgrade setuptools wheel || goto :fail
 %PY_CMD% -m pip install --upgrade pyinstaller pyinstaller-hooks-contrib || goto :fail
-echo [INFO] Skip full requirements.txt because it contains legacy pins incompatible with Python 3.11.
-echo [INFO] Using currently installed runtime packages + PyInstaller for packaging.
+%PY_CMD% -m pip install --upgrade PyQt5 pywin32 opencv-python numpy Pillow pytesseract openpyxl et-xmlfile PyAutoGUI pyodbc python-dotenv future click colorama pytz || goto :fail
+%PY_CMD% -c "import openpyxl; print(openpyxl.__version__)" || goto :fail
 
 echo [3/6] Cleaning previous build artifacts...
 if exist build rmdir /s /q build

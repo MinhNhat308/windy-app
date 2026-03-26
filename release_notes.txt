@@ -1,4 +1,4 @@
-Windy - VPT App v1.0.2
-- Pack autoKs, autotrain, auto_thai_co, resetAuto as bundled EXE tools
-- Main app now prioritizes bundled EXE and avoids BAT/PY dependency in packaged mode
-- Improve build portability for additional PyInstaller spec files
+Windy - VPT App v1.0.3
+- Fix packaged app crash: ModuleNotFoundError: openpyxl
+- Build script now installs runtime dependencies before PyInstaller
+- Force include openpyxl and et_xmlfile in main app spec
