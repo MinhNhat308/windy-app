@@ -1,0 +1,55 @@
+{
+  "enabled": true,
+  "map_button_image": "./img/image.png",
+  "click_interval_seconds": 9.0,
+  "always_patrol": true,
+  "map_trigger_mode": "always",
+  "map_coord_max": {
+    "x": 200,
+    "y": 200
+  },
+  "map_click_area_ratio": {
+    "x_min": 0.16,
+    "x_max": 0.86,
+    "y_min": 0.14,
+    "y_max": 0.82
+  },
+  "target_range_ratio": {
+    "x_min": 100,
+    "x_max": 170,
+    "y_min": 100,
+    "y_max": 170
+  },
+  "map_route_points_ratio": [
+    {
+      "x": 0.462857,
+      "y": 0.327988
+    },
+    {
+      "x": 0.507619,
+      "y": 0.300292
+    },
+    {
+      "x": 0.56381,
+      "y": 0.325073
+    },
+    {
+      "x": 0.510476,
+      "y": 0.367347
+    }
+  ],
+  "macro_mode": "circle",
+  "macro_center_ratio": {
+    "x": 0.46,
+    "y": 0.56414
+  },
+  "macro_point_a_ratio": {
+    "x": 0.330476,
+    "y": 0.465015
+  },
+  "macro_point_b_ratio": {
+    "x": 0.660952,
+    "y": 0.813411
+  },
+  "macro_circle_radius_px": 120
+}

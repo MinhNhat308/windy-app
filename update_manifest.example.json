@@ -1,0 +1,7 @@
+{
+  "version": "1.0.1",
+  "package_url": "https://your-domain.com/Windy-VPT-Release.zip",
+  "entry_folder": "Windy - VPT App",
+  "entry_exe": "Windy - VPT App.exe",
+  "notes": "Fix auto toggle timing and improve stability"
+}

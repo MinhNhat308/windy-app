@@ -1,0 +1,4 @@
+Windy - VPT App v1.0.1
+- Add GitHub Actions Windows release pipeline
+- Add one-click launcher: Run Windy - VPT App.bat
+- Improve CI compatibility for PyInstaller spec files

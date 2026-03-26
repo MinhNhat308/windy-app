@@ -1,0 +1,985 @@
+[2026-03-26 01:53:29] auto_train_start
+[2026-03-26 01:53:29] train_setup hwnd=1705672 mode=chat_mat p1=(159, 593) p2=(157, 606) distance=13.15
+[2026-03-26 01:53:29] warn_points_too_close hwnd=1705672 distance=13.15 (looks like straight movement)
+[2026-03-26 01:53:29] move_click hwnd=1705672 step=1 target=p1 point=(159, 593)
+[2026-03-26 01:53:31] move_click hwnd=1705672 step=2 target=p2 point=(157, 606)
+[2026-03-26 01:53:32] move_click hwnd=1705672 step=3 target=p1 point=(159, 593)
+[2026-03-26 01:53:34] move_click hwnd=1705672 step=4 target=p2 point=(157, 606)
+[2026-03-26 01:53:35] move_click hwnd=1705672 step=5 target=p1 point=(159, 593)
+[2026-03-26 01:53:37] move_click hwnd=1705672 step=6 target=p2 point=(157, 606)
+[2026-03-26 01:53:38] move_click hwnd=1705672 step=7 target=p1 point=(159, 593)
+[2026-03-26 01:53:40] move_click hwnd=1705672 step=8 target=p2 point=(157, 606)
+[2026-03-26 01:53:41] move_click hwnd=1705672 step=9 target=p1 point=(159, 593)
+[2026-03-26 01:53:43] move_click hwnd=1705672 step=10 target=p2 point=(157, 606)
+[2026-03-26 01:53:44] move_click hwnd=1705672 step=11 target=p1 point=(159, 593)
+[2026-03-26 01:53:46] move_click hwnd=1705672 step=12 target=p2 point=(157, 606)
+[2026-03-26 01:53:48] move_click hwnd=1705672 step=13 target=p1 point=(159, 593)
+[2026-03-26 01:53:49] move_click hwnd=1705672 step=14 target=p2 point=(157, 606)
+[2026-03-26 01:53:51] move_click hwnd=1705672 step=15 target=p1 point=(159, 593)
+[2026-03-26 01:53:52] move_click hwnd=1705672 step=16 target=p2 point=(157, 606)
+[2026-03-26 01:53:54] move_click hwnd=1705672 step=17 target=p1 point=(159, 593)
+[2026-03-26 01:53:55] move_click hwnd=1705672 step=18 target=p2 point=(157, 606)
+[2026-03-26 01:53:57] move_click hwnd=1705672 step=19 target=p1 point=(159, 593)
+[2026-03-26 01:53:58] move_click hwnd=1705672 step=20 target=p2 point=(157, 606)
+[2026-03-26 01:54:00] move_click hwnd=1705672 step=21 target=p1 point=(159, 593)
+[2026-03-26 01:54:01] move_click hwnd=1705672 step=22 target=p2 point=(157, 606)
+[2026-03-26 01:54:03] move_click hwnd=1705672 step=23 target=p1 point=(159, 593)
+[2026-03-26 01:54:04] move_click hwnd=1705672 step=24 target=p2 point=(157, 606)
+[2026-03-26 01:54:06] move_click hwnd=1705672 step=25 target=p1 point=(159, 593)
+[2026-03-26 01:54:08] move_click hwnd=1705672 step=26 target=p2 point=(157, 606)
+[2026-03-26 01:54:09] move_click hwnd=1705672 step=27 target=p1 point=(159, 593)
+[2026-03-26 01:54:11] move_click hwnd=1705672 step=28 target=p2 point=(157, 606)
+[2026-03-26 01:54:12] move_click hwnd=1705672 step=29 target=p1 point=(159, 593)
+[2026-03-26 01:54:14] move_click hwnd=1705672 step=30 target=p2 point=(157, 606)
+[2026-03-26 01:54:15] move_click hwnd=1705672 step=31 target=p1 point=(159, 593)
+[2026-03-26 01:54:17] move_click hwnd=1705672 step=32 target=p2 point=(157, 606)
+[2026-03-26 01:54:18] move_click hwnd=1705672 step=33 target=p1 point=(159, 593)
+[2026-03-26 01:54:20] move_click hwnd=1705672 step=34 target=p2 point=(157, 606)
+[2026-03-26 01:54:21] move_click hwnd=1705672 step=35 target=p1 point=(159, 593)
+[2026-03-26 01:54:23] move_click hwnd=1705672 step=36 target=p2 point=(157, 606)
+[2026-03-26 01:54:24] move_click hwnd=1705672 step=37 target=p1 point=(159, 593)
+[2026-03-26 01:54:26] move_click hwnd=1705672 step=38 target=p2 point=(157, 606)
+[2026-03-26 01:54:28] move_click hwnd=1705672 step=39 target=p1 point=(159, 593)
+[2026-03-26 01:54:29] move_click hwnd=1705672 step=40 target=p2 point=(157, 606)
+[2026-03-26 01:54:31] move_click hwnd=1705672 step=41 target=p1 point=(159, 593)
+[2026-03-26 01:54:32] move_click hwnd=1705672 step=42 target=p2 point=(157, 606)
+[2026-03-26 01:54:34] move_click hwnd=1705672 step=43 target=p1 point=(159, 593)
+[2026-03-26 01:54:35] move_click hwnd=1705672 step=44 target=p2 point=(157, 606)
+[2026-03-26 01:54:37] move_click hwnd=1705672 step=45 target=p1 point=(159, 593)
+[2026-03-26 01:54:38] move_click hwnd=1705672 step=46 target=p2 point=(157, 606)
+[2026-03-26 01:54:40] move_click hwnd=1705672 step=47 target=p1 point=(159, 593)
+[2026-03-26 01:54:41] move_click hwnd=1705672 step=48 target=p2 point=(157, 606)
+[2026-03-26 01:54:43] move_click hwnd=1705672 step=49 target=p1 point=(159, 593)
+[2026-03-26 01:54:45] move_click hwnd=1705672 step=50 target=p2 point=(157, 606)
+[2026-03-26 01:54:46] move_click hwnd=1705672 step=51 target=p1 point=(159, 593)
+[2026-03-26 01:54:48] move_click hwnd=1705672 step=52 target=p2 point=(157, 606)
+[2026-03-26 01:54:49] move_click hwnd=1705672 step=53 target=p1 point=(159, 593)
+[2026-03-26 01:54:51] move_click hwnd=1705672 step=54 target=p2 point=(157, 606)
+[2026-03-26 01:54:52] move_click hwnd=1705672 step=55 target=p1 point=(159, 593)
+[2026-03-26 01:54:54] move_click hwnd=1705672 step=56 target=p2 point=(157, 606)
+[2026-03-26 01:54:55] move_click hwnd=1705672 step=57 target=p1 point=(159, 593)
+[2026-03-26 01:54:57] move_click hwnd=1705672 step=58 target=p2 point=(157, 606)
+[2026-03-26 01:54:58] move_click hwnd=1705672 step=59 target=p1 point=(159, 593)
+[2026-03-26 01:55:00] move_click hwnd=1705672 step=60 target=p2 point=(157, 606)
+[2026-03-26 01:55:01] move_click hwnd=1705672 step=61 target=p1 point=(159, 593)
+[2026-03-26 01:55:03] move_click hwnd=1705672 step=62 target=p2 point=(157, 606)
+[2026-03-26 01:55:04] move_click hwnd=1705672 step=63 target=p1 point=(159, 593)
+[2026-03-26 01:55:06] move_click hwnd=1705672 step=64 target=p2 point=(157, 606)
+[2026-03-26 01:55:08] move_click hwnd=1705672 step=65 target=p1 point=(159, 593)
+[2026-03-26 01:55:09] move_click hwnd=1705672 step=66 target=p2 point=(157, 606)
+[2026-03-26 01:55:11] move_click hwnd=1705672 step=67 target=p1 point=(159, 593)
+[2026-03-26 01:55:12] move_click hwnd=1705672 step=68 target=p2 point=(157, 606)
+[2026-03-26 01:55:14] move_click hwnd=1705672 step=69 target=p1 point=(159, 593)
+[2026-03-26 01:55:15] move_click hwnd=1705672 step=70 target=p2 point=(157, 606)
+[2026-03-26 01:55:17] move_click hwnd=1705672 step=71 target=p1 point=(159, 593)
+[2026-03-26 01:55:18] move_click hwnd=1705672 step=72 target=p2 point=(157, 606)
+[2026-03-26 01:55:20] move_click hwnd=1705672 step=73 target=p1 point=(159, 593)
+[2026-03-26 01:55:21] move_click hwnd=1705672 step=74 target=p2 point=(157, 606)
+[2026-03-26 01:55:23] move_click hwnd=1705672 step=75 target=p1 point=(159, 593)
+[2026-03-26 01:55:25] move_click hwnd=1705672 step=76 target=p2 point=(157, 606)
+[2026-03-26 01:55:26] move_click hwnd=1705672 step=77 target=p1 point=(159, 593)
+[2026-03-26 01:55:28] move_click hwnd=1705672 step=78 target=p2 point=(157, 606)
+[2026-03-26 01:55:29] move_click hwnd=1705672 step=79 target=p1 point=(159, 593)
+[2026-03-26 01:55:31] move_click hwnd=1705672 step=80 target=p2 point=(157, 606)
+[2026-03-26 01:55:32] move_click hwnd=1705672 step=81 target=p1 point=(159, 593)
+[2026-03-26 01:55:34] move_click hwnd=1705672 step=82 target=p2 point=(157, 606)
+[2026-03-26 01:55:34] auto_train_stop
+[2026-03-26 01:57:59] auto_train_start
+[2026-03-26 01:57:59] train_setup hwnd=1705672 mode=chat_mat p1=(159, 593) p2=(157, 606) distance=13.15
+[2026-03-26 01:57:59] warn_points_too_close hwnd=1705672 distance=13.15 (looks like straight movement)
+[2026-03-26 01:57:59] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 01:57:59] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:57:59] move_step hwnd=1705672 step=1 target=p1
+[2026-03-26 01:58:01] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:01] move_step hwnd=1705672 step=2 target=p2
+[2026-03-26 01:58:02] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:02] move_step hwnd=1705672 step=3 target=p1
+[2026-03-26 01:58:04] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:04] move_step hwnd=1705672 step=4 target=p2
+[2026-03-26 01:58:05] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:05] move_step hwnd=1705672 step=5 target=p1
+[2026-03-26 01:58:07] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:07] move_step hwnd=1705672 step=6 target=p2
+[2026-03-26 01:58:08] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:08] move_step hwnd=1705672 step=7 target=p1
+[2026-03-26 01:58:10] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:10] move_step hwnd=1705672 step=8 target=p2
+[2026-03-26 01:58:12] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:12] move_step hwnd=1705672 step=9 target=p1
+[2026-03-26 01:58:13] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:13] move_step hwnd=1705672 step=10 target=p2
+[2026-03-26 01:58:15] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:15] move_step hwnd=1705672 step=11 target=p1
+[2026-03-26 01:58:16] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:16] move_step hwnd=1705672 step=12 target=p2
+[2026-03-26 01:58:18] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:18] move_step hwnd=1705672 step=13 target=p1
+[2026-03-26 01:58:19] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:19] move_step hwnd=1705672 step=14 target=p2
+[2026-03-26 01:58:21] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:21] move_step hwnd=1705672 step=15 target=p1
+[2026-03-26 01:58:22] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:22] move_step hwnd=1705672 step=16 target=p2
+[2026-03-26 01:58:24] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:24] move_step hwnd=1705672 step=17 target=p1
+[2026-03-26 01:58:25] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:25] move_step hwnd=1705672 step=18 target=p2
+[2026-03-26 01:58:27] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:27] move_step hwnd=1705672 step=19 target=p1
+[2026-03-26 01:58:28] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:28] move_step hwnd=1705672 step=20 target=p2
+[2026-03-26 01:58:30] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:58:30] move_step hwnd=1705672 step=21 target=p1
+[2026-03-26 01:58:32] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:58:32] move_step hwnd=1705672 step=22 target=p2
+[2026-03-26 01:59:04] auto_train_start
+[2026-03-26 01:59:04] train_setup hwnd=1705672 mode=chat_mat p1=(159, 593) p2=(157, 606) distance=13.15
+[2026-03-26 01:59:04] warn_points_too_close hwnd=1705672 distance=13.15 (looks like straight movement)
+[2026-03-26 01:59:04] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 01:59:04] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:04] move_step hwnd=1705672 step=1 target=p1
+[2026-03-26 01:59:06] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:06] move_step hwnd=1705672 step=2 target=p2
+[2026-03-26 01:59:07] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:07] move_step hwnd=1705672 step=3 target=p1
+[2026-03-26 01:59:09] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:09] move_step hwnd=1705672 step=4 target=p2
+[2026-03-26 01:59:10] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:10] move_step hwnd=1705672 step=5 target=p1
+[2026-03-26 01:59:12] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:12] move_step hwnd=1705672 step=6 target=p2
+[2026-03-26 01:59:13] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:13] move_step hwnd=1705672 step=7 target=p1
+[2026-03-26 01:59:15] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:15] move_step hwnd=1705672 step=8 target=p2
+[2026-03-26 01:59:16] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:16] move_step hwnd=1705672 step=9 target=p1
+[2026-03-26 01:59:18] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:18] move_step hwnd=1705672 step=10 target=p2
+[2026-03-26 01:59:19] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:19] move_step hwnd=1705672 step=11 target=p1
+[2026-03-26 01:59:21] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:21] move_step hwnd=1705672 step=12 target=p2
+[2026-03-26 01:59:22] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:22] move_step hwnd=1705672 step=13 target=p1
+[2026-03-26 01:59:24] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:24] move_step hwnd=1705672 step=14 target=p2
+[2026-03-26 01:59:26] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:26] move_step hwnd=1705672 step=15 target=p1
+[2026-03-26 01:59:27] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:27] move_step hwnd=1705672 step=16 target=p2
+[2026-03-26 01:59:29] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:29] move_step hwnd=1705672 step=17 target=p1
+[2026-03-26 01:59:30] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:30] move_step hwnd=1705672 step=18 target=p2
+[2026-03-26 01:59:32] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:32] move_step hwnd=1705672 step=19 target=p1
+[2026-03-26 01:59:33] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:33] move_step hwnd=1705672 step=20 target=p2
+[2026-03-26 01:59:35] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:35] move_step hwnd=1705672 step=21 target=p1
+[2026-03-26 01:59:36] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:36] move_step hwnd=1705672 step=22 target=p2
+[2026-03-26 01:59:38] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:38] move_step hwnd=1705672 step=23 target=p1
+[2026-03-26 01:59:39] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:39] move_step hwnd=1705672 step=24 target=p2
+[2026-03-26 01:59:41] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:41] move_step hwnd=1705672 step=25 target=p1
+[2026-03-26 01:59:43] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:43] move_step hwnd=1705672 step=26 target=p2
+[2026-03-26 01:59:44] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:44] move_step hwnd=1705672 step=27 target=p1
+[2026-03-26 01:59:46] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:46] move_step hwnd=1705672 step=28 target=p2
+[2026-03-26 01:59:47] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:47] move_step hwnd=1705672 step=29 target=p1
+[2026-03-26 01:59:49] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:49] move_step hwnd=1705672 step=30 target=p2
+[2026-03-26 01:59:50] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:50] move_step hwnd=1705672 step=31 target=p1
+[2026-03-26 01:59:52] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:52] move_step hwnd=1705672 step=32 target=p2
+[2026-03-26 01:59:53] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:53] move_step hwnd=1705672 step=33 target=p1
+[2026-03-26 01:59:55] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:55] move_step hwnd=1705672 step=34 target=p2
+[2026-03-26 01:59:56] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:56] move_step hwnd=1705672 step=35 target=p1
+[2026-03-26 01:59:58] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 01:59:58] move_step hwnd=1705672 step=36 target=p2
+[2026-03-26 01:59:59] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 01:59:59] move_step hwnd=1705672 step=37 target=p1
+[2026-03-26 02:00:01] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:01] move_step hwnd=1705672 step=38 target=p2
+[2026-03-26 02:00:03] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:03] move_step hwnd=1705672 step=39 target=p1
+[2026-03-26 02:00:04] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:04] move_step hwnd=1705672 step=40 target=p2
+[2026-03-26 02:00:06] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:06] move_step hwnd=1705672 step=41 target=p1
+[2026-03-26 02:00:07] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:07] move_step hwnd=1705672 step=42 target=p2
+[2026-03-26 02:00:09] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:09] move_step hwnd=1705672 step=43 target=p1
+[2026-03-26 02:00:10] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:10] move_step hwnd=1705672 step=44 target=p2
+[2026-03-26 02:00:12] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:12] move_step hwnd=1705672 step=45 target=p1
+[2026-03-26 02:00:13] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:13] move_step hwnd=1705672 step=46 target=p2
+[2026-03-26 02:00:15] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:15] move_step hwnd=1705672 step=47 target=p1
+[2026-03-26 02:00:16] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:16] move_step hwnd=1705672 step=48 target=p2
+[2026-03-26 02:00:18] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:18] move_step hwnd=1705672 step=49 target=p1
+[2026-03-26 02:00:20] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:20] move_step hwnd=1705672 step=50 target=p2
+[2026-03-26 02:00:21] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:21] move_step hwnd=1705672 step=51 target=p1
+[2026-03-26 02:00:23] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:23] move_step hwnd=1705672 step=52 target=p2
+[2026-03-26 02:00:24] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:24] move_step hwnd=1705672 step=53 target=p1
+[2026-03-26 02:00:26] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:26] move_step hwnd=1705672 step=54 target=p2
+[2026-03-26 02:00:27] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:27] move_step hwnd=1705672 step=55 target=p1
+[2026-03-26 02:00:29] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:29] move_step hwnd=1705672 step=56 target=p2
+[2026-03-26 02:00:30] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:30] move_step hwnd=1705672 step=57 target=p1
+[2026-03-26 02:00:32] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:32] move_step hwnd=1705672 step=58 target=p2
+[2026-03-26 02:00:33] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:33] move_step hwnd=1705672 step=59 target=p1
+[2026-03-26 02:00:35] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:35] move_step hwnd=1705672 step=60 target=p2
+[2026-03-26 02:00:37] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:37] move_step hwnd=1705672 step=61 target=p1
+[2026-03-26 02:00:38] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:38] move_step hwnd=1705672 step=62 target=p2
+[2026-03-26 02:00:40] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:40] move_step hwnd=1705672 step=63 target=p1
+[2026-03-26 02:00:41] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:41] move_step hwnd=1705672 step=64 target=p2
+[2026-03-26 02:00:43] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:43] move_step hwnd=1705672 step=65 target=p1
+[2026-03-26 02:00:44] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:44] move_step hwnd=1705672 step=66 target=p2
+[2026-03-26 02:00:46] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:46] move_step hwnd=1705672 step=67 target=p1
+[2026-03-26 02:00:47] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:47] move_step hwnd=1705672 step=68 target=p2
+[2026-03-26 02:00:49] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:49] move_step hwnd=1705672 step=69 target=p1
+[2026-03-26 02:00:50] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:50] move_step hwnd=1705672 step=70 target=p2
+[2026-03-26 02:00:52] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:52] move_step hwnd=1705672 step=71 target=p1
+[2026-03-26 02:00:54] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:54] move_step hwnd=1705672 step=72 target=p2
+[2026-03-26 02:00:55] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:55] move_step hwnd=1705672 step=73 target=p1
+[2026-03-26 02:00:57] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:00:57] move_step hwnd=1705672 step=74 target=p2
+[2026-03-26 02:00:58] move_click hwnd=1705672 tag=patrol_p1 point=(159, 593) zone=(6, 24) same_zone_count=1
+[2026-03-26 02:00:58] move_step hwnd=1705672 step=75 target=p1
+[2026-03-26 02:01:00] move_click hwnd=1705672 tag=patrol_p2 point=(157, 606) zone=(6, 25) same_zone_count=1
+[2026-03-26 02:01:00] move_step hwnd=1705672 step=76 target=p2
+[2026-03-26 02:01:01] auto_train_stop
+[2026-03-26 02:03:24] auto_train_start
+[2026-03-26 02:03:24] train_setup hwnd=1705672 mode=chat_mat p1=(110, 600) p2=(260, 600) distance=150.00
+[2026-03-26 02:03:24] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:03:24] move_click hwnd=1705672 tag=patrol_p1 point=(106, 609) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:03:24] move_step hwnd=1705672 step=1 target=p1
+[2026-03-26 02:03:26] move_click hwnd=1705672 tag=patrol_p2 point=(263, 609) zone=(10, 25) same_zone_count=1
+[2026-03-26 02:03:26] move_step hwnd=1705672 step=2 target=p2
+[2026-03-26 02:03:27] move_click hwnd=1705672 tag=patrol_p1 point=(100, 606) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:03:27] move_step hwnd=1705672 step=3 target=p1
+[2026-03-26 02:03:29] move_click hwnd=1705672 tag=patrol_p2 point=(264, 591) zone=(11, 24) same_zone_count=1
+[2026-03-26 02:03:29] move_step hwnd=1705672 step=4 target=p2
+[2026-03-26 02:03:30] move_click hwnd=1705672 tag=patrol_p1 point=(105, 598) zone=(4, 24) same_zone_count=1
+[2026-03-26 02:03:30] move_step hwnd=1705672 step=5 target=p1
+[2026-03-26 02:03:32] move_click hwnd=1705672 tag=patrol_p2 point=(267, 606) zone=(11, 25) same_zone_count=1
+[2026-03-26 02:03:32] move_step hwnd=1705672 step=6 target=p2
+[2026-03-26 02:03:33] move_click hwnd=1705672 tag=patrol_p1 point=(117, 599) zone=(4, 24) same_zone_count=1
+[2026-03-26 02:03:33] move_step hwnd=1705672 step=7 target=p1
+[2026-03-26 02:03:35] move_click hwnd=1705672 tag=patrol_p2 point=(258, 596) zone=(10, 24) same_zone_count=1
+[2026-03-26 02:03:35] move_step hwnd=1705672 step=8 target=p2
+[2026-03-26 02:03:36] move_click hwnd=1705672 tag=patrol_p1 point=(102, 604) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:03:37] move_step hwnd=1705672 step=9 target=p1
+[2026-03-26 02:03:38] move_click hwnd=1705672 tag=patrol_p2 point=(257, 605) zone=(10, 25) same_zone_count=1
+[2026-03-26 02:03:38] move_step hwnd=1705672 step=10 target=p2
+[2026-03-26 02:03:40] move_click hwnd=1705672 tag=patrol_p1 point=(110, 591) zone=(4, 24) same_zone_count=1
+[2026-03-26 02:03:40] move_step hwnd=1705672 step=11 target=p1
+[2026-03-26 02:03:41] move_click hwnd=1705672 tag=patrol_p2 point=(261, 598) zone=(10, 24) same_zone_count=1
+[2026-03-26 02:03:41] move_step hwnd=1705672 step=12 target=p2
+[2026-03-26 02:03:43] move_click hwnd=1705672 tag=patrol_p1 point=(108, 603) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:03:43] move_step hwnd=1705672 step=13 target=p1
+[2026-03-26 02:03:44] move_click hwnd=1705672 tag=patrol_p2 point=(263, 602) zone=(10, 25) same_zone_count=1
+[2026-03-26 02:03:44] move_step hwnd=1705672 step=14 target=p2
+[2026-03-26 02:03:46] move_click hwnd=1705672 tag=patrol_p1 point=(117, 601) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:03:46] move_step hwnd=1705672 step=15 target=p1
+[2026-03-26 02:03:47] move_click hwnd=1705672 tag=patrol_p2 point=(267, 606) zone=(11, 25) same_zone_count=1
+[2026-03-26 02:03:47] move_step hwnd=1705672 step=16 target=p2
+[2026-03-26 02:03:49] move_click hwnd=1705672 tag=patrol_p1 point=(116, 597) zone=(4, 24) same_zone_count=1
+[2026-03-26 02:03:49] move_step hwnd=1705672 step=17 target=p1
+[2026-03-26 02:03:50] move_click hwnd=1705672 tag=patrol_p2 point=(267, 597) zone=(11, 24) same_zone_count=1
+[2026-03-26 02:03:50] move_step hwnd=1705672 step=18 target=p2
+[2026-03-26 02:03:52] move_click hwnd=1705672 tag=patrol_p1 point=(107, 601) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:03:52] move_step hwnd=1705672 step=19 target=p1
+[2026-03-26 02:03:53] move_click hwnd=1705672 tag=patrol_p2 point=(259, 593) zone=(10, 24) same_zone_count=1
+[2026-03-26 02:03:53] move_step hwnd=1705672 step=20 target=p2
+[2026-03-26 02:03:55] move_click hwnd=1705672 tag=patrol_p1 point=(105, 601) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:03:55] move_step hwnd=1705672 step=21 target=p1
+[2026-03-26 02:03:57] move_click hwnd=1705672 tag=patrol_p2 point=(253, 600) zone=(10, 25) same_zone_count=1
+[2026-03-26 02:03:57] move_step hwnd=1705672 step=22 target=p2
+[2026-03-26 02:03:58] move_click hwnd=1705672 tag=patrol_p1 point=(104, 594) zone=(4, 24) same_zone_count=1
+[2026-03-26 02:03:58] move_step hwnd=1705672 step=23 target=p1
+[2026-03-26 02:04:00] move_click hwnd=1705672 tag=patrol_p2 point=(259, 608) zone=(10, 25) same_zone_count=1
+[2026-03-26 02:04:00] move_step hwnd=1705672 step=24 target=p2
+[2026-03-26 02:04:01] move_click hwnd=1705672 tag=patrol_p1 point=(117, 602) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:04:01] move_step hwnd=1705672 step=25 target=p1
+[2026-03-26 02:04:03] move_click hwnd=1705672 tag=patrol_p2 point=(260, 601) zone=(10, 25) same_zone_count=1
+[2026-03-26 02:04:03] move_step hwnd=1705672 step=26 target=p2
+[2026-03-26 02:04:04] move_click hwnd=1705672 tag=patrol_p1 point=(105, 601) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:04:04] move_step hwnd=1705672 step=27 target=p1
+[2026-03-26 02:04:06] move_click hwnd=1705672 tag=patrol_p2 point=(254, 596) zone=(10, 24) same_zone_count=1
+[2026-03-26 02:04:06] move_step hwnd=1705672 step=28 target=p2
+[2026-03-26 02:04:07] move_click hwnd=1705672 tag=patrol_p1 point=(108, 602) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:04:07] move_step hwnd=1705672 step=29 target=p1
+[2026-03-26 02:04:09] move_click hwnd=1705672 tag=patrol_p2 point=(262, 598) zone=(10, 24) same_zone_count=1
+[2026-03-26 02:04:09] move_step hwnd=1705672 step=30 target=p2
+[2026-03-26 02:04:10] move_click hwnd=1705672 tag=patrol_p1 point=(117, 607) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:04:10] move_step hwnd=1705672 step=31 target=p1
+[2026-03-26 02:04:12] move_click hwnd=1705672 tag=patrol_p2 point=(263, 608) zone=(10, 25) same_zone_count=1
+[2026-03-26 02:04:12] move_step hwnd=1705672 step=32 target=p2
+[2026-03-26 02:04:13] move_click hwnd=1705672 tag=patrol_p1 point=(103, 604) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:04:13] move_step hwnd=1705672 step=33 target=p1
+[2026-03-26 02:04:15] move_click hwnd=1705672 tag=patrol_p2 point=(269, 610) zone=(11, 25) same_zone_count=1
+[2026-03-26 02:04:15] move_step hwnd=1705672 step=34 target=p2
+[2026-03-26 02:04:17] move_click hwnd=1705672 tag=patrol_p1 point=(112, 606) zone=(4, 25) same_zone_count=1
+[2026-03-26 02:04:17] move_step hwnd=1705672 step=35 target=p1
+[2026-03-26 02:04:18] move_click hwnd=1705672 tag=patrol_p2 point=(269, 598) zone=(11, 24) same_zone_count=1
+[2026-03-26 02:04:18] move_step hwnd=1705672 step=36 target=p2
+[2026-03-26 02:04:20] move_click hwnd=1705672 tag=patrol_p1 point=(111, 591) zone=(4, 24) same_zone_count=1
+[2026-03-26 02:04:20] move_step hwnd=1705672 step=37 target=p1
+[2026-03-26 02:04:21] move_click hwnd=1705672 tag=patrol_p2 point=(261, 606) zone=(10, 25) same_zone_count=1
+[2026-03-26 02:04:21] move_step hwnd=1705672 step=38 target=p2
+[2026-03-26 02:04:23] move_click hwnd=1705672 tag=patrol_p1 point=(120, 597) zone=(5, 24) same_zone_count=1
+[2026-03-26 02:04:23] move_step hwnd=1705672 step=39 target=p1
+[2026-03-26 02:04:24] move_click hwnd=1705672 tag=patrol_p2 point=(266, 590) zone=(11, 24) same_zone_count=1
+[2026-03-26 02:04:24] move_step hwnd=1705672 step=40 target=p2
+[2026-03-26 02:04:26] move_click hwnd=1705672 tag=patrol_p1 point=(103, 592) zone=(4, 24) same_zone_count=1
+[2026-03-26 02:04:26] move_step hwnd=1705672 step=41 target=p1
+[2026-03-26 02:04:27] move_click hwnd=1705672 tag=patrol_p2 point=(270, 602) zone=(11, 25) same_zone_count=1
+[2026-03-26 02:04:27] move_step hwnd=1705672 step=42 target=p2
+[2026-03-26 02:04:29] move_click hwnd=1705672 tag=patrol_p1 point=(106, 599) zone=(4, 24) same_zone_count=1
+[2026-03-26 02:04:29] move_step hwnd=1705672 step=43 target=p1
+[2026-03-26 02:04:30] move_click hwnd=1705672 tag=patrol_p2 point=(262, 594) zone=(10, 24) same_zone_count=1
+[2026-03-26 02:04:30] move_step hwnd=1705672 step=44 target=p2
+[2026-03-26 02:04:31] auto_train_stop
+[2026-03-26 02:05:39] auto_train_start
+[2026-03-26 02:05:39] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:05:39] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:05:39] move_click hwnd=1705672 tag=patrol_p1 point=(439, 516) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:05:39] move_step hwnd=1705672 step=1 target=p1
+[2026-03-26 02:05:41] move_click hwnd=1705672 tag=patrol_p2 point=(660, 517) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:05:41] move_step hwnd=1705672 step=2 target=p2
+[2026-03-26 02:05:42] move_click hwnd=1705672 tag=patrol_p1 point=(433, 506) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:05:42] move_step hwnd=1705672 step=3 target=p1
+[2026-03-26 02:05:44] move_click hwnd=1705672 tag=patrol_p2 point=(660, 515) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:05:44] move_step hwnd=1705672 step=4 target=p2
+[2026-03-26 02:05:45] move_click hwnd=1705672 tag=patrol_p1 point=(449, 507) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:05:45] move_step hwnd=1705672 step=5 target=p1
+[2026-03-26 02:05:47] move_click hwnd=1705672 tag=patrol_p2 point=(658, 498) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:05:47] move_step hwnd=1705672 step=6 target=p2
+[2026-03-26 02:05:48] move_click hwnd=1705672 tag=patrol_p1 point=(450, 499) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:05:48] move_step hwnd=1705672 step=7 target=p1
+[2026-03-26 02:05:50] move_click hwnd=1705672 tag=patrol_p2 point=(647, 517) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:05:50] move_step hwnd=1705672 step=8 target=p2
+[2026-03-26 02:05:51] move_click hwnd=1705672 tag=patrol_p1 point=(442, 502) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:05:51] move_step hwnd=1705672 step=9 target=p1
+[2026-03-26 02:05:53] move_click hwnd=1705672 tag=patrol_p2 point=(641, 503) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:05:53] move_step hwnd=1705672 step=10 target=p2
+[2026-03-26 02:05:54] move_click hwnd=1705672 tag=patrol_p1 point=(447, 502) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:05:54] move_step hwnd=1705672 step=11 target=p1
+[2026-03-26 02:05:56] move_click hwnd=1705672 tag=patrol_p2 point=(657, 499) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:05:56] move_step hwnd=1705672 step=12 target=p2
+[2026-03-26 02:05:58] move_click hwnd=1705672 tag=patrol_p1 point=(442, 500) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:05:58] move_step hwnd=1705672 step=13 target=p1
+[2026-03-26 02:05:59] move_click hwnd=1705672 tag=patrol_p2 point=(653, 511) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:05:59] move_step hwnd=1705672 step=14 target=p2
+[2026-03-26 02:06:01] move_click hwnd=1705672 tag=patrol_p1 point=(450, 510) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:01] move_step hwnd=1705672 step=15 target=p1
+[2026-03-26 02:06:02] move_click hwnd=1705672 tag=patrol_p2 point=(648, 512) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:06:02] move_step hwnd=1705672 step=16 target=p2
+[2026-03-26 02:06:04] move_click hwnd=1705672 tag=patrol_p1 point=(440, 502) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:06:04] move_step hwnd=1705672 step=17 target=p1
+[2026-03-26 02:06:05] move_click hwnd=1705672 tag=patrol_p2 point=(649, 506) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:06:05] move_step hwnd=1705672 step=18 target=p2
+[2026-03-26 02:06:07] move_click hwnd=1705672 tag=patrol_p1 point=(443, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:07] move_step hwnd=1705672 step=19 target=p1
+[2026-03-26 02:06:08] move_click hwnd=1705672 tag=patrol_p2 point=(661, 505) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:06:08] move_step hwnd=1705672 step=20 target=p2
+[2026-03-26 02:06:10] move_click hwnd=1705672 tag=patrol_p1 point=(431, 501) zone=(17, 20) same_zone_count=1
+[2026-03-26 02:06:10] move_step hwnd=1705672 step=21 target=p1
+[2026-03-26 02:06:11] move_click hwnd=1705672 tag=patrol_p2 point=(646, 506) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:06:11] move_step hwnd=1705672 step=22 target=p2
+[2026-03-26 02:06:13] move_click hwnd=1705672 tag=patrol_p1 point=(443, 515) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:13] move_step hwnd=1705672 step=23 target=p1
+[2026-03-26 02:06:14] move_click hwnd=1705672 tag=patrol_p2 point=(655, 498) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:06:14] move_step hwnd=1705672 step=24 target=p2
+[2026-03-26 02:06:16] move_click hwnd=1705672 tag=patrol_p1 point=(450, 515) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:16] move_step hwnd=1705672 step=25 target=p1
+[2026-03-26 02:06:18] move_click hwnd=1705672 tag=patrol_p2 point=(647, 516) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:06:18] move_step hwnd=1705672 step=26 target=p2
+[2026-03-26 02:06:19] move_click hwnd=1705672 tag=patrol_p1 point=(435, 506) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:19] move_step hwnd=1705672 step=27 target=p1
+[2026-03-26 02:06:21] move_click hwnd=1705672 tag=patrol_p2 point=(644, 510) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:06:21] move_step hwnd=1705672 step=28 target=p2
+[2026-03-26 02:06:22] move_click hwnd=1705672 tag=patrol_p1 point=(436, 504) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:22] move_step hwnd=1705672 step=29 target=p1
+[2026-03-26 02:06:24] move_click hwnd=1705672 tag=patrol_p2 point=(654, 510) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:06:24] move_step hwnd=1705672 step=30 target=p2
+[2026-03-26 02:06:25] move_click hwnd=1705672 tag=patrol_p1 point=(442, 501) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:06:25] move_step hwnd=1705672 step=31 target=p1
+[2026-03-26 02:06:27] move_click hwnd=1705672 tag=patrol_p2 point=(645, 499) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:06:27] move_step hwnd=1705672 step=32 target=p2
+[2026-03-26 02:06:28] move_click hwnd=1705672 tag=patrol_p1 point=(442, 514) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:28] move_step hwnd=1705672 step=33 target=p1
+[2026-03-26 02:06:30] move_click hwnd=1705672 tag=patrol_p2 point=(642, 515) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:06:30] move_step hwnd=1705672 step=34 target=p2
+[2026-03-26 02:06:31] move_click hwnd=1705672 tag=patrol_p1 point=(432, 518) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:31] move_step hwnd=1705672 step=35 target=p1
+[2026-03-26 02:06:33] move_click hwnd=1705672 tag=patrol_p2 point=(656, 505) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:06:33] move_step hwnd=1705672 step=36 target=p2
+[2026-03-26 02:06:34] move_click hwnd=1705672 tag=patrol_p1 point=(431, 503) zone=(17, 20) same_zone_count=1
+[2026-03-26 02:06:34] move_step hwnd=1705672 step=37 target=p1
+[2026-03-26 02:06:36] move_click hwnd=1705672 tag=patrol_p2 point=(650, 499) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:06:36] move_step hwnd=1705672 step=38 target=p2
+[2026-03-26 02:06:38] move_click hwnd=1705672 tag=patrol_p1 point=(431, 501) zone=(17, 20) same_zone_count=1
+[2026-03-26 02:06:38] move_step hwnd=1705672 step=39 target=p1
+[2026-03-26 02:06:39] move_click hwnd=1705672 tag=patrol_p2 point=(644, 510) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:06:39] move_step hwnd=1705672 step=40 target=p2
+[2026-03-26 02:06:41] move_click hwnd=1705672 tag=patrol_p1 point=(450, 500) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:06:41] move_step hwnd=1705672 step=41 target=p1
+[2026-03-26 02:06:42] move_click hwnd=1705672 tag=patrol_p2 point=(661, 502) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:06:42] move_step hwnd=1705672 step=42 target=p2
+[2026-03-26 02:06:44] move_click hwnd=1705672 tag=patrol_p1 point=(439, 499) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:06:44] move_step hwnd=1705672 step=43 target=p1
+[2026-03-26 02:06:45] move_click hwnd=1705672 tag=patrol_p2 point=(661, 502) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:06:45] move_step hwnd=1705672 step=44 target=p2
+[2026-03-26 02:06:47] move_click hwnd=1705672 tag=patrol_p1 point=(442, 512) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:47] move_step hwnd=1705672 step=45 target=p1
+[2026-03-26 02:06:48] move_click hwnd=1705672 tag=patrol_p2 point=(645, 502) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:06:48] move_step hwnd=1705672 step=46 target=p2
+[2026-03-26 02:06:50] move_click hwnd=1705672 tag=patrol_p1 point=(447, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:50] move_step hwnd=1705672 step=47 target=p1
+[2026-03-26 02:06:51] move_click hwnd=1705672 tag=patrol_p2 point=(642, 506) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:06:51] move_step hwnd=1705672 step=48 target=p2
+[2026-03-26 02:06:53] move_click hwnd=1705672 tag=patrol_p1 point=(438, 502) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:06:53] move_step hwnd=1705672 step=49 target=p1
+[2026-03-26 02:06:54] move_click hwnd=1705672 tag=patrol_p2 point=(643, 502) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:06:54] move_step hwnd=1705672 step=50 target=p2
+[2026-03-26 02:06:56] move_click hwnd=1705672 tag=patrol_p1 point=(447, 505) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:56] move_step hwnd=1705672 step=51 target=p1
+[2026-03-26 02:06:58] move_click hwnd=1705672 tag=patrol_p2 point=(644, 515) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:06:58] move_step hwnd=1705672 step=52 target=p2
+[2026-03-26 02:06:59] move_click hwnd=1705672 tag=patrol_p1 point=(437, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:06:59] move_step hwnd=1705672 step=53 target=p1
+[2026-03-26 02:07:01] move_click hwnd=1705672 tag=patrol_p2 point=(646, 511) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:07:01] move_step hwnd=1705672 step=54 target=p2
+[2026-03-26 02:07:02] move_click hwnd=1705672 tag=patrol_p1 point=(438, 502) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:07:02] move_step hwnd=1705672 step=55 target=p1
+[2026-03-26 02:07:04] move_click hwnd=1705672 tag=patrol_p2 point=(652, 507) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:07:04] move_step hwnd=1705672 step=56 target=p2
+[2026-03-26 02:07:05] move_click hwnd=1705672 tag=patrol_p1 point=(432, 499) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:07:05] move_step hwnd=1705672 step=57 target=p1
+[2026-03-26 02:07:07] move_click hwnd=1705672 tag=patrol_p2 point=(642, 517) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:07:07] move_step hwnd=1705672 step=58 target=p2
+[2026-03-26 02:07:08] move_click hwnd=1705672 tag=patrol_p1 point=(432, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:07:08] move_step hwnd=1705672 step=59 target=p1
+[2026-03-26 02:07:10] move_click hwnd=1705672 tag=patrol_p2 point=(659, 515) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:07:10] move_step hwnd=1705672 step=60 target=p2
+[2026-03-26 02:07:11] move_click hwnd=1705672 tag=patrol_p1 point=(437, 512) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:07:11] move_step hwnd=1705672 step=61 target=p1
+[2026-03-26 02:07:13] move_click hwnd=1705672 tag=patrol_p2 point=(642, 504) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:07:13] move_step hwnd=1705672 step=62 target=p2
+[2026-03-26 02:07:15] move_click hwnd=1705672 tag=patrol_p1 point=(449, 499) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:07:15] move_step hwnd=1705672 step=63 target=p1
+[2026-03-26 02:07:16] move_click hwnd=1705672 tag=patrol_p2 point=(654, 498) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:07:16] move_step hwnd=1705672 step=64 target=p2
+[2026-03-26 02:07:18] move_click hwnd=1705672 tag=patrol_p1 point=(438, 513) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:07:18] move_step hwnd=1705672 step=65 target=p1
+[2026-03-26 02:07:19] move_click hwnd=1705672 tag=patrol_p2 point=(646, 502) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:07:19] move_step hwnd=1705672 step=66 target=p2
+[2026-03-26 02:07:20] auto_train_stop
+[2026-03-26 02:10:23] auto_train_start
+[2026-03-26 02:10:23] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:10:23] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:10:24] move_click hwnd=1705672 tag=patrol_p1 point=(443, 514) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:24] move_step hwnd=1705672 step=1 target=p1 motion=na static_count=0
+[2026-03-26 02:10:25] move_click hwnd=1705672 tag=patrol_p2 point=(658, 518) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:10:25] move_step hwnd=1705672 step=2 target=p2 motion=65.98619590286258 static_count=0
+[2026-03-26 02:10:27] move_click hwnd=1705672 tag=patrol_p1 point=(447, 499) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:10:27] move_step hwnd=1705672 step=3 target=p1 motion=49.59271130104464 static_count=0
+[2026-03-26 02:10:29] move_click hwnd=1705672 tag=patrol_p2 point=(645, 502) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:10:29] move_step hwnd=1705672 step=4 target=p2 motion=53.09827363994031 static_count=0
+[2026-03-26 02:10:30] move_click hwnd=1705672 tag=patrol_p1 point=(446, 517) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:30] move_step hwnd=1705672 step=5 target=p1 motion=41.30589472256139 static_count=0
+[2026-03-26 02:10:32] move_click hwnd=1705672 tag=patrol_p2 point=(659, 506) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:10:32] move_step hwnd=1705672 step=6 target=p2 motion=39.37572920906254 static_count=0
+[2026-03-26 02:10:34] move_click hwnd=1705672 tag=patrol_p1 point=(443, 511) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:34] move_step hwnd=1705672 step=7 target=p1 motion=43.39343372676706 static_count=0
+[2026-03-26 02:10:35] move_click hwnd=1705672 tag=patrol_p2 point=(650, 513) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:10:35] move_step hwnd=1705672 step=8 target=p2 motion=39.31874915208248 static_count=0
+[2026-03-26 02:10:37] move_click hwnd=1705672 tag=patrol_p1 point=(440, 504) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:37] move_step hwnd=1705672 step=9 target=p1 motion=42.183302808302805 static_count=0
+[2026-03-26 02:10:39] move_click hwnd=1705672 tag=patrol_p2 point=(651, 501) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:10:39] move_step hwnd=1705672 step=10 target=p2 motion=39.54775471442138 static_count=0
+[2026-03-26 02:10:40] move_click hwnd=1705672 tag=patrol_p1 point=(450, 516) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:40] move_step hwnd=1705672 step=11 target=p1 motion=42.56293243793244 static_count=0
+[2026-03-26 02:10:42] move_click hwnd=1705672 tag=patrol_p2 point=(656, 510) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:10:42] move_step hwnd=1705672 step=12 target=p2 motion=39.2889363722697 static_count=0
+[2026-03-26 02:10:44] move_click hwnd=1705672 tag=patrol_p1 point=(450, 508) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:44] move_step hwnd=1705672 step=13 target=p1 motion=44.24567562067562 static_count=0
+[2026-03-26 02:10:45] move_click hwnd=1705672 tag=patrol_p2 point=(647, 513) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:10:45] move_step hwnd=1705672 step=14 target=p2 motion=40.51473680640348 static_count=0
+[2026-03-26 02:10:47] move_click hwnd=1705672 tag=patrol_p1 point=(450, 505) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:47] move_step hwnd=1705672 step=15 target=p1 motion=44.91266449599783 static_count=0
+[2026-03-26 02:10:49] move_click hwnd=1705672 tag=patrol_p2 point=(645, 502) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:10:49] move_step hwnd=1705672 step=16 target=p2 motion=40.957790666124 static_count=0
+[2026-03-26 02:10:50] move_click hwnd=1705672 tag=patrol_p1 point=(439, 508) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:50] move_step hwnd=1705672 step=17 target=p1 motion=25.364061864061863 static_count=0
+[2026-03-26 02:10:52] move_click hwnd=1705672 tag=patrol_p2 point=(642, 505) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:10:52] move_step hwnd=1705672 step=18 target=p2 motion=28.766280016280017 static_count=0
+[2026-03-26 02:10:54] move_click hwnd=1705672 tag=patrol_p1 point=(432, 514) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:54] move_step hwnd=1705672 step=19 target=p1 motion=31.203211911545246 static_count=0
+[2026-03-26 02:10:55] move_click hwnd=1705672 tag=patrol_p2 point=(653, 508) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:10:55] move_step hwnd=1705672 step=20 target=p2 motion=54.3058777642111 static_count=0
+[2026-03-26 02:10:57] coord_read hwnd=1705672 coord=(4, 3) raw="4 3 3"
+[2026-03-26 02:10:57] move_click hwnd=1705672 tag=patrol_p1 point=(441, 506) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:10:57] move_step hwnd=1705672 step=21 target=p1 motion=44.54276895943563 static_count=0
+[2026-03-26 02:10:58] auto_train_stop
+[2026-03-26 02:17:56] auto_train_start
+[2026-03-26 02:17:56] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:17:56] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:17:56] map_patrol_click hwnd=1705672 map_btn=(919, 120) target=(500, 181)
+[2026-03-26 02:17:56] move_click hwnd=1705672 tag=patrol_p1 point=(446, 506) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:17:56] move_step hwnd=1705672 step=1 target=p1 motion=na static_count=0
+[2026-03-26 02:17:58] move_click hwnd=1705672 tag=patrol_p2 point=(654, 502) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:17:58] move_step hwnd=1705672 step=2 target=p2 motion=58.41817595984263 static_count=0
+[2026-03-26 02:18:00] move_click hwnd=1705672 tag=patrol_p1 point=(440, 514) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:18:00] move_step hwnd=1705672 step=3 target=p1 motion=28.393467643467645 static_count=0
+[2026-03-26 02:18:01] move_click hwnd=1705672 tag=patrol_p2 point=(642, 518) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:18:01] move_step hwnd=1705672 step=4 target=p2 motion=0.0 static_count=1
+[2026-03-26 02:18:03] move_click hwnd=1705672 tag=patrol_p1 point=(438, 513) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:18:03] move_step hwnd=1705672 step=5 target=p1 motion=0.0 static_count=2
+[2026-03-26 02:18:05] move_click hwnd=1705672 tag=patrol_p2 point=(657, 501) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:18:05] move_step hwnd=1705672 step=6 target=p2 motion=0.0 static_count=3
+[2026-03-26 02:18:05] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(635, 315)
+[2026-03-26 02:18:05] move_click hwnd=1705672 tag=unstuck_motion point=(635, 315) zone=(26, 13) same_zone_count=1
+[2026-03-26 02:18:06] map_patrol_click hwnd=1705672 map_btn=(919, 120) target=(442, 215)
+[2026-03-26 02:18:06] move_click hwnd=1705672 tag=patrol_p1 point=(449, 503) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:18:06] move_step hwnd=1705672 step=7 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:18:08] move_click hwnd=1705672 tag=patrol_p2 point=(647, 506) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:18:08] move_step hwnd=1705672 step=8 target=p2 motion=21.446547279880612 static_count=0
+[2026-03-26 02:18:10] move_click hwnd=1705672 tag=patrol_p1 point=(449, 508) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:18:10] move_step hwnd=1705672 step=9 target=p1 motion=0.22602089268755934 static_count=1
+[2026-03-26 02:18:12] move_click hwnd=1705672 tag=patrol_p2 point=(660, 501) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:18:12] move_step hwnd=1705672 step=10 target=p2 motion=0.22602089268755934 static_count=2
+[2026-03-26 02:18:13] auto_train_stop
+[2026-03-26 02:18:55] auto_train_start
+[2026-03-26 02:18:55] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:18:55] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:18:55] map_patrol_click hwnd=1705672 map_btn=(919, 120) target=(1040, 676)
+[2026-03-26 02:18:56] move_click hwnd=1705672 tag=patrol_p1 point=(431, 506) zone=(17, 21) same_zone_count=1
+[2026-03-26 02:18:56] move_step hwnd=1705672 step=1 target=p1 motion=na static_count=0
+[2026-03-26 02:18:57] move_click hwnd=1705672 tag=patrol_p2 point=(644, 507) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:18:57] move_step hwnd=1705672 step=2 target=p2 motion=33.61584249084249 static_count=0
+[2026-03-26 02:18:59] move_click hwnd=1705672 tag=patrol_p1 point=(447, 515) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:18:59] move_step hwnd=1705672 step=3 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:19:01] move_click hwnd=1705672 tag=patrol_p2 point=(654, 512) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:19:01] move_step hwnd=1705672 step=4 target=p2 motion=21.428571428571427 static_count=0
+[2026-03-26 02:19:02] move_click hwnd=1705672 tag=patrol_p1 point=(435, 516) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:19:02] move_step hwnd=1705672 step=5 target=p1 motion=0.22615655948989283 static_count=1
+[2026-03-26 02:19:04] move_click hwnd=1705672 tag=patrol_p2 point=(655, 498) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:19:04] move_step hwnd=1705672 step=6 target=p2 motion=58.502526794193464 static_count=0
+[2026-03-26 02:19:06] map_patrol_click hwnd=1705672 map_btn=(919, 120) target=(1040, 676)
+[2026-03-26 02:19:06] move_click hwnd=1705672 tag=patrol_p1 point=(450, 517) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:19:06] move_step hwnd=1705672 step=7 target=p1 motion=48.98053181386515 static_count=0
+[2026-03-26 02:19:07] move_click hwnd=1705672 tag=patrol_p2 point=(647, 517) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:19:07] move_step hwnd=1705672 step=8 target=p2 motion=48.44781915615249 static_count=0
+[2026-03-26 02:19:09] auto_train_stop
+[2026-03-26 02:25:06] auto_train_start
+[2026-03-26 02:25:06] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:25:06] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:25:07] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:25:07] map_open_not_detected hwnd=1705672
+[2026-03-26 02:25:07] map_target_clicked hwnd=1705672 target=(586, 435) source=game_coord(113.8,145.2) trigger_mode=always stuck=False
+[2026-03-26 02:25:07] move_click hwnd=1705672 tag=patrol_p1 point=(451, 504) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:07] move_step hwnd=1705672 step=1 target=p1 motion=na static_count=0
+[2026-03-26 02:25:08] move_click hwnd=1705672 tag=patrol_p2 point=(652, 512) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:25:08] move_step hwnd=1705672 step=2 target=p2 motion=45.24470899470899 static_count=0
+[2026-03-26 02:25:10] move_click hwnd=1705672 tag=patrol_p1 point=(445, 512) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:10] move_step hwnd=1705672 step=3 target=p1 motion=36.29227716727717 static_count=0
+[2026-03-26 02:25:12] coord_read hwnd=1705672 coord=(2, 3) raw="2 3"
+[2026-03-26 02:25:12] move_click hwnd=1705672 tag=patrol_p2 point=(644, 508) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:25:12] move_step hwnd=1705672 step=4 target=p2 motion=40.35149572649573 static_count=0
+[2026-03-26 02:25:13] move_click hwnd=1705672 tag=patrol_p1 point=(437, 499) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:25:13] move_step hwnd=1705672 step=5 target=p1 motion=41.72868335368335 static_count=0
+[2026-03-26 02:25:15] move_click hwnd=1705672 tag=patrol_p2 point=(645, 500) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:25:15] move_step hwnd=1705672 step=6 target=p2 motion=42.73546669380003 static_count=0
+[2026-03-26 02:25:17] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:25:17] map_open_not_detected hwnd=1705672
+[2026-03-26 02:25:17] map_target_clicked hwnd=1705672 target=(635, 419) source=game_coord(126.9,138.5) trigger_mode=always stuck=False
+[2026-03-26 02:25:17] move_click hwnd=1705672 tag=patrol_p1 point=(444, 506) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:17] move_step hwnd=1705672 step=7 target=p1 motion=32.16676841676842 static_count=0
+[2026-03-26 02:25:19] move_click hwnd=1705672 tag=patrol_p2 point=(659, 515) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:25:19] move_step hwnd=1705672 step=8 target=p2 motion=55.60074955908289 static_count=0
+[2026-03-26 02:25:20] move_click hwnd=1705672 tag=patrol_p1 point=(438, 512) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:20] move_step hwnd=1705672 step=9 target=p1 motion=29.08180708180708 static_count=0
+[2026-03-26 02:25:22] move_click hwnd=1705672 tag=patrol_p2 point=(654, 510) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:25:22] move_step hwnd=1705672 step=10 target=p2 motion=48.84715438882105 static_count=0
+[2026-03-26 02:25:24] move_click hwnd=1705672 tag=patrol_p1 point=(450, 507) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:24] move_step hwnd=1705672 step=11 target=p1 motion=43.04253154253154 static_count=0
+[2026-03-26 02:25:25] move_click hwnd=1705672 tag=patrol_p2 point=(661, 508) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:25:25] move_step hwnd=1705672 step=12 target=p2 motion=38.90284561117895 static_count=0
+[2026-03-26 02:25:27] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:25:27] map_open_not_detected hwnd=1705672
+[2026-03-26 02:25:27] map_target_clicked hwnd=1705672 target=(674, 367) source=game_coord(137.8,116.2) trigger_mode=always stuck=False
+[2026-03-26 02:25:27] move_click hwnd=1705672 tag=patrol_p1 point=(448, 518) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:27] move_step hwnd=1705672 step=13 target=p1 motion=42.795482295482294 static_count=0
+[2026-03-26 02:25:29] move_click hwnd=1705672 tag=patrol_p2 point=(648, 514) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:25:29] move_step hwnd=1705672 step=14 target=p2 motion=50.22088251254918 static_count=0
+[2026-03-26 02:25:31] move_click hwnd=1705672 tag=patrol_p1 point=(451, 503) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:25:31] move_step hwnd=1705672 step=15 target=p1 motion=26.017670601003935 static_count=0
+[2026-03-26 02:25:32] move_click hwnd=1705672 tag=patrol_p2 point=(655, 502) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:25:32] move_step hwnd=1705672 step=16 target=p2 motion=23.516805725139058 static_count=0
+[2026-03-26 02:25:34] move_click hwnd=1705672 tag=patrol_p1 point=(433, 507) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:34] move_step hwnd=1705672 step=17 target=p1 motion=28.158679283679284 static_count=0
+[2026-03-26 02:25:36] move_click hwnd=1705672 tag=patrol_p2 point=(641, 498) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:25:36] move_step hwnd=1705672 step=18 target=p2 motion=27.010090218423553 static_count=0
+[2026-03-26 02:25:37] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:25:37] map_open_not_detected hwnd=1705672
+[2026-03-26 02:25:37] map_target_clicked hwnd=1705672 target=(610, 432) source=game_coord(120.2,144.0) trigger_mode=always stuck=False
+[2026-03-26 02:25:37] move_click hwnd=1705672 tag=patrol_p1 point=(445, 511) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:37] move_step hwnd=1705672 step=19 target=p1 motion=29.264431556098224 static_count=0
+[2026-03-26 02:25:39] move_click hwnd=1705672 tag=patrol_p2 point=(657, 509) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:25:39] move_step hwnd=1705672 step=20 target=p2 motion=55.97625830959164 static_count=0
+[2026-03-26 02:25:40] auto_train_stop
+[2026-03-26 02:25:47] auto_train_start
+[2026-03-26 02:25:47] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:25:47] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:25:47] map_open_not_detected hwnd=1705672
+[2026-03-26 02:25:47] map_target_clicked hwnd=1705672 target=(766, 403) source=game_coord(162.8,131.5) trigger_mode=always stuck=False
+[2026-03-26 02:25:47] move_click hwnd=1705672 tag=patrol_p1 point=(439, 508) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:47] move_step hwnd=1705672 step=21 target=p1 motion=63.01527947361281 static_count=0
+[2026-03-26 02:25:49] move_click hwnd=1705672 tag=patrol_p2 point=(659, 518) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:25:49] move_step hwnd=1705672 step=22 target=p2 motion=56.017992809659475 static_count=0
+[2026-03-26 02:25:51] move_click hwnd=1705672 tag=patrol_p1 point=(451, 503) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:25:51] move_step hwnd=1705672 step=23 target=p1 motion=34.44179894179894 static_count=0
+[2026-03-26 02:25:52] move_click hwnd=1705672 tag=patrol_p2 point=(654, 510) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:25:52] move_step hwnd=1705672 step=24 target=p2 motion=0.0 static_count=1
+[2026-03-26 02:25:54] move_click hwnd=1705672 tag=patrol_p1 point=(439, 498) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:25:54] move_step hwnd=1705672 step=25 target=p1 motion=38.1772147605481 static_count=0
+[2026-03-26 02:25:56] move_click hwnd=1705672 tag=patrol_p2 point=(647, 503) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:25:56] move_step hwnd=1705672 step=26 target=p2 motion=44.6082790666124 static_count=0
+[2026-03-26 02:25:57] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:25:57] map_open_not_detected hwnd=1705672
+[2026-03-26 02:25:57] map_target_clicked hwnd=1705672 target=(721, 430) source=game_coord(150.4,143.2) trigger_mode=always stuck=False
+[2026-03-26 02:25:57] move_click hwnd=1705672 tag=patrol_p1 point=(439, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:25:57] move_step hwnd=1705672 step=27 target=p1 motion=32.231905440238776 static_count=0
+[2026-03-26 02:25:59] move_click hwnd=1705672 tag=patrol_p2 point=(651, 498) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:25:59] move_step hwnd=1705672 step=28 target=p2 motion=23.38919413919414 static_count=0
+[2026-03-26 02:26:01] move_click hwnd=1705672 tag=patrol_p1 point=(445, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:26:01] move_step hwnd=1705672 step=29 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:26:02] move_click hwnd=1705672 tag=patrol_p2 point=(658, 500) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:26:02] move_step hwnd=1705672 step=30 target=p2 motion=0.0 static_count=2
+[2026-03-26 02:26:04] move_click hwnd=1705672 tag=patrol_p1 point=(439, 507) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:26:04] move_step hwnd=1705672 step=31 target=p1 motion=0.0 static_count=3
+[2026-03-26 02:26:04] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(418, 676)
+[2026-03-26 02:26:04] move_click hwnd=1705672 tag=unstuck_motion point=(418, 676) zone=(17, 28) same_zone_count=1
+[2026-03-26 02:26:06] move_click hwnd=1705672 tag=patrol_p2 point=(643, 506) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:26:06] move_step hwnd=1705672 step=32 target=p2 motion=0.0 static_count=1
+[2026-03-26 02:26:07] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:26:07] map_open_not_detected hwnd=1705672
+[2026-03-26 02:26:07] map_target_clicked hwnd=1705672 target=(733, 413) source=game_coord(153.9,136.0) trigger_mode=always stuck=False
+[2026-03-26 02:26:07] move_click hwnd=1705672 tag=patrol_p1 point=(449, 513) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:26:07] move_step hwnd=1705672 step=33 target=p1 motion=61.290225206891876 static_count=0
+[2026-03-26 02:26:09] move_click hwnd=1705672 tag=patrol_p2 point=(647, 511) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:26:09] move_step hwnd=1705672 step=34 target=p2 motion=57.829534662868 static_count=0
+[2026-03-26 02:26:11] move_click hwnd=1705672 tag=patrol_p1 point=(434, 516) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:26:11] move_step hwnd=1705672 step=35 target=p1 motion=0.7450312033645367 static_count=1
+[2026-03-26 02:26:12] move_click hwnd=1705672 tag=patrol_p2 point=(655, 498) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:26:12] move_step hwnd=1705672 step=36 target=p2 motion=0.7702991452991453 static_count=2
+[2026-03-26 02:26:14] move_click hwnd=1705672 tag=patrol_p1 point=(437, 511) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:26:14] move_step hwnd=1705672 step=37 target=p1 motion=0.7487959571292905 static_count=3
+[2026-03-26 02:26:14] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(451, 676)
+[2026-03-26 02:26:14] move_click hwnd=1705672 tag=unstuck_motion point=(451, 676) zone=(18, 28) same_zone_count=1
+[2026-03-26 02:26:16] move_click hwnd=1705672 tag=patrol_p2 point=(649, 514) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:26:16] move_step hwnd=1705672 step=38 target=p2 motion=40.31578144078144 static_count=0
+[2026-03-26 02:26:17] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:26:18] map_open_not_detected hwnd=1705672
+[2026-03-26 02:26:18] map_target_clicked hwnd=1705672 target=(609, 473) source=game_coord(120.0,161.8) trigger_mode=always stuck=False
+[2026-03-26 02:26:18] move_click hwnd=1705672 tag=patrol_p1 point=(440, 506) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:26:18] move_step hwnd=1705672 step=39 target=p1 motion=31.26231176231176 static_count=0
+[2026-03-26 02:26:19] move_click hwnd=1705672 tag=patrol_p2 point=(658, 499) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:26:19] move_step hwnd=1705672 step=40 target=p2 motion=56.440204856871524 static_count=0
+[2026-03-26 02:26:21] move_click hwnd=1705672 tag=patrol_p1 point=(432, 510) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:26:21] move_step hwnd=1705672 step=41 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:26:22] move_click hwnd=1705672 tag=patrol_p2 point=(656, 502) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:26:22] move_step hwnd=1705672 step=42 target=p2 motion=0.0 static_count=2
+[2026-03-26 02:26:24] move_click hwnd=1705672 tag=patrol_p1 point=(435, 508) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:26:24] move_step hwnd=1705672 step=43 target=p1 motion=0.0 static_count=3
+[2026-03-26 02:26:24] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(458, 676)
+[2026-03-26 02:26:24] move_click hwnd=1705672 tag=unstuck_motion point=(458, 676) zone=(19, 28) same_zone_count=1
+[2026-03-26 02:31:46] map_route_saved point=1 ratio=(0.904,0.697)
+[2026-03-26 02:31:52] map_route_saved point=2 ratio=(0.950,0.688)
+[2026-03-26 02:31:59] map_route_saved point=3 ratio=(0.985,0.698)
+[2026-03-26 02:32:03] map_route_saved point=4 ratio=(0.999,0.688)
+[2026-03-26 02:32:05] auto_train_start
+[2026-03-26 02:32:05] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:32:05] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:32:05] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:32:05] map_open_not_detected hwnd=1705672
+[2026-03-26 02:32:05] map_target_clicked hwnd=1705672 target=(949, 478) source=route_point_1/4 trigger_mode=always stuck=False
+[2026-03-26 02:32:05] move_click hwnd=1705672 tag=patrol_p1 point=(447, 512) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:32:05] move_step hwnd=1705672 step=1 target=p1 motion=na static_count=0
+[2026-03-26 02:32:07] move_click hwnd=1705672 tag=patrol_p2 point=(641, 501) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:32:07] move_step hwnd=1705672 step=2 target=p2 motion=51.23656898656898 static_count=0
+[2026-03-26 02:32:09] move_click hwnd=1705672 tag=patrol_p1 point=(434, 517) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:32:09] move_step hwnd=1705672 step=3 target=p1 motion=54.35524352191019 static_count=0
+[2026-03-26 02:32:10] move_click hwnd=1705672 tag=patrol_p2 point=(645, 515) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:32:10] move_step hwnd=1705672 step=4 target=p2 motion=64.15845882512549 static_count=0
+[2026-03-26 02:32:11] auto_train_stop
+[2026-03-26 02:33:32] map_route_saved point=1 ratio=(0.467,0.324)
+[2026-03-26 02:33:37] map_route_saved point=2 ratio=(0.501,0.296)
+[2026-03-26 02:33:42] map_route_saved point=3 ratio=(0.556,0.329)
+[2026-03-26 02:33:47] map_route_saved point=4 ratio=(0.504,0.362)
+[2026-03-26 02:33:48] auto_train_start
+[2026-03-26 02:33:48] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:33:48] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:33:48] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:33:49] map_open_not_detected hwnd=1705672
+[2026-03-26 02:33:49] map_target_clicked hwnd=1705672 target=(490, 222) source=route_point_1/4 trigger_mode=always stuck=False
+[2026-03-26 02:33:49] move_click hwnd=1705672 tag=patrol_p1 point=(446, 500) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:33:49] move_step hwnd=1705672 step=1 target=p1 motion=na static_count=0
+[2026-03-26 02:33:50] move_click hwnd=1705672 tag=patrol_p2 point=(649, 500) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:33:50] move_step hwnd=1705672 step=2 target=p2 motion=56.86689390856058 static_count=0
+[2026-03-26 02:33:52] move_click hwnd=1705672 tag=patrol_p1 point=(441, 502) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:33:52] move_step hwnd=1705672 step=3 target=p1 motion=46.588013838013836 static_count=0
+[2026-03-26 02:33:54] move_click hwnd=1705672 tag=patrol_p2 point=(648, 517) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:33:54] move_step hwnd=1705672 step=4 target=p2 motion=0.0 static_count=1
+[2026-03-26 02:33:55] move_click hwnd=1705672 tag=patrol_p1 point=(438, 507) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:33:55] move_step hwnd=1705672 step=5 target=p1 motion=0.0 static_count=2
+[2026-03-26 02:33:57] move_click hwnd=1705672 tag=patrol_p2 point=(645, 514) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:33:57] move_step hwnd=1705672 step=6 target=p2 motion=0.0 static_count=3
+[2026-03-26 02:33:57] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(664, 305)
+[2026-03-26 02:33:57] move_click hwnd=1705672 tag=unstuck_motion point=(664, 305) zone=(27, 12) same_zone_count=1
+[2026-03-26 02:33:59] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:33:59] map_open_not_detected hwnd=1705672
+[2026-03-26 02:33:59] map_target_clicked hwnd=1705672 target=(526, 203) source=route_point_2/4 trigger_mode=always stuck=False
+[2026-03-26 02:33:59] move_click hwnd=1705672 tag=patrol_p1 point=(440, 515) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:33:59] move_step hwnd=1705672 step=7 target=p1 motion=50.01845068511735 static_count=0
+[2026-03-26 02:34:00] move_click hwnd=1705672 tag=patrol_p2 point=(658, 514) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:34:00] move_step hwnd=1705672 step=8 target=p2 motion=50.18566001899335 static_count=0
+[2026-03-26 02:34:02] move_click hwnd=1705672 tag=patrol_p1 point=(436, 515) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:02] move_step hwnd=1705672 step=9 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:34:04] move_click hwnd=1705672 tag=patrol_p2 point=(657, 505) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:34:04] move_step hwnd=1705672 step=10 target=p2 motion=0.0 static_count=2
+[2026-03-26 02:34:05] move_click hwnd=1705672 tag=patrol_p1 point=(441, 512) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:05] move_step hwnd=1705672 step=11 target=p1 motion=0.0 static_count=3
+[2026-03-26 02:34:05] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(457, 676)
+[2026-03-26 02:34:05] move_click hwnd=1705672 tag=unstuck_motion point=(457, 676) zone=(19, 28) same_zone_count=1
+[2026-03-26 02:34:07] move_click hwnd=1705672 tag=patrol_p2 point=(659, 509) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:34:07] move_step hwnd=1705672 step=12 target=p2 motion=0.06674806674806674 static_count=1
+[2026-03-26 02:34:09] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:34:09] map_open_not_detected hwnd=1705672
+[2026-03-26 02:34:09] map_target_clicked hwnd=1705672 target=(584, 226) source=route_point_3/4 trigger_mode=always stuck=False
+[2026-03-26 02:34:09] move_click hwnd=1705672 tag=patrol_p1 point=(435, 499) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:34:09] move_step hwnd=1705672 step=13 target=p1 motion=0.0 static_count=2
+[2026-03-26 02:34:11] move_click hwnd=1705672 tag=patrol_p2 point=(655, 502) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:34:11] move_step hwnd=1705672 step=14 target=p2 motion=60.40340523673857 static_count=0
+[2026-03-26 02:34:12] move_click hwnd=1705672 tag=patrol_p1 point=(444, 513) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:12] move_step hwnd=1705672 step=15 target=p1 motion=49.49014719848053 static_count=0
+[2026-03-26 02:34:14] move_click hwnd=1705672 tag=patrol_p2 point=(642, 516) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:34:14] move_step hwnd=1705672 step=16 target=p2 motion=0.21972934472934472 static_count=1
+[2026-03-26 02:34:16] move_click hwnd=1705672 tag=patrol_p1 point=(445, 511) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:16] move_step hwnd=1705672 step=17 target=p1 motion=0.21972934472934472 static_count=2
+[2026-03-26 02:34:17] move_click hwnd=1705672 tag=patrol_p2 point=(658, 511) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:34:17] move_step hwnd=1705672 step=18 target=p2 motion=0.21972934472934472 static_count=3
+[2026-03-26 02:34:17] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(628, 310)
+[2026-03-26 02:34:17] move_click hwnd=1705672 tag=unstuck_motion point=(628, 310) zone=(26, 12) same_zone_count=1
+[2026-03-26 02:34:19] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:34:19] map_open_not_detected hwnd=1705672
+[2026-03-26 02:34:19] map_target_clicked hwnd=1705672 target=(529, 248) source=route_point_4/4 trigger_mode=always stuck=False
+[2026-03-26 02:34:19] move_click hwnd=1705672 tag=patrol_p1 point=(437, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:19] move_step hwnd=1705672 step=19 target=p1 motion=0.21972934472934472 static_count=1
+[2026-03-26 02:34:21] move_click hwnd=1705672 tag=patrol_p2 point=(648, 500) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:34:21] move_step hwnd=1705672 step=20 target=p2 motion=22.17891059557726 static_count=0
+[2026-03-26 02:34:22] move_click hwnd=1705672 tag=patrol_p1 point=(449, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:22] move_step hwnd=1705672 step=21 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:34:24] move_click hwnd=1705672 tag=patrol_p2 point=(657, 503) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:34:24] move_step hwnd=1705672 step=22 target=p2 motion=0.0 static_count=2
+[2026-03-26 02:34:26] move_click hwnd=1705672 tag=patrol_p1 point=(432, 512) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:26] move_step hwnd=1705672 step=23 target=p1 motion=0.0 static_count=3
+[2026-03-26 02:34:26] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(458, 676)
+[2026-03-26 02:34:26] move_click hwnd=1705672 tag=unstuck_motion point=(458, 676) zone=(19, 28) same_zone_count=1
+[2026-03-26 02:34:27] move_click hwnd=1705672 tag=patrol_p2 point=(657, 506) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:34:27] move_step hwnd=1705672 step=24 target=p2 motion=0.0 static_count=1
+[2026-03-26 02:34:29] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False
+[2026-03-26 02:34:29] map_open_not_detected hwnd=1705672
+[2026-03-26 02:34:29] map_target_clicked hwnd=1705672 target=(490, 222) source=route_point_1/4 trigger_mode=always stuck=False
+[2026-03-26 02:34:29] move_click hwnd=1705672 tag=patrol_p1 point=(448, 502) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:34:29] move_step hwnd=1705672 step=25 target=p1 motion=0.0 static_count=2
+[2026-03-26 02:34:31] move_click hwnd=1705672 tag=patrol_p2 point=(658, 518) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:34:31] move_step hwnd=1705672 step=26 target=p2 motion=22.180453805453805 static_count=0
+[2026-03-26 02:34:33] move_click hwnd=1705672 tag=patrol_p1 point=(439, 510) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:33] move_step hwnd=1705672 step=27 target=p1 motion=0.1515059015059015 static_count=1
+[2026-03-26 02:34:34] move_click hwnd=1705672 tag=patrol_p2 point=(660, 514) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:34:34] move_step hwnd=1705672 step=28 target=p2 motion=0.0 static_count=2
+[2026-03-26 02:34:36] move_click hwnd=1705672 tag=patrol_p1 point=(447, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:34:36] move_step hwnd=1705672 step=29 target=p1 motion=0.0 static_count=3
+[2026-03-26 02:34:36] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(465, 676)
+[2026-03-26 02:34:36] move_click hwnd=1705672 tag=unstuck_motion point=(465, 676) zone=(19, 28) same_zone_count=1
+[2026-03-26 02:34:38] move_click hwnd=1705672 tag=patrol_p2 point=(649, 507) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:34:38] move_step hwnd=1705672 step=30 target=p2 motion=0.0 static_count=1
+[2026-03-26 02:36:11] map_route_saved point=1 ratio=(0.463,0.328)
+[2026-03-26 02:36:16] map_route_saved point=2 ratio=(0.508,0.300)
+[2026-03-26 02:36:20] map_route_saved point=3 ratio=(0.564,0.325)
+[2026-03-26 02:36:24] map_route_saved point=4 ratio=(0.510,0.367)
+[2026-03-26 02:36:25] auto_train_start
+[2026-03-26 02:36:25] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:36:25] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:36:25] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False via=post
+[2026-03-26 02:36:26] map_button_retry hwnd=1705672 point=(919, 120) via=send
+[2026-03-26 02:36:26] map_open_not_detected hwnd=1705672 skip_target_click=1
+[2026-03-26 02:36:26] move_click hwnd=1705672 tag=patrol_p1 point=(439, 509) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:36:26] move_step hwnd=1705672 step=1 target=p1 motion=na static_count=0
+[2026-03-26 02:36:28] move_click hwnd=1705672 tag=patrol_p2 point=(647, 511) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:36:28] move_step hwnd=1705672 step=2 target=p2 motion=0.4575362908696242 static_count=1
+[2026-03-26 02:36:29] move_click hwnd=1705672 tag=patrol_p1 point=(441, 500) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:36:29] move_step hwnd=1705672 step=3 target=p1 motion=0.3749152082485416 static_count=2
+[2026-03-26 02:36:31] move_click hwnd=1705672 tag=patrol_p2 point=(647, 518) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:36:31] move_step hwnd=1705672 step=4 target=p2 motion=0.0 static_count=3
+[2026-03-26 02:36:31] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(631, 330)
+[2026-03-26 02:36:31] move_click hwnd=1705672 tag=unstuck_motion point=(631, 330) zone=(26, 13) same_zone_count=1
+[2026-03-26 02:36:33] move_click hwnd=1705672 tag=patrol_p1 point=(439, 506) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:36:33] move_step hwnd=1705672 step=5 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:36:34] move_click hwnd=1705672 tag=patrol_p2 point=(652, 502) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:36:34] move_step hwnd=1705672 step=6 target=p2 motion=37.60080043413377 static_count=0
+[2026-03-26 02:36:36] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False via=post
+[2026-03-26 02:36:36] map_button_retry hwnd=1705672 point=(919, 120) via=send
+[2026-03-26 02:36:36] map_open_not_detected hwnd=1705672 skip_target_click=1
+[2026-03-26 02:36:36] move_click hwnd=1705672 tag=patrol_p1 point=(435, 516) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:36:36] move_step hwnd=1705672 step=7 target=p1 motion=17.73416090082757 static_count=0
+[2026-03-26 02:36:38] move_click hwnd=1705672 tag=patrol_p2 point=(655, 505) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:36:38] move_step hwnd=1705672 step=8 target=p2 motion=37.86903066069733 static_count=0
+[2026-03-26 02:36:40] move_click hwnd=1705672 tag=patrol_p1 point=(440, 498) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:36:40] move_step hwnd=1705672 step=9 target=p1 motion=31.293532085198752 static_count=0
+[2026-03-26 02:36:42] move_click hwnd=1705672 tag=patrol_p2 point=(644, 506) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:36:42] move_step hwnd=1705672 step=10 target=p2 motion=0.0 static_count=1
+[2026-03-26 02:36:43] move_click hwnd=1705672 tag=patrol_p1 point=(432, 518) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:36:43] move_step hwnd=1705672 step=11 target=p1 motion=0.0 static_count=2
+[2026-03-26 02:36:45] move_click hwnd=1705672 tag=patrol_p2 point=(656, 503) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:36:45] move_step hwnd=1705672 step=12 target=p2 motion=0.0 static_count=3
+[2026-03-26 02:36:45] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(631, 319)
+[2026-03-26 02:36:45] move_click hwnd=1705672 tag=unstuck_motion point=(631, 319) zone=(26, 13) same_zone_count=1
+[2026-03-26 02:36:47] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False via=post
+[2026-03-26 02:36:47] map_button_retry hwnd=1705672 point=(919, 120) via=send
+[2026-03-26 02:36:47] map_open_not_detected hwnd=1705672 skip_target_click=1
+[2026-03-26 02:36:47] move_click hwnd=1705672 tag=patrol_p1 point=(445, 506) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:36:47] move_step hwnd=1705672 step=13 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:36:49] move_click hwnd=1705672 tag=patrol_p2 point=(641, 509) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:36:49] move_step hwnd=1705672 step=14 target=p2 motion=2.3658594491927825 static_count=0
+[2026-03-26 02:36:50] move_click hwnd=1705672 tag=patrol_p1 point=(432, 498) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:36:50] move_step hwnd=1705672 step=15 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:36:52] move_click hwnd=1705672 tag=patrol_p2 point=(647, 512) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:36:52] move_step hwnd=1705672 step=16 target=p2 motion=0.0 static_count=2
+[2026-03-26 02:36:54] move_click hwnd=1705672 tag=patrol_p1 point=(445, 508) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:36:54] move_step hwnd=1705672 step=17 target=p1 motion=0.0 static_count=3
+[2026-03-26 02:36:54] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(448, 676)
+[2026-03-26 02:36:54] move_click hwnd=1705672 tag=unstuck_motion point=(448, 676) zone=(18, 28) same_zone_count=1
+[2026-03-26 02:36:55] move_click hwnd=1705672 tag=patrol_p2 point=(647, 506) zone=(26, 21) same_zone_count=1
+[2026-03-26 02:36:55] move_step hwnd=1705672 step=18 target=p2 motion=2.2301248134581466 static_count=0
+[2026-03-26 02:36:57] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=False via=post
+[2026-03-26 02:36:57] map_button_retry hwnd=1705672 point=(919, 120) via=send
+[2026-03-26 02:36:58] map_open_not_detected hwnd=1705672 skip_target_click=1
+[2026-03-26 02:36:58] move_click hwnd=1705672 tag=patrol_p1 point=(445, 508) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:36:58] move_step hwnd=1705672 step=19 target=p1 motion=3.369217202550536 static_count=0
+[2026-03-26 02:36:59] move_click hwnd=1705672 tag=patrol_p2 point=(648, 500) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:36:59] move_step hwnd=1705672 step=20 target=p2 motion=0.0 static_count=1
+[2026-03-26 02:37:01] move_click hwnd=1705672 tag=patrol_p1 point=(438, 508) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:37:01] move_step hwnd=1705672 step=21 target=p1 motion=0.0 static_count=2
+[2026-03-26 02:37:03] move_click hwnd=1705672 tag=patrol_p2 point=(647, 502) zone=(26, 20) same_zone_count=1
+[2026-03-26 02:37:03] move_step hwnd=1705672 step=22 target=p2 motion=1.3010446343779678 static_count=3
+[2026-03-26 02:37:03] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(657, 350)
+[2026-03-26 02:37:03] move_click hwnd=1705672 tag=unstuck_motion point=(657, 350) zone=(27, 14) same_zone_count=1
+[2026-03-26 02:37:04] move_click hwnd=1705672 tag=patrol_p1 point=(443, 503) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:37:04] move_step hwnd=1705672 step=23 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:37:06] move_click hwnd=1705672 tag=patrol_p2 point=(651, 503) zone=(27, 20) same_zone_count=1
+[2026-03-26 02:37:06] move_step hwnd=1705672 step=24 target=p2 motion=0.0 static_count=2
+[2026-03-26 02:37:08] map_button_clicked hwnd=1705672 point=(919, 120) trigger_mode=always stuck=True via=post
+[2026-03-26 02:37:08] map_button_retry hwnd=1705672 point=(919, 120) via=send
+[2026-03-26 02:37:08] map_open_not_detected hwnd=1705672 skip_target_click=1
+[2026-03-26 02:37:08] move_click hwnd=1705672 tag=patrol_p1 point=(439, 503) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:37:08] move_step hwnd=1705672 step=25 target=p1 motion=0.0 static_count=3
+[2026-03-26 02:37:10] move_click hwnd=1705672 tag=patrol_p2 point=(649, 516) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:37:10] move_step hwnd=1705672 step=26 target=p2 motion=2.2108601275267943 static_count=0
+[2026-03-26 02:37:12] move_click hwnd=1705672 tag=patrol_p1 point=(449, 498) zone=(18, 20) same_zone_count=1
+[2026-03-26 02:37:12] move_step hwnd=1705672 step=27 target=p1 motion=0.0 static_count=1
+[2026-03-26 02:37:13] move_click hwnd=1705672 tag=patrol_p2 point=(648, 507) zone=(27, 21) same_zone_count=1
+[2026-03-26 02:37:13] move_step hwnd=1705672 step=28 target=p2 motion=0.0 static_count=2
+[2026-03-26 02:37:15] move_click hwnd=1705672 tag=patrol_p1 point=(432, 514) zone=(18, 21) same_zone_count=1
+[2026-03-26 02:37:15] move_step hwnd=1705672 step=29 target=p1 motion=0.0 static_count=3
+[2026-03-26 02:37:15] motion_stuck_detected hwnd=1705672 static_count=3 reverse_click=(421, 666)
+[2026-03-26 02:37:15] move_click hwnd=1705672 tag=unstuck_motion point=(421, 666) zone=(17, 27) same_zone_count=1
+[2026-03-26 02:58:00] macro_mode_set mode=two_point
+[2026-03-26 02:58:10] macro_point_saved name=a ratio=(0.330,0.465)
+[2026-03-26 02:58:15] macro_point_saved name=b ratio=(0.661,0.813)
+[2026-03-26 02:58:17] auto_train_start
+[2026-03-26 02:58:17] screen_scale hwnd=1705672 capture=1050x686 base=1050x686 scale_x=1.000 scale_y=1.000
+[2026-03-26 02:58:17] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:58:17] move_click hwnd=1705672 tag=macro_2p_a point=(347, 319) zone=(14, 13) same_zone_count=1
+[2026-03-26 02:58:17] move_step hwnd=1705672 step=1 target=macro_2p_a motion=na static_count=0
+[2026-03-26 02:58:19] move_click hwnd=1705672 tag=macro_2p_b point=(694, 558) zone=(28, 23) same_zone_count=1
+[2026-03-26 02:58:19] move_step hwnd=1705672 step=2 target=macro_2p_b motion=32.765347307013975 static_count=0
+[2026-03-26 02:58:20] move_click hwnd=1705672 tag=macro_2p_a point=(347, 319) zone=(14, 13) same_zone_count=1
+[2026-03-26 02:58:20] move_step hwnd=1705672 step=3 target=macro_2p_a motion=44.450803825803824 static_count=0
+[2026-03-26 02:58:22] move_click hwnd=1705672 tag=macro_2p_b point=(694, 558) zone=(28, 23) same_zone_count=1
+[2026-03-26 02:58:22] move_step hwnd=1705672 step=4 target=macro_2p_b motion=41.66466558133225 static_count=0
+[2026-03-26 02:58:24] move_click hwnd=1705672 tag=macro_2p_a point=(347, 319) zone=(14, 13) same_zone_count=1
+[2026-03-26 02:58:24] move_step hwnd=1705672 step=5 target=macro_2p_a motion=47.54663546330213 static_count=0
+[2026-03-26 02:58:25] auto_train_stop
+[2026-03-26 02:58:27] macro_mode_set mode=circle
+[2026-03-26 02:58:32] macro_point_saved name=center ratio=(0.460,0.564)
+[2026-03-26 02:58:34] auto_train_start
+[2026-03-26 02:58:34] train_setup hwnd=1705672 mode=chat_mat p1=(441, 508) p2=(651, 508) distance=210.00
+[2026-03-26 02:58:34] move_click hwnd=1705672 tag=macro_circle point=(603, 387) zone=(25, 16) same_zone_count=1
+[2026-03-26 02:58:34] move_step hwnd=1705672 step=6 target=macro_circle motion=49.16091778591779 static_count=0
+[2026-03-26 02:58:36] move_click hwnd=1705672 tag=macro_circle point=(567, 471) zone=(23, 19) same_zone_count=1
+[2026-03-26 02:58:36] move_step hwnd=1705672 step=7 target=macro_circle motion=30.668973002306334 static_count=0
+[2026-03-26 02:58:38] move_click hwnd=1705672 tag=macro_circle point=(483, 507) zone=(20, 21) same_zone_count=1
+[2026-03-26 02:58:38] move_step hwnd=1705672 step=8 target=macro_circle motion=44.62710283543617 static_count=0
+[2026-03-26 02:58:39] move_click hwnd=1705672 tag=macro_circle point=(398, 471) zone=(16, 19) same_zone_count=1
+[2026-03-26 02:58:39] move_step hwnd=1705672 step=9 target=macro_circle motion=48.28010107176774 static_count=0
+[2026-03-26 02:58:41] move_click hwnd=1705672 tag=macro_circle point=(363, 387) zone=(15, 16) same_zone_count=1
+[2026-03-26 02:58:41] move_step hwnd=1705672 step=10 target=macro_circle motion=0.07276828110161443 static_count=1
+[2026-03-26 02:58:43] move_click hwnd=1705672 tag=macro_circle point=(398, 302) zone=(16, 12) same_zone_count=1
+[2026-03-26 02:58:43] move_step hwnd=1705672 step=11 target=macro_circle motion=0.07276828110161443 static_count=2
+[2026-03-26 02:58:44] move_click hwnd=1705672 tag=macro_circle point=(483, 267) zone=(20, 11) same_zone_count=1
+[2026-03-26 02:58:44] move_step hwnd=1705672 step=12 target=macro_circle motion=45.5991045991046 static_count=0
+[2026-03-26 02:58:46] move_click hwnd=1705672 tag=macro_circle point=(567, 302) zone=(23, 12) same_zone_count=1
+[2026-03-26 02:58:46] move_step hwnd=1705672 step=13 target=macro_circle motion=43.93825464658798 static_count=0
+[2026-03-26 02:58:48] move_click hwnd=1705672 tag=macro_circle point=(603, 387) zone=(25, 16) same_zone_count=1
+[2026-03-26 02:58:48] move_step hwnd=1705672 step=14 target=macro_circle motion=36.24052028218695 static_count=0
+[2026-03-26 02:58:49] move_click hwnd=1705672 tag=macro_circle point=(567, 471) zone=(23, 19) same_zone_count=1
+[2026-03-26 02:58:49] move_step hwnd=1705672 step=15 target=macro_circle motion=36.9791921041921 static_count=0
+[2026-03-26 02:58:51] move_click hwnd=1705672 tag=macro_circle point=(483, 507) zone=(20, 21) same_zone_count=1
+[2026-03-26 02:58:51] move_step hwnd=1705672 step=16 target=macro_circle motion=47.32694003527337 static_count=0
+[2026-03-26 02:58:53] move_click hwnd=1705672 tag=macro_circle point=(398, 471) zone=(16, 19) same_zone_count=1
+[2026-03-26 02:58:53] move_step hwnd=1705672 step=17 target=macro_circle motion=57.34167684167684 static_count=0

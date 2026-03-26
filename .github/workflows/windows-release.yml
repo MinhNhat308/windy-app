@@ -1,0 +1,89 @@
+name: Build Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --upgrade pyinstaller pyinstaller-hooks-contrib
+          python -m pip install --upgrade PyQt5 pywin32 opencv-python numpy Pillow pytesseract openpyxl PyAutoGUI pyodbc python-dotenv future click colorama pytz
+
+      - name: Build package
+        shell: cmd
+        run: build_windy_release.bat
+
+      - name: Prepare release assets
+        id: prepare
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            $tag = "manual-${{ github.run_number }}"
+          }
+
+          $assetName = "Windy-VPT-Release-$tag.zip"
+          Copy-Item -Path "Windy-VPT-Release.zip" -Destination $assetName -Force
+
+          $config = Get-Content "publish_config.json" -Raw | ConvertFrom-Json
+          $app = Get-Content "app_version.json" -Raw | ConvertFrom-Json
+
+          $entryFolder = [string]$config.entry_folder
+          if ([string]::IsNullOrWhiteSpace($entryFolder)) { $entryFolder = "Windy - VPT App" }
+
+          $entryExe = [string]$config.entry_exe
+          if ([string]::IsNullOrWhiteSpace($entryExe)) { $entryExe = "Windy - VPT App.exe" }
+
+          $notes = ""
+          if (Test-Path "release_notes.txt") {
+            $notes = Get-Content "release_notes.txt" -Raw
+          }
+
+          $manifest = @{
+            version = [string]$app.version
+            package_url = "https://github.com/${{ github.repository }}/releases/download/$tag/$assetName"
+            entry_folder = $entryFolder
+            entry_exe = $entryExe
+            notes = $notes
+          }
+
+          $manifest | ConvertTo-Json -Depth 5 | Set-Content -Path "update_manifest.json" -Encoding UTF8
+
+          "asset_name=$assetName" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windy-release-${{ github.run_number }}
+          path: |
+            ${{ steps.prepare.outputs.asset_name }}
+            update_manifest.json
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.prepare.outputs.asset_name }}
+            update_manifest.json
+          body_path: release_notes.txt

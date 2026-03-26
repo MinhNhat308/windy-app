@@ -1,0 +1,31 @@
+[2026-03-24 15:26:38] Auto Thai Co started
+[2026-03-24 15:26:38] heartbeat state=nhanQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 15:26:43] Auto Thai Co stopped
+[2026-03-24 15:28:49] Auto Thai Co started
+[2026-03-24 15:28:49] heartbeat state=nhanQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 15:33:49] auto_refresh_skip hwnd=461408 reason=no_button_detected
+[2026-03-24 15:33:49] auto_refresh_skip hwnd=1901652 reason=no_button_detected
+[2026-03-24 15:33:49] heartbeat state=boQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 15:38:50] auto_refresh_skip hwnd=461408 reason=no_button_detected
+[2026-03-24 15:38:50] auto_refresh_skip hwnd=1901652 reason=no_button_detected
+[2026-03-24 15:38:50] heartbeat state=boQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 15:43:50] auto_refresh_skip hwnd=461408 reason=no_button_detected
+[2026-03-24 15:43:50] auto_refresh_skip hwnd=1901652 reason=no_button_detected
+[2026-03-24 15:43:50] heartbeat state=boQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 15:48:51] heartbeat state=nhanQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 15:53:52] auto_refresh_skip hwnd=461408 reason=no_button_detected
+[2026-03-24 15:53:52] auto_refresh_skip hwnd=1901652 reason=no_button_detected
+[2026-03-24 15:53:52] heartbeat state=boQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 15:58:52] auto_refresh_skip hwnd=461408 reason=no_button_detected
+[2026-03-24 15:58:52] auto_refresh_skip hwnd=1901652 reason=no_button_detected
+[2026-03-24 15:58:52] heartbeat state=boQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 16:03:53] auto_refresh_skip hwnd=461408 reason=no_button_detected
+[2026-03-24 16:03:53] auto_refresh_skip hwnd=1901652 reason=no_button_detected
+[2026-03-24 16:03:53] heartbeat state=boQ1 hwnd1=461408 hwnd2=1901652
+[2026-03-24 16:06:10] Auto Thai Co stopped
+[2026-03-24 18:26:04] Auto Thai Co started
+[2026-03-24 18:26:04] heartbeat state=nhanQ1 hwnd1=853534 hwnd2=919338
+[2026-03-26 22:14:33] Auto Thai Co started
+[2026-03-26 22:14:33] auto_refresh_skip hwnd=657602 reason=no_button_detected
+[2026-03-26 22:14:33] heartbeat state=nhanQ1 hwnd1=330366 hwnd2=657602
+[2026-03-26 22:15:35] Auto Thai Co stopped

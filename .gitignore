@@ -1,0 +1,11 @@
+/build/
+/dist/
+/release/
+/*.zip
+/venv/Include/
+/venv/Lib/
+/venv/Scripts/
+/venv/pyvenv.cfg
+/venv/
+__pycache__/
+.idea/
