@@ -205,51 +205,87 @@ class Ui_mainWindow(object):
         spacerItem2 = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.verticalLayout_3.addItem(spacerItem2)
         self.tabWidget.addTab(self.autoTab, "")
+
+        # Tele tab — panel gắn runtime trong mainFile
+        self.teleTab = QtWidgets.QWidget()
+        self.teleTab.setObjectName("teleTab")
+        self.teleTabLayout = QtWidgets.QVBoxLayout(self.teleTab)
+        self.teleTabLayout.setContentsMargins(16, 16, 16, 16)
+        self.teleTabLayout.setSpacing(10)
+        self.teleHeaderCard = QtWidgets.QFrame(self.teleTab)
+        self.teleHeaderCard.setObjectName("teleHeaderCard")
+        self.teleHeaderLayout = QtWidgets.QVBoxLayout(self.teleHeaderCard)
+        self.teleHeaderLayout.setContentsMargins(18, 14, 18, 14)
+        self.teleHeaderLayout.setSpacing(2)
+        self.teleTitleLabel = QtWidgets.QLabel(self.teleHeaderCard)
+        teleTitleFont = QtGui.QFont()
+        teleTitleFont.setFamily("Segoe UI")
+        teleTitleFont.setPointSize(19)
+        teleTitleFont.setWeight(75)
+        teleTitleFont.setBold(True)
+        self.teleTitleLabel.setFont(teleTitleFont)
+        self.teleTitleLabel.setObjectName("teleTitleLabel")
+        self.teleHeaderLayout.addWidget(self.teleTitleLabel)
+        self.teleDescLabel = QtWidgets.QLabel(self.teleHeaderCard)
+        self.teleDescLabel.setWordWrap(True)
+        self.teleDescLabel.setObjectName("teleDescLabel")
+        self.teleHeaderLayout.addWidget(self.teleDescLabel)
+        self.teleTabLayout.addWidget(self.teleHeaderCard)
+        self.teleBody = QtWidgets.QWidget(self.teleTab)
+        self.teleBody.setObjectName("teleBody")
+        self.teleBodyLayout = QtWidgets.QVBoxLayout(self.teleBody)
+        self.teleBodyLayout.setContentsMargins(0, 0, 0, 0)
+        self.teleBodyLayout.setSpacing(0)
+        self.teleTabLayout.addWidget(self.teleBody, 1)
+        self.tabWidget.addTab(self.teleTab, "")
+
         self.gridLayout.addWidget(self.tabWidget, 0, 1, 1, 1)
         mainWindow.setCentralWidget(self.central_widget)
 
         mainWindow.setStyleSheet("""
 QMainWindow {
-    background: qradialgradient(cx: 0.22, cy: 0.1, radius: 1.2,
-        fx: 0.2, fy: 0.0,
-        stop: 0 #f8fbff, stop: 0.38 #edf4ff, stop: 1 #e2ecfb);
+    background: qradialgradient(cx: 0.12, cy: 0.0, radius: 1.15,
+        fx: 0.1, fy: 0.0,
+        stop: 0 #1a332c, stop: 0.45 #101a17, stop: 1 #0b1210);
 }
 QWidget {
-    color: #122544;
+    color: #efe6d4;
 }
 QTabWidget::pane {
-    border: 1px solid rgba(130, 162, 214, 0.35);
+    border: 1px solid rgba(90, 140, 120, 0.28);
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(16, 26, 22, 0.78);
 }
-QWidget#mainWin, QWidget#autoTab {
+QWidget#mainWin, QWidget#autoTab, QWidget#teleTab {
     background: transparent;
 }
-QFrame#headerCard, QFrame#actionCard, QFrame#groupCard, QFrame#tableCard, QFrame#autoHeaderCard, QFrame#autoToolsCard {
-    background: rgba(255, 255, 255, 0.76);
-    border: 1px solid rgba(151, 179, 229, 0.35);
+QFrame#headerCard, QFrame#actionCard, QFrame#groupCard, QFrame#tableCard,
+ QFrame#autoHeaderCard, QFrame#autoToolsCard, QFrame#teleHeaderCard, QFrame#teleCard {
+    background: rgba(22, 36, 30, 0.88);
+    border: 1px solid rgba(95, 150, 125, 0.28);
     border-radius: 14px;
 }
 QTabBar::tab {
-    background: rgba(231, 240, 255, 0.94);
-    color: #294878;
-    min-width: 130px;
-    padding: 9px 18px;
-    margin-right: 8px;
+    background: rgba(28, 44, 38, 0.95);
+    color: #b9cfc4;
+    min-width: 110px;
+    padding: 10px 18px;
+    margin-right: 6px;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
-    border: 1px solid rgba(150, 178, 222, 0.5);
+    border: 1px solid rgba(90, 140, 120, 0.25);
     font-weight: 700;
 }
 QTabBar::tab:selected {
-    background: #ffffff;
-    color: #0b2f68;
+    background: #1f3d33;
+    color: #f3ebdc;
+    border-bottom: 2px solid #3f9b74;
 }
 QPushButton {
     background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 1,
-        stop: 0 #2066de, stop: 1 #0ca4d0);
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.52);
+        stop: 0 #2f7a5c, stop: 1 #3f9b74);
+    color: #f7f3ea;
+    border: 1px solid rgba(180, 230, 200, 0.22);
     border-radius: 12px;
     padding: 8px 16px;
     text-align: center;
@@ -257,35 +293,86 @@ QPushButton {
 }
 QPushButton:hover {
     background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 1,
-        stop: 0 #3378f1, stop: 1 #24b5dd);
+        stop: 0 #36906c, stop: 1 #4cb388);
 }
 QPushButton:pressed {
-    background: #265ebf;
+    background: #25634b;
 }
-QListWidget, QTableWidget {
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(155, 182, 229, 0.45);
+QPushButton:disabled {
+    background: #2a3832;
+    color: #7f9188;
+}
+QPushButton#telePrimaryBtn {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 #c47a2a, stop: 1 #3f9b74);
+    font-size: 14px;
+}
+QPushButton#telePrimaryBtn:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 #d48935, stop: 1 #4cb388);
+}
+QListWidget, QTableWidget, QLineEdit, QComboBox {
+    background: rgba(12, 20, 17, 0.92);
+    border: 1px solid rgba(95, 150, 125, 0.28);
     border-radius: 10px;
-    color: #1d2640;
-    gridline-color: rgba(131, 158, 203, 0.3);
-    font-weight: 57;
+    color: #efe6d4;
+    gridline-color: rgba(90, 140, 120, 0.18);
+    padding: 4px 8px;
+    selection-background-color: rgba(63, 155, 116, 0.35);
 }
 QHeaderView::section {
-    background: #eef4ff;
+    background: #1a2c25;
     border: none;
-    border-right: 1px solid rgba(151, 178, 221, 0.5);
-    border-bottom: 1px solid rgba(151, 178, 221, 0.5);
-    padding: 7px;
+    border-right: 1px solid rgba(95, 150, 125, 0.22);
+    border-bottom: 1px solid rgba(95, 150, 125, 0.22);
+    padding: 8px;
     font-weight: 700;
-    color: #243f6d;
+    color: #cfe0d7;
 }
 QTableWidget::item:selected, QListWidget::item:selected {
-    background: rgba(81, 142, 232, 0.24);
-    color: #0e2445;
+    background: rgba(63, 155, 116, 0.32);
+    color: #f7f3ea;
 }
 QLabel {
-    color: #122a4e;
-    font-weight: 63;
+    color: #efe6d4;
+}
+QLabel#subtitleLabel, QLabel#autoDescLabel, QLabel#teleDescLabel,
+QLabel#teleMuted {
+    color: #9eb5a9;
+    font-weight: 500;
+}
+QLabel#teleSectionTitle {
+    color: #f3ebdc;
+    font-size: 15px;
+    font-weight: 700;
+}
+QLabel#teleDestName {
+    color: #f7f3ea;
+    font-size: 22px;
+    font-weight: 700;
+}
+QLabel#teleCoords {
+    color: #e0a04a;
+    font-size: 28px;
+    font-weight: 700;
+    font-family: Consolas, "Courier New", monospace;
+}
+QLabel#teleCoordsSmall {
+    color: #e0a04a;
+    font-size: 16px;
+    font-family: Consolas, "Courier New", monospace;
+}
+QCheckBox {
+    color: #b9cfc4;
+    spacing: 8px;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 28px;
+}
+QListWidget#teleNpcList::item {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(95, 150, 125, 0.12);
 }
 """)
 
@@ -296,8 +383,8 @@ QLabel {
     def retranslateUi(self, mainWindow):
         _translate = QtCore.QCoreApplication.translate
         mainWindow.setWindowTitle(_translate("mainWindow", "Windy - VPT App"))
-        self.titleLabel.setText(_translate("mainWindow", "Windy - VPT App"))
-        self.subtitleLabel.setText(_translate("mainWindow", "Quản lý account và auto tool. Signature: Windy Studio"))
+        self.titleLabel.setText(_translate("mainWindow", "Windy"))
+        self.subtitleLabel.setText(_translate("mainWindow", "Quản lý account · auto · tele NPC — Windy Studio"))
         self.startBtn.setText(_translate("mainWindow", "Start Selected"))
         self.saveBtn.setText(_translate("mainWindow", "Save Changes"))
         self.addBtn.setText(_translate("mainWindow", "Thêm Acc"))
@@ -312,11 +399,14 @@ QLabel {
         item = self.tableWidget.horizontalHeaderItem(2)
         item.setText(_translate("mainWindow", "group"))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.mainWin), _translate("mainWindow", "Main"))
-        self.autoTitleLabel.setText(_translate("mainWindow", "Windy Auto Hub"))
-        self.autoDescLabel.setText(_translate("mainWindow", "Mở nhanh từng module auto. Brand Signature: Windy Studio"))
+        self.autoTitleLabel.setText(_translate("mainWindow", "Auto Hub"))
+        self.autoDescLabel.setText(_translate("mainWindow", "Mở nhanh module auto. Brand: Windy Studio"))
         self.autoKsBtn.setText(_translate("mainWindow", "Auto KS"))
         self.autoThaiCoBtn.setText(_translate("mainWindow", "Auto Thái Cỏ"))
         self.autoTrainBtn.setText(_translate("mainWindow", "Auto Train"))
         self.resetAutoBtn.setText(_translate("mainWindow", "Reset Auto"))
         self.updateBtn.setText(_translate("mainWindow", "Cập Nhật App"))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.autoTab), _translate("mainWindow", "Auto"))
+        self.teleTitleLabel.setText(_translate("mainWindow", "Tele"))
+        self.teleDescLabel.setText(_translate("mainWindow", "Teleport NPC bằng memory sticky — chọn NPC rồi Tele ngay"))
+        self.tabWidget.setTabText(self.tabWidget.indexOf(self.teleTab), _translate("mainWindow", "Tele"))

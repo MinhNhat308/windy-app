@@ -20,28 +20,36 @@ echo [2/6] Installing/refreshing dependencies...
 %PY_CMD% -m pip install --upgrade pip || goto :fail
 %PY_CMD% -m pip install --upgrade setuptools wheel || goto :fail
 %PY_CMD% -m pip install --upgrade pyinstaller pyinstaller-hooks-contrib || goto :fail
-%PY_CMD% -m pip install --upgrade PyQt5 pywin32 opencv-python numpy Pillow pytesseract openpyxl et-xmlfile PyAutoGUI pyodbc python-dotenv future click colorama pytz || goto :fail
-%PY_CMD% -c "import openpyxl; print(openpyxl.__version__)" || goto :fail
+%PY_CMD% -m pip install --upgrade fastapi "uvicorn[standard]" pydantic pywebview pythonnet clr-loader PyQt5 pywin32 opencv-python numpy Pillow pytesseract openpyxl et-xmlfile PyAutoGUI pyodbc python-dotenv future click colorama pytz || goto :fail
+%PY_CMD% -c "import openpyxl, fastapi, uvicorn, webview; print('deps ok')" || goto :fail
 
-echo [3/6] Cleaning previous build artifacts...
+echo [3/6] Building the static React UI (ui/out)...
+if not exist "ui\out\index.html" (
+  echo [WARN] ui\out missing - rebuilding with Node...
+  pushd ui
+  call npm install || (popd & goto :fail)
+  set "WINDY_STATIC=1"
+  call npm run build || (popd & goto :fail)
+  popd
+)
+
+echo [4/6] Cleaning previous build artifacts...
 if exist build rmdir /s /q build
 if exist release rmdir /s /q release
 
-echo [4/6] Building executables with PyInstaller specs...
-%PY_CMD% -m PyInstaller --noconfirm mainFile.spec || goto :fail
-%PY_CMD% -m PyInstaller --noconfirm autoKs.spec || goto :fail
-%PY_CMD% -m PyInstaller --noconfirm autotrain.spec || goto :fail
-%PY_CMD% -m PyInstaller --noconfirm auto_thai_co.spec || goto :fail
-%PY_CMD% -m PyInstaller --noconfirm resetAuto.spec || goto :fail
+echo [5/6] Building the self-contained app with PyInstaller...
+if not exist "Resources\Flash20.exe" (
+  echo [WARN] Resources\Flash20.exe missing - run setup_bundled_flash.ps1 first
+)
+%PY_CMD% -m PyInstaller --noconfirm --clean windy_main.spec || goto :fail
 
-echo [5/6] Collecting release bundle...
+echo [6/6] Creating release bundle...
 mkdir release
-if exist "dist\Windy - VPT App" xcopy /e /i /y "dist\Windy - VPT App" "release\Windy - VPT App\" >nul
-if not exist "release\Windy - VPT App" if exist "dist\VPT All in One" xcopy /e /i /y "dist\VPT All in One" "release\Windy - VPT App\" >nul
-if exist "dist\autoKs" xcopy /e /i /y "dist\autoKs" "release\Windy - VPT App\autoKs\" >nul
-if exist "dist\autotrain" xcopy /e /i /y "dist\autotrain" "release\Windy - VPT App\autotrain\" >nul
-if exist "dist\auto_thai_co" xcopy /e /i /y "dist\auto_thai_co" "release\Windy - VPT App\auto_thai_co\" >nul
-if exist "dist\resetAuto" xcopy /e /i /y "dist\resetAuto" "release\Windy - VPT App\resetAuto\" >nul
+if not exist "dist\Windy - VPT App" (
+  echo [ERROR] PyInstaller output dist\Windy - VPT App not found
+  goto :fail
+)
+xcopy /e /i /y "dist\Windy - VPT App" "release\Windy - VPT App\" >nul || goto :fail
 
 echo [INFO] Creating one-click launcher...
 (
@@ -57,10 +65,10 @@ echo [INFO] Creating one-click launcher...
   echo endlocal
 ) > "release\Run Windy - VPT App.bat"
 
-echo [6/6] Creating zip package...
+echo [ZIP] Packaging...
 set "ZIP_OK=0"
 for /l %%i in (1,1,6) do (
-  echo [ZIP] Attempt %%i/6...
+  echo   attempt %%i/6...
   powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; if (Test-Path 'Windy-VPT-Release.zip') { Remove-Item 'Windy-VPT-Release.zip' -Force }; Compress-Archive -Path 'release\*' -DestinationPath 'Windy-VPT-Release.zip' -Force"
   if not errorlevel 1 (
     set "ZIP_OK=1"
@@ -74,14 +82,10 @@ if "%ZIP_OK%" NEQ "1" goto :fail
 
 echo.
 echo Build finished successfully.
-echo Output folders:
-echo   - release\Windy - VPT App
-echo One-click launcher:
-echo   - release\Run Windy - VPT App.bat
-echo Zip package:
-echo   - Windy-VPT-Release.zip
+echo   Folder:  release\Windy - VPT App
+echo   Launcher: release\Run Windy - VPT App.bat
+echo   Zip:      Windy-VPT-Release.zip
 echo.
-echo Send Windy-VPT-Release.zip to your friend and ask them to extract first.
 goto :end
 
 :fail

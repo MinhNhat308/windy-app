@@ -4,7 +4,7 @@ block_cipher = None
 
 dataadd = [
     ('./account/link_account.xlsx','./account/'),
-    ('flashplayer.exe','.'),
+    ('./Resources/Flash20.exe','./Resources/'),
     ('app_version.json','.'),
     ('update_config.json','.'),
 ]

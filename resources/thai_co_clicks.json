@@ -1,0 +1,43 @@
+{
+  "thai_co_skill": [
+    161,
+    605
+  ],
+  "nhiemvu_btn": [
+    982,
+    649
+  ],
+  "qphu_tab": [
+    296,
+    172
+  ],
+  "thaicomathan": [
+    547,
+    177
+  ],
+  "bo_btn": [
+    299,
+    445
+  ],
+  "co_btn": [
+    490,
+    372
+  ],
+  "dialog_mathan_offset_from_roikhoi": [
+    -68,
+    -124
+  ],
+  "boss_click": [
+    631,
+    185
+  ],
+  "hp_player": [
+    120,
+    40
+  ],
+  "hp_pet": [
+    120,
+    84
+  ],
+  "_comment": "Fixed UI clicks for Auto Thai Co. Status still uses bay/thongtin/Auto/nhan only."
+}

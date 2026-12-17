@@ -1,4 +1,3 @@
-import subprocess
 import autoUtils
 from time import sleep
 from imgProcess import *
@@ -7,18 +6,14 @@ import datetime
 import pytz
 import win32con
 import pytesseract
-pytesseract.pytesseract.tesseract_cmd = r'./Tesseract-OCR/tesseract.exe'
-def startGame(title,link):
 
-    subprocess.Popen("flashplayer.exe "+link,shell=False,creationflags= subprocess.DETACHED_PROCESS)
-    hwnd = 0
-    for i in range(20):
-        hwnd = autoUtils.getHandle('Adobe Flash Player 10')
-        if(hwnd != 0):
-            break
-        else:
-            sleep(0.5)
-    autoUtils.changeWinTitle(hwnd,title)
+import game_launcher
+
+# imgProcess already points pytesseract at an exe-relative Tesseract; leave it.
+
+
+def startGame(title, link):
+    return game_launcher.launch_game(title, link)
 
 
 def startGameAuto(title,link, charLoc, kenh):

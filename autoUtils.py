@@ -69,14 +69,29 @@ def findAndClose(title):
         closeWindow(hwnd)
 
 def click(hwnd, point): #most popular method, using PostMessage to get advantage of async
+    # Route through postinput so the WM_MOUSEMOVE that Flash needs before a
+    # button event is always sent, and the physical mouse is never touched.
+    try:
+        import postinput as _pi
+        _pi.click(hwnd, (int(point[0]), int(point[1])))
+        return
+    except Exception:
+        pass
     lParam = win32api.MAKELONG(point[0],point[1])
+    win32gui.PostMessage(hwnd,win32con.WM_MOUSEMOVE,0,lParam)
     win32gui.PostMessage(hwnd,win32con.WM_LBUTTONDOWN,win32con.MK_LBUTTON,lParam)
-    win32gui.PostMessage(hwnd,win32con.WM_LBUTTONUP,win32con.MK_LBUTTON,lParam)
+    win32gui.PostMessage(hwnd,win32con.WM_LBUTTONUP,0,lParam)
     pass
 
-def moveMouse(x, y): #move mouse to absolute screen position
-    import pyautogui
-    pyautogui.moveTo(x, y)
+def rightClick(hwnd, point):
+    """Right-click via PostMessage only (never moves system mouse / no SendMessage hang)."""
+    lParam = win32api.MAKELONG(int(point[0]), int(point[1]))
+    win32gui.PostMessage(hwnd, win32con.WM_MOUSEMOVE, 0, lParam)
+    win32gui.PostMessage(hwnd, win32con.WM_RBUTTONDOWN, win32con.MK_RBUTTON, lParam)
+    win32gui.PostMessage(hwnd, win32con.WM_RBUTTONUP, 0, lParam)
+
+def moveMouse(x, y): #disabled: never move the physical cursor
+    raise RuntimeError("moveMouse is disabled: input is PostMessage-only")
 
 def clickusingSend(hwnd, point): #same with click but use SendMessage instead of PostMessage
     lParam = win32api.MAKELONG(point[0], point[1])

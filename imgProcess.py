@@ -1,3 +1,4 @@
+import os, sys
 import pytesseract, cv2, numpy
 import win32con
 import win32gui
@@ -5,7 +6,16 @@ import win32ui
 import numpy as np
 from PIL import Image
 from dataclasses import dataclass
-pytesseract.pytesseract.tesseract_cmd = r'./Tesseract-OCR/tesseract.exe'
+
+
+def _tesseract_exe():
+    # Resolve relative to this module (or the PyInstaller bundle) so OCR works
+    # from any working directory and inside the frozen app.
+    base = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, 'Tesseract-OCR', 'tesseract.exe')
+
+
+pytesseract.pytesseract.tesseract_cmd = _tesseract_exe()
 
 methods = ['cv2.TM_CCOEFF', 'cv2.TM_CCOEFF_NORMED', 'cv2.TM_CCORR',
            'cv2.TM_CCORR_NORMED', 'cv2.TM_SQDIFF', 'cv2.TM_SQDIFF_NORMED']

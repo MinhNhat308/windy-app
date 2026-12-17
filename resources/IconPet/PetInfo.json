@@ -1,0 +1,426 @@
+{
+    "Yêu Hoa Thất Hồn": [
+        "AnhVuCanh\\1c.bmp",
+        "AnhVuCanh\\1f.bmp"
+    ],
+    "Yêu Hoa Diệp Hồn": [
+        "AnhVuCanh\\2c.bmp",
+        "AnhVuCanh\\2f.bmp"
+    ],
+    "Yêu Hoa Mê Hoặc": [
+        "AnhVuCanh\\3c.bmp",
+        "AnhVuCanh\\3f.bmp"
+    ],
+    "Mèo Kính Đen": [
+        "AnhVuCanh\\4c.bmp",
+        "AnhVuCanh\\4f.bmp"
+    ],
+    "Chuột Tuyết Mạo Hiểm": [
+        "BangTuyetNguyen\\1c.bmp",
+        "BangTuyetNguyen\\1f.bmp"
+    ],
+    "Băng Tinh Bướng Bỉnh": [
+        "BangTuyetNguyen\\2c.bmp",
+        "BangTuyetNguyen\\2f.bmp"
+    ],
+    "Tuyết Thú": [
+        "BangTuyetNguyen\\3c.bmp",
+        "BangTuyetNguyen\\3f.bmp"
+    ],
+    "Lang Nha Vương": [
+        "BangTuyetNguyen\\4c.bmp",
+        "BangTuyetNguyen\\4f.bmp"
+    ],
+    "Belphegor": [
+        "NgocPhongLam\\5c.bmp",
+        "NgocPhongLam\\5f.bmp"
+    ],
+    "Cướp Mộ": [
+        "CoDao\\1c.bmp",
+        "CoDao\\1f.bmp"
+    ],
+    "Hề Ác Ma": [
+        "CoDao\\2c.bmp",
+        "CoDao\\2f.bmp"
+    ],
+    "Vong Linh Viễn Cổ": [
+        "CoDao\\3c.bmp",
+        "CoDao\\3f.bmp"
+    ],
+    "Xà Yêu": [
+        "CoDao\\4c.bmp",
+        "CoDao\\4f.bmp"
+    ],
+    "Samael": [
+        "CoDao\\5c.bmp",
+        "CoDao\\5f.bmp"
+    ],
+    "Nấm Xanh": [
+        "DongXuatVan\\1c.bmp",
+        "DongXuatVan\\1f.bmp"
+    ],
+    "Thỏ Lưu Manh": [
+        "DongXuatVan\\2c.bmp",
+        "DongXuatVan\\2f.bmp"
+    ],
+    "Kẻ Lang Thang": [
+        "DongXuatVan\\3c.bmp",
+        "DongXuatVan\\3f.bmp"
+    ],
+    "Nấm Bướm Hồng": [
+        "DongXuatVan\\4c.bmp",
+        "DongXuatVan\\4f.bmp"
+    ],
+    "Cổ Thụ Khô Cằn": [
+        "HuKhongMac\\1c.bmp",
+        "HuKhongMac\\1f.bmp"
+    ],
+    "Ấu Cương Thi": [
+        "HuKhongMac\\2c.bmp",
+        "HuKhongMac\\2f.bmp"
+    ],
+    "U Hồn Ma Nữ": [
+        "HuKhongMac\\3c.bmp",
+        "HuKhongMac\\3f.bmp"
+    ],
+    "Khổng Lồ Sa Mạc": [
+        "HuKhongMac\\4c.bmp",
+        "HuKhongMac\\4f.bmp"
+    ],
+    "Asmodeus": [
+        "HuKhongMac\\5c.bmp",
+        "HuKhongMac\\5f.bmp"
+    ],
+    "Bà Ngoại Sói": [
+        "KyBinhNguyen\\1c.bmp",
+        "KyBinhNguyen\\1f.bmp"
+    ],
+    "Thỏ Hoang Điên Loạn": [
+        "KyBinhNguyen\\2c.bmp",
+        "KyBinhNguyen\\2f.bmp"
+    ],
+    "Sơn Quái Hoang Mạc": [
+        "KyBinhNguyen\\3c.bmp",
+        "KyBinhNguyen\\3f.bmp"
+    ],
+    "Chiến Sĩ Sói": [
+        "KyBinhNguyen\\4c.bmp",
+        "KyBinhNguyen\\4f.bmp"
+    ],
+    "Tiểu Thái Dương": [
+        "KyThachDia\\1c.bmp",
+        "KyThachDia\\1f.bmp"
+    ],
+    "Bối Long": [
+        "KyThachDia\\2c.bmp",
+        "KyThachDia\\2f.bmp"
+    ],
+    "Tí Hon Đào Đất": [
+        "KyThachDia\\3c.bmp",
+        "KyThachDia\\3f.bmp"
+    ],
+    "Bò Cạp Tím": [
+        "KyThachDia\\4c.bmp",
+        "KyThachDia\\4f.bmp"
+    ],
+    "Gấu Mật": [
+        "LapTuyetDia\\1c.bmp",
+        "LapTuyetDia\\1f.bmp"
+    ],
+    "Hổ Bì Dương Xanh": [
+        "LapTuyetDia\\2c.bmp",
+        "LapTuyetDia\\2f.bmp"
+    ],
+    "Độc Nhãn Da Xanh": [
+        "LapTuyetDia\\3c.bmp",
+        "LapTuyetDia\\3f.bmp"
+    ],
+    "Gấu Tuyết": [
+        "LapTuyetDia\\4c.bmp",
+        "LapTuyetDia\\4f.bmp"
+    ],
+    "Tiểu Hải Tinh": [
+        "LeDuongBac\\1c.bmp",
+        "LeDuongBac\\1f.bmp"
+    ],
+    "Bạch Tuộc Lục": [
+        "LeDuongBac\\2c.bmp",
+        "LeDuongBac\\2f.bmp"
+    ],
+    "Thủy Lam Bọt": [
+        "LeDuongBac\\3c.bmp",
+        "LeDuongBac\\3f.bmp"
+    ],
+    "Ốc Tiểu Binh": [
+        "LeDuongBac\\4c.bmp",
+        "LeDuongBac\\4f.bmp"
+    ],
+    "Bá Vương Hải Tinh": [
+        "LeDuongDao\\1c.bmp",
+        "LeDuongDao\\1f.bmp"
+    ],
+    "Bạch Tuộc Xanh": [
+        "LeDuongDao\\2c.bmp",
+        "LeDuongDao\\2f.bmp"
+    ],
+    "Phỉ Thúy Tinh": [
+        "LeDuongDao\\3c.bmp",
+        "LeDuongDao\\3f.bmp"
+    ],
+    "Ốc Vệ Sĩ": [
+        "LeDuongDao\\4c.bmp",
+        "LeDuongDao\\4f.bmp"
+    ],
+    "Ếch Xanh Medusa": [
+        "LeDuongNam\\1c.bmp",
+        "LeDuongNam\\1f.bmp"
+    ],
+    "Bạch Tuộc Độc": [
+        "LeDuongNam\\2c.bmp",
+        "LeDuongNam\\2f.bmp"
+    ],
+    "Ốc Đội Trưởng": [
+        "LeDuongNam\\3c.bmp",
+        "LeDuongNam\\3f.bmp"
+    ],
+    "Thạch Hải Tinh": [
+        "LeDuongNam\\4c.bmp",
+        "LeDuongNam\\4f.bmp"
+    ],
+    "Beelzebub": [
+        "LeDuongNam\\5c.bmp",
+        "LeDuongNam\\5f.bmp"
+    ],
+    "Nấm Ăn Thịt": [
+        "LeDuongThon\\1c.bmp",
+        "LeDuongThon\\1f.bmp"
+    ],
+    "Mã Não Tinh": [
+        "LeDuongThon\\2c.bmp",
+        "LeDuongThon\\2f.bmp"
+    ],
+    "Hấp Huyết Hải Tinh": [
+        "LeDuongThon\\3c.bmp",
+        "LeDuongThon\\3f.bmp"
+    ],
+    "Lê Dương Hồ Tặc": [
+        "LeDuongThon\\4c.bmp",
+        "LeDuongThon\\4f.bmp"
+    ],
+    "Mammon": [
+        "LeDuongThon\\5c.bmp",
+        "LeDuongThon\\5f.bmp"
+    ],
+    "Mèo Yêu Tinh Nghịch": [
+        "LinhLan\\1c.bmp",
+        "LinhLan\\1f.bmp"
+    ],
+    "Gấu Trúc Hồ Lô": [
+        "LinhLan\\2c.bmp",
+        "LinhLan\\2f.bmp"
+    ],
+    "Lan Thảo Tinh": [
+        "LinhLan\\3c.bmp",
+        "LinhLan\\3f.bmp"
+    ],
+    "Kiến Miệng Rộng": [
+        "LinhLan\\4c.bmp",
+        "LinhLan\\4f.bmp"
+    ],
+    "Tuyết Thú Mã Não": [
+        "MaThachTuyet\\1c.bmp",
+        "MaThachTuyet\\1f.bmp"
+    ],
+    "Cáo Đen Tuyết Nguyên": [
+        "MaThachTuyet\\2c.bmp",
+        "MaThachTuyet\\2f.bmp"
+    ],
+    "Thợ Săn Eskimos": [
+        "MaThachTuyet\\3c.bmp",
+        "MaThachTuyet\\3f.bmp"
+    ],
+    "Cơ Giáp Phá Băng Loại 300": [
+        "MaThachTuyet\\4c.bmp",
+        "MaThachTuyet\\4f.bmp"
+    ],
+    "Ong Cửu Li": [
+        "NgocPhongLam\\1c.bmp",
+        "NgocPhongLam\\1f.bmp"
+    ],
+    "Hồ Điệp": [
+        "NgocPhongLam\\2c.bmp",
+        "NgocPhongLam\\2f.bmp"
+    ],
+    "Cây Xương Rồng": [
+        "NgocPhongLam\\3c.bmp",
+        "NgocPhongLam\\3f.bmp"
+    ],
+    "Hổ Ruồi": [
+        "NgocPhongLam\\4c.bmp",
+        "NgocPhongLam\\4f.bmp"
+    ],
+    "Búp Bê Đầu To": [
+        "QuanCoDao\\1c.bmp",
+        "QuanCoDao\\1f.bmp"
+    ],
+    "Trúc Yêu": [
+        "QuanCoDao\\2c.bmp",
+        "QuanCoDao\\2f.bmp"
+    ],
+    "Thỏ Chiến Tướng": [
+        "QuanCoDao\\3c.bmp",
+        "QuanCoDao\\3f.bmp"
+    ],
+    "Cây Nắp Ấm": [
+        "QuanCoDao\\4c.bmp",
+        "QuanCoDao\\4f.bmp"
+    ],
+    "Lang Bì Dương": [
+        "QuangBinhNguyen\\1c.bmp",
+        "QuangBinhNguyen\\1f.bmp"
+    ],
+    "Cổ Thụ Lá Khô": [
+        "QuangBinhNguyen\\2c.bmp",
+        "QuangBinhNguyen\\2f.bmp"
+    ],
+    "Độc Nhãn Tinh": [
+        "QuangBinhNguyen\\3c.bmp",
+        "QuangBinhNguyen\\3f.bmp"
+    ],
+    "Lão Cổ Thụ": [
+        "QuangBinhNguyen\\4c.bmp",
+        "QuangBinhNguyen\\4f.bmp"
+    ],
+    "Tuần Binh Sói Mẹ": [
+        "ThapKhacNguyen\\1c.bmp",
+        "ThapKhacNguyen\\1f.bmp"
+    ],
+    "Gấu Bùn": [
+        "ThapKhacNguyen\\2c.bmp",
+        "ThapKhacNguyen\\2f.bmp"
+    ],
+    "Nấm Cực Độc": [
+        "ThapKhacNguyen\\3c.bmp",
+        "ThapKhacNguyen\\3f.bmp"
+    ],
+    "Thủ Vệ Sói Mẹ": [
+        "ThapKhacNguyen\\4c.bmp",
+        "ThapKhacNguyen\\4f.bmp"
+    ],
+    "Độc Nhãn Ốc Đảo": [
+        "ThienLucChau\\1c.bmp",
+        "ThienLucChau\\1f.bmp"
+    ],
+    "Sa Tặc Cuồng Phong": [
+        "ThienLucChau\\2c.bmp",
+        "ThienLucChau\\2f.bmp"
+    ],
+    "Khổng Lồ Vân Thiên": [
+        "ThienLucChau\\3c.bmp",
+        "ThienLucChau\\3f.bmp"
+    ],
+    "Cát Hải Tinh": [
+        "ThienLucChau\\4c.bmp",
+        "ThienLucChau\\4f.bmp"
+    ],
+    "Nấm Đỏ": [
+        "ThienTinhDia\\1c.bmp",
+        "ThienTinhDia\\1f.bmp"
+    ],
+    "Tiểu Sơn Quái": [
+        "ThienTinhDia\\2c.bmp",
+        "ThienTinhDia\\2f.bmp"
+    ],
+    "Nấm Kim Điệp": [
+        "ThienTinhDia\\3c.bmp",
+        "ThienTinhDia\\3f.bmp"
+    ],
+    "Hỏa Kê": [
+        "ThienTinhDia\\4c.bmp",
+        "ThienTinhDia\\4f.bmp"
+    ],
+    "Khâu Lăng Sơn Quái": [
+        "TramThuyLam\\1c.bmp",
+        "TramThuyLam\\1f.bmp"
+    ],
+    "Nấm Huyết Sắc": [
+        "TramThuyLam\\2c.bmp",
+        "TramThuyLam\\2f.bmp"
+    ],
+    "Gấu Trúc": [
+        "TramThuyLam\\3c.bmp",
+        "TramThuyLam\\3f.bmp"
+    ],
+    "Gấu Đen Khổng Lồ": [
+        "TramThuyLam\\4c.bmp",
+        "TramThuyLam\\4f.bmp"
+    ],
+    "Băng Cung Chiến Sĩ": [
+        "TuyetLam\\1c.bmp",
+        "TuyetLam\\1f.bmp"
+    ],
+    "Tuyết Vực Mai Yêu": [
+        "TuyetLam\\2c.bmp",
+        "TuyetLam\\2f.bmp"
+    ],
+    "Thủy Long": [
+        "TuyetLam\\3c.bmp",
+        "TuyetLam\\3f.bmp"
+    ],
+    "Mao Mao Cầu": [
+        "TuyetLam\\4c.bmp",
+        "TuyetLam\\4f.bmp"
+    ],
+    "Nấm Lục": [
+        "VanDai\\1c.bmp",
+        "VanDai\\1f.bmp"
+    ],
+    "Tiểu Cổ Thụ": [
+        "VanDai\\2c.bmp",
+        "VanDai\\2f.bmp"
+    ],
+    "Nấm Đông Cô": [
+        "VanDai\\3c.bmp",
+        "VanDai\\3f.bmp"
+    ],
+    "Thất Vị Kê": [
+        "VanDai\\4c.bmp",
+        "VanDai\\4f.bmp"
+    ],
+    "Cự Phong Thần Tử": [
+        "VanLocSon\\1c.bmp",
+        "VanLocSon\\1f.bmp"
+    ],
+    "Hổ Tinh": [
+        "VanLocSon\\2c.bmp",
+        "VanLocSon\\2f.bmp"
+    ],
+    "Quỷ Ham Ăn": [
+        "VanLocSon\\3c.bmp",
+        "VanLocSon\\3f.bmp"
+    ],
+    "Tí Hon Đốn Gỗ": [
+        "VanLocSon\\4c.bmp",
+        "VanLocSon\\4f.bmp"
+    ],
+    "Leviathan": [
+        "VanLocSon\\5c.bmp",
+        "VanLocSon\\5f.bmp"
+    ],
+    "Thiên Không Long": [
+        "ThienKhongThanh\\1c.bmp",
+        "ThienKhongThanh\\1f.bmp"
+    ],
+    "Hỏa Cơ Giáp": [
+        "DangVanDia\\1c.bmp",
+        "DangVanDia\\1f.bmp"
+    ],
+    "Ma Thạch Tượng": [
+        "DangVanDia\\2c.bmp",
+        "DangVanDia\\2f.bmp"
+    ],
+    "Bàn Thạch Long": [
+        "CoThanh\\1c.bmp",
+        "CoThanh\\1f.bmp"
+    ]
+}

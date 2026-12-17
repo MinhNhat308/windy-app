@@ -1,0 +1,53 @@
+# clickX	clickY	MapName	MapID  (BMx Program.AppMain.dataMaps)
+363	228	Thiện Tĩnh Địa	4
+422	236	Vân Đài	3
+415	274	Xuất Vân Thôn	1
+469	302	Đông Xuất Vân	2
+513	317	Đông Huyền Thành	9
+466	324	Lê Dương Bắc	15
+420	331	Lê Dương Đảo	17
+378	324	Tháp Khắc Nguyên	8
+340	365	Hư Không Mạc	14
+428	357	Lê Dương Thôn	5
+457	360	Lê Dương Nam	6
+431	407	Ngọc Phong Lâm	16
+466	443	Quân Cổ Đạo	7
+490	435	Kỳ Thạch Địa	18
+441	470	Linh Lan	19
+432	497	Phục Ma Cốc	23
+415	518	Mê Quang Tự	29
+418	549	Thần Di Cảnh	36
+454	548	Thánh Ước Địa	20
+507	521	Quyến Cố Thành	30
+339	518	Bàng Bối Thành	38
+360	566	Kỵ Bình Nguyên	41
+375	609	Chi Phong Cốc	21
+344	606	Đăng Vân Địa	44
+610	384	Liêu Vân Tộc	13
+660	414	Lạp Tuyết Địa	33
+720	378	Thiên Khung Tộc	32
+700	436	Tiên Lạp Thành	31
+622	449	Anh Vũ Cảnh	34
+674	492	Băng Tuyết Nguyên	35
+636	511	Tuyết Lâm	22
+647	534	Đoạn Cốc	43
+470	200	Cổ Thành	37
+530	176	Hộ Chi Địa	24
+580	148	Vân Lộc Sơn	28
+620	175	Trầm Thụy Lâm	27
+590	206	Tinh Linh Thành	10
+590	252	Quang Bình Nguyên	26
+530	243	Lưu Hỏa Tộc	25
+660	307	Bàn Địa Tộc	12
+458	227	Điêu Linh Thôn	55
+500	294	Mị Hoặc Lâm	56
+643	288	Thiên Không Thành	88
+544	355	Thiên Đường Thần Thánh	71
+449	462	Mã Thạch Tuyết	70
+400	499	Vĩnh Dạ Cảng	67
+362	533	Tứ Tức Đảo	61
+610	565	Thành Phố Chìm	525
+339	402	Huyền Lâm Tộc	39
+390	442	Linh Vũ Tộc	11
+357	463	Thiên Lục Châu	40
+374	587	Cổ Đạo	42

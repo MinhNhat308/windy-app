@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import openpyxl
 from PyQt5.QtWidgets import *
 from gui import mainMenu
+from gui.tele_panel import TelePanel
 from mapData import *
 import startvpt
 from openpyxl import Workbook
@@ -57,6 +58,9 @@ class mainMenuUI(QMainWindow, mainMenu.Ui_mainWindow):
         self.resetAutoBtn.clicked.connect(self.moResetAuto)
         self.updateBtn.clicked.connect(self.checkAndUpdateApp)
         self.tabWidget.setCurrentIndex(0)
+        # Embed Tele panel into Tele tab
+        self.telePanel = TelePanel(self.teleBody)
+        self.teleBodyLayout.addWidget(self.telePanel)
         QTimer.singleShot(120, self.playIntroAnimation)
 
     def loadLocalFonts(self):
@@ -138,7 +142,7 @@ class mainMenuUI(QMainWindow, mainMenu.Ui_mainWindow):
 
         for btn in self.animatedButtons:
             shadow = QGraphicsDropShadowEffect(btn)
-            shadow.setColor(QColor(33, 109, 240, 120))
+            shadow.setColor(QColor(63, 155, 116, 110))
             shadow.setBlurRadius(18)
             shadow.setOffset(0, 4)
             btn.setGraphicsEffect(shadow)
@@ -152,6 +156,7 @@ class mainMenuUI(QMainWindow, mainMenu.Ui_mainWindow):
             self.tableWidget,
             self.autoTitleLabel,
             self.autoDescLabel,
+            self.teleTitleLabel,
         ]
         for index, widget in enumerate(staged_widgets):
             effect = QGraphicsOpacityEffect(widget)
@@ -539,11 +544,27 @@ class mainMenuUI(QMainWindow, mainMenu.Ui_mainWindow):
 
     def startBtnClicked(self):
         selected = self.tableWidget.selectionModel().selectedRows()
+        if not selected:
+            QMessageBox.information(self, "Mở game", "Chọn ít nhất một dòng account.")
+            return
 
         for row in selected:
-            title = self.tableWidget.item(row.row(), 0).text()
-            link = self.tableWidget.item(row.row(), 1).text()
-            startvpt.startGame(title, link)
+            title = self.tableWidget.item(row.row(), 0).text().strip()
+            link = self.tableWidget.item(row.row(), 1).text().strip()
+            try:
+                hwnd = startvpt.startGame(title, link)
+                QMessageBox.information(
+                    self,
+                    "Mở game",
+                    f"Đã mở Flash20 trong app.\nTitle: {title}\nhwnd={hwnd}",
+                )
+            except Exception as exc:
+                QMessageBox.critical(
+                    self,
+                    "Mở game",
+                    f"{title}\n\n{exc}\n\n"
+                    "Nếu chưa có Flash20: chạy setup_bundled_flash.ps1 trong thư mục project.",
+                )
         pass
 
     def addRow(self):

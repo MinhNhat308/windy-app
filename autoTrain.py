@@ -1,195 +1,398 @@
-from gui import autotrain
 import autoUtils
 import imgProcess
 import time
 import sys
 import os
+import threading
 import math
 import random
 import re
 import json
 import numpy as np
 import cv2
+import csv
+import win32api
 from PyQt5 import QtCore
 from PyQt5.QtWidgets import *
+from PyQt5.QtCore import Qt
 
 from autoUtils import thread_with_trace
 import win32gui
 
-class trainWindow(QMainWindow,autotrain.Ui_MainWindow):
+
+class ClickLogWorker(QtCore.QObject):
+    finished = QtCore.pyqtSignal(list)
+
+    def __init__(self, hwnd, log_file):
+        super().__init__()
+        self.hwnd = hwnd
+        self.log_file = log_file
+        self.captured_points = []
+
+    def is_key_pressed(self, vk_code):
+        return (win32api.GetAsyncKeyState(vk_code) & 0x8000) != 0
+
+    def run(self):
+        """Log mouse clicks until ESC is pressed"""
+        print(f"[ClickLogWorker] Started with hwnd={self.hwnd}, log_file={self.log_file}")
+        try:
+            # Clear or create log file
+            os.makedirs(os.path.dirname(self.log_file), exist_ok=True)
+            with open(self.log_file, 'w', newline='', encoding='utf-8') as f:
+                writer = csv.DictWriter(
+                    f,
+                    fieldnames=['ts', 'event', 'screen_x', 'screen_y', 'client_x', 'client_y', 'width', 'height', 'ratio_x', 'ratio_y']
+                )
+                writer.writeheader()
+            
+            print("[ClickLogWorker] Ready to capture clicks. Waiting for clicks...")
+
+            esc_pressed_before = False
+            click_count = 0
+            while True:
+                # Check if ESC is pressed
+                if self.is_key_pressed(0x1B):  # VK_ESCAPE = 0x1B
+                    if not esc_pressed_before:
+                        esc_pressed_before = True
+                        print("[ClickLogWorker] ESC pressed")
+                        time.sleep(0.2)  # debounce
+                else:
+                    esc_pressed_before = False
+
+                # Check if left mouse button is clicked
+                if self.is_key_pressed(0x01):  # VK_LBUTTON = 0x01
+                    print("[ClickLogWorker] Left mouse button clicked")
+                    # Get cursor position
+                    screen = imgProcess.captureWindow(self.hwnd)
+                    if screen is not None:
+                        h, w = screen.shape[0], screen.shape[1]
+                        sx, sy = win32gui.GetCursorPos()
+                        cx, cy = win32gui.ScreenToClient(self.hwnd, (sx, sy))
+
+                        print(f"[ClickLogWorker] Mouse at screen ({sx}, {sy}), client ({cx}, {cy}), window ({w}x{h})")
+
+                        # Only log if cursor is inside window
+                        if 0 <= cx < w and 0 <= cy < h:
+                            rx = cx / max(1, w)
+                            ry = cy / max(1, h)
+                            ts = int(time.time() * 1000)
+
+                            # Log to file
+                            with open(self.log_file, 'a', newline='', encoding='utf-8') as f:
+                                writer = csv.DictWriter(
+                                    f,
+                                    fieldnames=['ts', 'event', 'screen_x', 'screen_y', 'client_x', 'client_y', 'width', 'height', 'ratio_x', 'ratio_y']
+                                )
+                                writer.writerow({
+                                    'ts': ts,
+                                    'event': 'LCLICK',
+                                    'screen_x': sx,
+                                    'screen_y': sy,
+                                    'client_x': cx,
+                                    'client_y': cy,
+                                    'width': w,
+                                    'height': h,
+                                    'ratio_x': round(rx, 6),
+                                    'ratio_y': round(ry, 6)
+                                })
+
+                            self.captured_points.append((cx, cy))
+                            click_count += 1
+                            print(f"[ClickLogWorker] Recorded click #{click_count}: ({cx}, {cy})")
+
+                            # Wait for mouse button release
+                            while self.is_key_pressed(0x01):
+                                time.sleep(0.05)
+                            time.sleep(0.1)
+                        else:
+                            print(f"[ClickLogWorker] Click outside window - ignored")
+                    else:
+                        print("[ClickLogWorker] Failed to capture screen")
+
+                # If ESC was pressed, finish
+                if esc_pressed_before and not self.is_key_pressed(0x1B):
+                    print("[ClickLogWorker] ESC released - finishing capture")
+                    break
+
+                time.sleep(0.05)
+
+        except Exception as e:
+            print(f"[ClickLogWorker] ERROR: {e}")
+            import traceback
+            traceback.print_exc()
+
+        # Load captured points from the log file and return them
+        print(f"[ClickLogWorker] Loading points from log...")
+        self.loadPointsFromLog()
+        print(f"[ClickLogWorker] Emitting {len(self.captured_points)} points")
+        self.finished.emit(self.captured_points)
+
+    def loadPointsFromLog(self):
+        """Load the most recent burst of clicks from the log file"""
+        if not os.path.exists(self.log_file):
+            return
+
+        try:
+            rows = []
+            with open(self.log_file, 'r', newline='', encoding='utf-8') as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    try:
+                        ts = int(row.get('ts', 0))
+                        cx = int(row.get('client_x', 0))
+                        cy = int(row.get('client_y', 0))
+                        rows.append((ts, cx, cy))
+                    except:
+                        pass
+
+            if len(rows) == 0:
+                self.captured_points = []
+                print("[ClickLogWorker] loadPointsFromLog: No rows found")
+                return
+
+            print(f"[ClickLogWorker] loadPointsFromLog: Found {len(rows)} rows")
+
+            # Get the latest burst of clicks (within 5000ms - allow user to click 2 points manually)
+            gap_ms = 5000
+            burst = [rows[-1]]
+            for i in range(len(rows) - 2, -1, -1):
+                cur = rows[i]
+                nxt = burst[-1]
+                if nxt[0] - cur[0] <= gap_ms:
+                    burst.append(cur)
+                else:
+                    break
+
+            print(f"[ClickLogWorker] loadPointsFromLog: Burst has {len(burst)} clicks")
+
+            # Deduplicate points
+            burst.reverse()
+            points = []
+            for _, cx, cy in burst:
+                if len(points) == 0 or points[-1] != (cx, cy):
+                    points.append((cx, cy))
+
+            print(f"[ClickLogWorker] loadPointsFromLog: After dedup: {len(points)} unique points: {points}")
+            self.captured_points = points[:2]  # Keep only first 2 unique points
+        except Exception as e:
+            print(f"[ClickLogWorker] loadPointsFromLog: ERROR: {e}")
+            import traceback
+            traceback.print_exc()
+
+
+class trainWindow(QMainWindow):
     def __init__(self):
-        super(trainWindow, self).__init__()
-        self.setupUi(self)
-        self.resize(340, 265)
+        super().__init__()
+        self.setWindowTitle('Auto Train - Click Points Logger')
+        self.resize(600, 500)
         self.started = False
-        self.chatRadioButton.setText('chat mật')
-        self.boxRadioButton.setText('chat riêng')
-        self.textBoxList = [self.lineEdit1,self.lineEdit2,self.lineEdit3,self.lineEdit4,self.lineEdit5]
+        self.isLoggingClicks = False
+        self.clickLogFile = './backup/auto_train_click_points.csv'
+        self.capturedClickPoints = []
         self.auto = autoTrain()
-        self.delayLine.setText('1500')
-        self.chatRadioButton.setChecked(True)
+        
+        # Setup UI
+        self.setupUI()
+        self.addLog('[System] autoTrain started. Ready to capture click points.')
+
+    def setupUI(self):
+        """Build simplified UI with log, points list, and start button"""
+        centralWidget = QWidget()
+        self.setCentralWidget(centralWidget)
+        
+        layout = QVBoxLayout(centralWidget)
+        
+        # Title
+        titleLabel = QLabel('Auto Train - Click Points Logger')
+        titleFont = titleLabel.font()
+        titleFont.setPointSize(12)
+        titleFont.setBold(True)
+        titleLabel.setFont(titleFont)
+        layout.addWidget(titleLabel)
+        
+        # Log area
+        logLabel = QLabel('Log:')
+        layout.addWidget(logLabel)
+        
+        self.logText = QPlainTextEdit()
+        self.logText.setReadOnly(True)
+        self.logText.setMaximumHeight(150)
+        layout.addWidget(self.logText)
+        
+        # Points list
+        pointsLabel = QLabel('Captured Click Points:')
+        layout.addWidget(pointsLabel)
+        
+        self.pointsList = QListWidget()
+        self.pointsList.setMaximumHeight(120)
+        layout.addWidget(self.pointsList)
+        
+        # Buttons layout
+        buttonLayout = QHBoxLayout()
+        
+        self.captureBtn = QPushButton('Lấy 2 điểm (Click + ESC)')
+        self.captureBtn.clicked.connect(self.startCaptureClicks)
+        buttonLayout.addWidget(self.captureBtn)
+        
+        self.startBtn = QPushButton('Start')
+        self.startBtn.setStyleSheet('background-color: #4CAF50; color: white; font-weight: bold;')
         self.startBtn.clicked.connect(self.startClicked)
-        self.setupMapPointButtons()
-        self.captureDelayMs = 2000
-        self.syncMacroModeUi()
+        buttonLayout.addWidget(self.startBtn)
+        
+        layout.addLayout(buttonLayout)
+        
+        # Account input (optional, for future use)
+        accLayout = QHBoxLayout()
+        accLabel = QLabel('Account titles (comma separated):')
+        self.accInput = QLineEdit()
+        self.accInput.setPlaceholderText('e.g., Game Window 1, Game Window 2')
+        accLayout.addWidget(accLabel)
+        accLayout.addWidget(self.accInput)
+        layout.addLayout(accLayout)
+        
+        layout.addStretch()
 
-    def setupMapPointButtons(self):
-        self.mapPointLabel = QLabel('Lấy vị trí map (1 -> 4)', self.centralwidget)
-        self.mapPointLabel.setGeometry(176, 150, 155, 16)
+    def addLog(self, message):
+        """Add message to log"""
+        timestamp = time.strftime('%H:%M:%S')
+        log_msg = f'[{timestamp}] {message}'
+        self.logText.appendPlainText(log_msg)
+        # Auto scroll to bottom
+        scrollBar = self.logText.verticalScrollBar()
+        scrollBar.setValue(scrollBar.maximum())
 
-        self.mapPointButtons = []
-        x_positions = [178, 216, 254, 292]
-        for idx, x in enumerate(x_positions, start=1):
-            btn = QPushButton(f'{idx}', self.centralwidget)
-            btn.setGeometry(x, 170, 34, 24)
-            btn.clicked.connect(lambda _=False, i=idx: self.captureMapPoint(i))
-            self.mapPointButtons.append(btn)
-
-        self.macroLabel = QLabel('Macro cửa sổ', self.centralwidget)
-        self.macroLabel.setGeometry(176, 198, 150, 16)
-
-        self.captureCenterBtn = QPushButton('Tâm', self.centralwidget)
-        self.captureCenterBtn.setGeometry(176, 216, 46, 24)
-        self.captureCenterBtn.clicked.connect(lambda: self.captureMacroPoint('center'))
-
-        self.captureABtn = QPushButton('A', self.centralwidget)
-        self.captureABtn.setGeometry(226, 216, 34, 24)
-        self.captureABtn.clicked.connect(lambda: self.captureMacroPoint('a'))
-
-        self.captureBBtn = QPushButton('B', self.centralwidget)
-        self.captureBBtn.setGeometry(264, 216, 34, 24)
-        self.captureBBtn.clicked.connect(lambda: self.captureMacroPoint('b'))
-
-        self.macroModeBox = QComboBox(self.centralwidget)
-        self.macroModeBox.setGeometry(302, 216, 34, 24)
-        self.macroModeBox.addItems(['O', '2P'])
-        self.macroModeBox.currentIndexChanged.connect(self.onMacroModeChanged)
-
-    def getAnyGameHwnd(self):
-        for title_box in self.textBoxList:
-            title = title_box.text().strip()
-            if title == '':
-                continue
+    def getGameHwnd(self):
+        """Get game window handle from account titles"""
+        acc_titles = [t.strip() for t in self.accInput.text().split(',') if t.strip()]
+        print(f"[UI] getGameHwnd: Looking for titles: {acc_titles}")
+        if not acc_titles:
+            print("[UI] getGameHwnd: No titles entered!")
+            QMessageBox.warning(self, 'Error', 'Please enter at least one account title')
+            return 0
+        
+        for title in acc_titles:
+            print(f"[UI] getGameHwnd: Looking for '{title}'...")
             hwnd = autoUtils.getHandle(title)
+            print(f"[UI] getGameHwnd: Got hwnd={hwnd}")
             if hwnd != 0 and win32gui.IsWindow(hwnd):
+                print(f"[UI] getGameHwnd: Found valid window hwnd={hwnd}")
                 return hwnd
+        
+        print(f"[UI] getGameHwnd: No valid window found")
+        QMessageBox.warning(self, 'Error', f'Game window not found. Titles: {acc_titles}')
         return 0
 
-    def captureMapPoint(self, point_index):
-        hwnd = self.getAnyGameHwnd()
+    def startCaptureClicks(self):
+        """Start capturing click points"""
+        print("[UI] startCaptureClicks called")
+        hwnd = self.getGameHwnd()
         if hwnd == 0:
-            QMessageBox.warning(self, 'Auto Train', 'Không tìm thấy cửa sổ game. Nhập title acc trước rồi bấm lại.')
+            print("[UI] Failed to get game hwnd")
             return
 
-        QMessageBox.information(
-            self,
-            'Auto Train',
-            f'Đang lấy điểm {point_index}. Trong {self.captureDelayMs // 1000} giây tới, rê chuột vào đúng vị trí trên bản đồ.'
-        )
-        QtCore.QTimer.singleShot(self.captureDelayMs, lambda i=point_index, h=hwnd: self.finishCaptureMapPoint(i, h))
+        self.addLog(f'Started capturing clicks. hwnd={hwnd}. Click 2 points in the game, then press ESC...')
+        self.captureBtn.setEnabled(False)
+        print("[UI] Creating and starting ClickLogWorker...")
+        
+        # Start logging in a separate thread
+        self.clickLogWorker = ClickLogWorker(hwnd, self.clickLogFile)
+        self.clickLogWorker.finished.connect(self.onClickLoggingFinished)
+        
+        # Start worker in a new thread
+        self.clickLogThread = QtCore.QThread()
+        self.clickLogWorker.moveToThread(self.clickLogThread)
+        
+        # Make sure worker starts when thread starts
+        def start_worker():
+            print("[Worker Thread] Worker thread started, running capture...")
+            self.clickLogWorker.run()
+        
+        self.clickLogThread.started.connect(start_worker)
+        self.clickLogThread.start()
+        print("[UI] ClickLogWorker thread started")
 
-    def captureMacroPoint(self, point_name):
-        hwnd = self.getAnyGameHwnd()
-        if hwnd == 0:
-            QMessageBox.warning(self, 'Auto Train', 'Không tìm thấy cửa sổ game. Nhập title acc trước rồi bấm lại.')
-            return
+    def onClickLoggingFinished(self, points):
+        """Handle click logging completion"""
+        print(f"[UI] onClickLoggingFinished called with {len(points)} points: {points}")
+        self.captureBtn.setEnabled(True)
+        self.capturedClickPoints = points
+        self.isLoggingClicks = False
+        
+        self.addLog(f'Captured {len(points)} unique click points')
+        self.updatePointsList()
+        
+        if len(points) >= 2:
+            # Load the captured points as macro points
+            hwnd = self.getGameHwnd()
+            if hwnd != 0:
+                screen = imgProcess.captureWindow(hwnd)
+                if screen is not None:
+                    h, w = screen.shape[0], screen.shape[1]
+                    
+                    # Convert to ratios and save
+                    for i, point in enumerate(points[:2]):
+                        rx = point[0] / max(1, w)
+                        ry = point[1] / max(1, h)
+                        point_name = 'a' if i == 0 else 'b'
+                        self.auto.setMacroPoint(point_name, rx, ry)
+                        self.addLog(f'Saved macro point {point_name.upper()}: ({point[0]}, {point[1]})')
 
-        name_vi = {'center': 'Tâm', 'a': 'Điểm A', 'b': 'Điểm B'}.get(point_name, point_name)
-        QMessageBox.information(
-            self,
-            'Auto Train',
-            f'Đang lấy {name_vi}. Trong {self.captureDelayMs // 1000} giây tới, rê chuột vào vị trí mong muốn trong cửa sổ game.'
-        )
-        QtCore.QTimer.singleShot(self.captureDelayMs, lambda n=point_name, h=hwnd: self.finishCaptureMacroPoint(n, h))
-
-    def finishCaptureMacroPoint(self, point_name, hwnd):
-        if hwnd == 0 or not win32gui.IsWindow(hwnd):
-            QMessageBox.warning(self, 'Auto Train', 'Cửa sổ game không còn tồn tại. Lấy điểm lại.')
-            return
-
-        screen = imgProcess.captureWindow(hwnd)
-        if screen is None:
-            QMessageBox.warning(self, 'Auto Train', 'Không capture được cửa sổ game để lấy điểm macro.')
-            return
-
-        h, w = screen.shape[0], screen.shape[1]
-        sx, sy = win32gui.GetCursorPos()
-        cx, cy = win32gui.ScreenToClient(hwnd, (sx, sy))
-
-        if cx < 0 or cy < 0 or cx >= w or cy >= h:
-            QMessageBox.warning(self, 'Auto Train', 'Con trỏ chưa nằm trong cửa sổ game khi chụp điểm. Bấm lại.')
-            return
-
-        rx = cx / max(1, w)
-        ry = cy / max(1, h)
-        self.auto.setMacroPoint(point_name, rx, ry)
-        QMessageBox.information(self, 'Auto Train', f'Đã lưu {point_name}: ({cx}, {cy})')
-
-    def onMacroModeChanged(self):
-        mode = 'circle' if self.macroModeBox.currentText() == 'O' else 'two_point'
-        self.auto.setMacroMode(mode)
-
-    def syncMacroModeUi(self):
-        mode = str(self.auto.map_cfg.get('macro_mode', 'circle')).lower().strip()
-        if mode == 'two_point':
-            self.macroModeBox.setCurrentText('2P')
-        else:
-            self.macroModeBox.setCurrentText('O')
-
-    def finishCaptureMapPoint(self, point_index, hwnd):
-        if hwnd == 0 or not win32gui.IsWindow(hwnd):
-            QMessageBox.warning(self, 'Auto Train', 'Cửa sổ game không còn tồn tại. Lấy điểm lại.')
-            return
-
-        screen = imgProcess.captureWindow(hwnd)
-        if screen is None:
-            QMessageBox.warning(self, 'Auto Train', 'Không capture được cửa sổ game để lấy vị trí map.')
-            return
-
-        h, w = screen.shape[0], screen.shape[1]
-        sx, sy = win32gui.GetCursorPos()
-        cx, cy = win32gui.ScreenToClient(hwnd, (sx, sy))
-
-        if cx < 0 or cy < 0 or cx >= w or cy >= h:
-            QMessageBox.warning(
-                self,
-                'Auto Train',
-                f'Con trỏ chưa nằm trong cửa sổ game khi chụp điểm {point_index}. Bấm nút {point_index} để thử lại.'
-            )
-            return
-
-        rx = cx / max(1, w)
-        ry = cy / max(1, h)
-        self.auto.setRoutePoint(point_index, rx, ry)
-        QMessageBox.information(self, 'Auto Train', f'Đã lưu điểm {point_index}: ({cx}, {cy})')
+    def updatePointsList(self):
+        """Update the points list display"""
+        self.pointsList.clear()
+        for i, point in enumerate(self.capturedClickPoints, 1):
+            item_text = f'Point {i}: ({point[0]}, {point[1]})'
+            self.pointsList.addItem(item_text)
 
     def startClicked(self):
-        if self.started is False:
+        """Start or stop auto training"""
+        if not self.started:
+            if len(self.capturedClickPoints) < 2:
+                QMessageBox.warning(self, 'Error', 'Please capture at least 2 click points first!')
+                return
+            
+            acc_titles = [t.strip() for t in self.accInput.text().split(',') if t.strip()]
+            if not acc_titles:
+                QMessageBox.warning(self, 'Error', 'Please enter account titles')
+                return
+            
             self.started = True
-            self.startBtn.setText('stop')
-            self.initData()
+            self.startBtn.setText('Stop')
+            self.startBtn.setStyleSheet('background-color: #f44336; color: white; font-weight: bold;')
+            self.captureBtn.setEnabled(False)
+            self.accInput.setEnabled(False)
+            
+            print(f"[UI] startClicked: About to initAutoTrain with titles: {acc_titles}")
+            self.initAutoTrain(acc_titles)
+            print(f"[UI] startClicked: After initAutoTrain, hwnd list: {self.auto.hwnd}")
+            print(f"[UI] startClicked: About to call auto.start()")
             self.auto.start()
+            print(f"[UI] startClicked: After auto.start()")
+            self.addLog('Auto Train started!')
         else:
             self.started = False
-            self.startBtn.setText('start')
+            self.startBtn.setText('Start')
+            self.startBtn.setStyleSheet('background-color: #4CAF50; color: white; font-weight: bold;')
+            self.captureBtn.setEnabled(True)
+            self.accInput.setEnabled(True)
+            
             self.auto.stop()
+            self.addLog('Auto Train stopped!')
 
-    def initData(self):
+    def initAutoTrain(self, acc_titles):
+        """Initialize auto train with account titles"""
         self.auto.hwnd.clear()
         self.auto.threads.clear()
         self.auto.title.clear()
-        self.auto.delay = int(self.delayLine.text()) * 0.001
-        for title in self.textBoxList:
-            if (title.text().strip() != ""):
-                self.auto.title.append(title.text())
-        for title in self.auto.title:
+        self.auto.title = acc_titles
+        
+        for title in acc_titles:
             hwnd = autoUtils.getHandle(title)
-            self.auto.hwnd.append(hwnd)
+            if hwnd != 0:
+                self.auto.hwnd.append(hwnd)
+                self.addLog(f'Added account: {title}')
 
-        if(self.boxRadioButton.isChecked() == True):
-            self.auto.chatrieng = True
-        if(self.chatRadioButton.isChecked() == True):
-            self.auto.chatrieng = False
+
 
 class autoTrain():
     def __init__(self):
@@ -210,6 +413,7 @@ class autoTrain():
         self.last_unstuck_at = {}
         self.unstuck_zone_threshold = 3
         self.unstuck_cooldown = 6.0
+        self.corner_stuck_level = {}
         self.logged_scale_for_hwnd = set()
         self.click_jitter = 10
         self.prev_motion_frame = {}
@@ -225,6 +429,7 @@ class autoTrain():
         self.map_cfg = self.loadMapConfig()
         self.map_button_imgs = []
         self.map_open_indicator_imgs = []
+        self.teleport_templates = []
         if self.map_cfg.get('enabled', False):
             map_img_paths = [
                 self.map_cfg.get('map_button_image', './img/image.png'),
@@ -242,11 +447,38 @@ class autoTrain():
             for p in ['./img/truma/loadmap.png', './img/daily/nhanbando.png']:
                 if os.path.exists(p):
                     self.map_open_indicator_imgs.append(imgProcess.getImg(p))
+
+            # Auto-load templates that represent teleports/portals to avoid clicking them.
+            tele_keywords = ['tele', 'portal', 'warp']
+            img_root = './img'
+            for root, _, files in os.walk(img_root):
+                for name in files:
+                    lower_name = name.lower()
+                    if not any(k in lower_name for k in tele_keywords):
+                        continue
+                    if not lower_name.endswith(('.png', '.jpg', '.jpeg', '.bmp', '.webp')):
+                        continue
+                    full_path = os.path.join(root, name).replace('\\', '/')
+                    tpl = imgProcess.getImg(full_path)
+                    if tpl is not None:
+                        self.teleport_templates.append((full_path, tpl))
+
+            if len(self.teleport_templates) > 0:
+                self.writeRuntimeLog(f'tele_templates_loaded count={len(self.teleport_templates)}')
         self.map_last_click_at = {}
         self.map_not_found_logged_at = {}
         self.map_route_next_index = {}
         self.circle_angle_map = {}
         self.two_point_next_index = {}
+        self.turn_in_battle = {}
+        self.turn_last_battle_end_at = {}
+        self.turn_next_move_at = {}
+        self.brightness_baseline = {}
+        self.brightness_dark_streak = {}
+        self.brightness_bright_streak = {}
+        self.brightness_is_battle = {}
+        self.running = False
+        self.two_point_click_interval = 5.0
 
     def writeRuntimeLog(self, message):
         try:
@@ -263,7 +495,25 @@ class autoTrain():
         default_cfg = {
             'enabled': True,
             'map_button_image': './img/image.png',
-            'click_interval_seconds': 9.0,
+            'click_interval_seconds': 3.5,
+            'stuck_repath_interval_seconds': 1.3,
+            'safe_edge_margin_ratio': 0.11,
+            'corner_escape_enabled': True,
+            'corner_escape_trigger_repeat': 5,
+            'corner_escape_push_px': 240,
+            'corner_escape_side_px': 170,
+            'tele_avoid_enabled': True,
+            'tele_avoid_tolerance': 0.72,
+            'tele_avoid_radius_px': 115,
+            'turn_based_mode': True,
+            'turn_move_interval_min_seconds': 0.45,
+            'turn_move_interval_max_seconds': 0.9,
+            'turn_post_battle_wait_seconds': 0.35,
+            'brightness_detection_enabled': True,
+            'brightness_enter_battle_delta': 14.0,
+            'brightness_exit_battle_delta': 9.0,
+            'brightness_min_dark_threshold': 65.0,
+            'brightness_streak_need': 2,
             'macro_mode': 'circle',
             'macro_center_ratio': None,
             'macro_point_a_ratio': None,
@@ -385,20 +635,24 @@ class autoTrain():
             return None
         return (rx, ry)
 
+    def hasTwoMacroPoints(self):
+        return self._getRatioPoint('macro_point_a_ratio') is not None and self._getRatioPoint('macro_point_b_ratio') is not None
+
     def getMacroTarget(self, hwnd, screen_size):
-        mode = str(self.map_cfg.get('macro_mode', 'circle')).lower().strip()
-
-        if mode == 'two_point':
-            p_a = self._getRatioPoint('macro_point_a_ratio')
-            p_b = self._getRatioPoint('macro_point_b_ratio')
-            if p_a is None or p_b is None:
-                return (None, None)
-
+        # Prioritize 2-point mode if both points are defined (like cua_yeu behavior)
+        p_a = self._getRatioPoint('macro_point_a_ratio')
+        p_b = self._getRatioPoint('macro_point_b_ratio')
+        if p_a is not None and p_b is not None:
             next_idx = self.two_point_next_index.get(hwnd, 0) % 2
             target_ratio = p_a if next_idx == 0 else p_b
             self.two_point_next_index[hwnd] = (next_idx + 1) % 2
             target = self.ratioToPoint(target_ratio, screen_size)
             return (target, f'macro_2p_{"a" if next_idx == 0 else "b"}')
+
+        # Fall back to circle mode if configured
+        mode = str(self.map_cfg.get('macro_mode', 'circle')).lower().strip()
+        if mode == 'two_point' and (p_a is None or p_b is None):
+            return (None, None)
 
         center_ratio = self._getRatioPoint('macro_center_ratio')
         if center_ratio is None:
@@ -485,6 +739,77 @@ class autoTrain():
         dy = random.randint(-self.click_jitter, self.click_jitter)
         return self.clampPoint((point[0] + dx, point[1] + dy), size)
 
+    def keepPointAwayFromEdge(self, point, size):
+        w, h = size
+        ratio = float(self.map_cfg.get('safe_edge_margin_ratio', 0.11))
+        ratio = max(0.03, min(0.25, ratio))
+        margin = int(min(w, h) * ratio)
+        margin = max(14, min(margin, 180))
+
+        x = max(margin, min(int(point[0]), w - margin))
+        y = max(margin, min(int(point[1]), h - margin))
+        return (x, y)
+
+    def findTeleportPoints(self, screen):
+        points = []
+        if screen is None:
+            return points
+        if not bool(self.map_cfg.get('tele_avoid_enabled', True)):
+            return points
+        if len(self.teleport_templates) == 0:
+            return points
+
+        tolerance = float(self.map_cfg.get('tele_avoid_tolerance', 0.72))
+        tolerance = max(0.55, min(0.95, tolerance))
+
+        for path, tpl in self.teleport_templates:
+            p = imgProcess.findImgPoint(tpl, screen, tolerance)
+            if p == (0, 0):
+                continue
+
+            duplicated = False
+            for ex in points:
+                if math.hypot(ex[0] - p[0], ex[1] - p[1]) < 16:
+                    duplicated = True
+                    break
+            if not duplicated:
+                points.append(p)
+
+        return points
+
+    def avoidForbiddenPoints(self, target, forbidden_points, screen_size):
+        if len(forbidden_points) == 0:
+            return target, False
+
+        avoid_radius = max(40.0, float(self.map_cfg.get('tele_avoid_radius_px', 115)))
+
+        def min_dist(pt):
+            return min(math.hypot(pt[0] - fp[0], pt[1] - fp[1]) for fp in forbidden_points)
+
+        current = self.keepPointAwayFromEdge(target, screen_size)
+        if min_dist(current) >= avoid_radius:
+            return current, False
+
+        best = current
+        best_score = min_dist(current)
+
+        for _ in range(10):
+            angle = random.uniform(0, math.pi * 2)
+            r = avoid_radius + random.uniform(10, 40)
+            candidate = (
+                int(current[0] + math.cos(angle) * r),
+                int(current[1] + math.sin(angle) * r)
+            )
+            candidate = self.keepPointAwayFromEdge(candidate, screen_size)
+            score = min_dist(candidate)
+            if score > best_score:
+                best = candidate
+                best_score = score
+            if score >= avoid_radius:
+                return candidate, True
+
+        return best, (best != current)
+
     def randomPointFromRatioRange(self, size):
         tr = self.map_cfg.get('target_range_ratio', {})
         x_min = float(tr.get('x_min', 0.42))
@@ -558,8 +883,10 @@ class autoTrain():
 
         now = time.time()
         interval = float(self.map_cfg.get('click_interval_seconds', 9.0))
+        stuck_interval = max(0.4, float(self.map_cfg.get('stuck_repath_interval_seconds', 2.2)))
+        required_interval = stuck_interval if is_stuck else interval
         last_click = self.map_last_click_at.get(hwnd, 0)
-        if now - last_click < interval:
+        if now - last_click < required_interval:
             return False
 
         p_map_btn = (0, 0)
@@ -610,13 +937,32 @@ class autoTrain():
                     self.writeRuntimeLog(f'map_open_not_detected hwnd={hwnd} continue_target_click=1')
 
         route_points = self.getRoutePoints()
-        if len(route_points) > 0:
+        if len(route_points) > 0 and not is_stuck:
             next_idx = self.map_route_next_index.get(hwnd, 0) % len(route_points)
             target = self.ratioToPoint(route_points[next_idx], screen_size)
             source_desc = f'route_point_{next_idx + 1}/{len(route_points)}'
             self.map_route_next_index[hwnd] = (next_idx + 1) % len(route_points)
         else:
             target, source_desc = self.randomPointFromRatioRange(screen_size)
+            if is_stuck:
+                source_desc += '_stuck_repath'
+
+        target = self.keepPointAwayFromEdge(target, screen_size)
+
+        tele_points = []
+        if bool(self.map_cfg.get('tele_avoid_enabled', True)):
+            screen_for_tele = imgProcess.captureWindow(hwnd)
+            if screen_for_tele is None:
+                screen_for_tele = screen
+            tele_points = self.findTeleportPoints(screen_for_tele)
+            if len(tele_points) > 0:
+                adjusted, moved = self.avoidForbiddenPoints(target, tele_points, screen_size)
+                if moved:
+                    self.writeRuntimeLog(
+                        f'tele_avoid_adjusted hwnd={hwnd} from={target} to={adjusted} tele_points={tele_points}'
+                    )
+                    target = adjusted
+                    source_desc += '_avoid_tele'
 
         autoUtils.click(hwnd, target)
         self.map_last_click_at[hwnd] = now
@@ -627,7 +973,9 @@ class autoTrain():
         return True
 
     def clickAndTrackStuck(self, hwnd, point, tag):
+        # Send both async and sync click so the game window reliably receives the movement click.
         autoUtils.click(hwnd, point)
+        autoUtils.clickusingSend(hwnd, point)
         zone_size = 24
         zone = (point[0] // zone_size, point[1] // zone_size)
         last_zone = self.last_click_zone.get(hwnd)
@@ -641,19 +989,65 @@ class autoTrain():
             f'move_click hwnd={hwnd} tag={tag} point={point} zone={zone} same_zone_count={self.same_zone_click_count[hwnd]}'
         )
 
+    def doCornerEscape(self, hwnd, current_point, other_point, screen_size, reason='corner'):
+        vx = other_point[0] - current_point[0]
+        vy = other_point[1] - current_point[1]
+        norm = max(1.0, math.hypot(vx, vy))
+        ux, uy = vx / norm, vy / norm
+
+        push = max(120, int(float(self.map_cfg.get('corner_escape_push_px', 240))))
+        side = max(90, int(float(self.map_cfg.get('corner_escape_side_px', 170))))
+        sign = random.choice([-1, 1])
+
+        p1 = (
+            int(current_point[0] - ux * push + random.randint(-20, 20)),
+            int(current_point[1] - uy * push + random.randint(-20, 20))
+        )
+        p2 = (
+            int(p1[0] + (-uy) * side * sign + random.randint(-16, 16)),
+            int(p1[1] + ux * side * sign + random.randint(-16, 16))
+        )
+
+        p1 = self.keepPointAwayFromEdge(self.clampPoint(p1, screen_size), screen_size)
+        p2 = self.keepPointAwayFromEdge(self.clampPoint(p2, screen_size), screen_size)
+
+        self.writeRuntimeLog(f'corner_escape_start hwnd={hwnd} reason={reason} p1={p1} p2={p2}')
+        self.clickAndTrackStuck(hwnd, p1, 'corner_escape_back')
+        time.sleep(0.10)
+        self.clickAndTrackStuck(hwnd, p2, 'corner_escape_side')
+        return True
+
     def tryUnstuck(self, hwnd, current_index, patrol_points, screen_size):
         now = time.time()
         repeat_count = self.same_zone_click_count.get(hwnd, 0)
         last_unstuck = self.last_unstuck_at.get(hwnd, 0)
 
         if repeat_count < self.unstuck_zone_threshold:
+            self.corner_stuck_level[hwnd] = 0
             return False
         if now - last_unstuck < self.unstuck_cooldown:
             return False
 
+        self.corner_stuck_level[hwnd] = self.corner_stuck_level.get(hwnd, 0) + 1
+
         other_index = 1 - current_index
         current_base = patrol_points[current_index]
         other_base = patrol_points[other_index]
+
+        corner_enabled = bool(self.map_cfg.get('corner_escape_enabled', True))
+        corner_trigger_repeat = max(
+            self.unstuck_zone_threshold + 1,
+            int(self.map_cfg.get('corner_escape_trigger_repeat', 5))
+        )
+        if corner_enabled and (repeat_count >= corner_trigger_repeat or self.corner_stuck_level.get(hwnd, 0) >= 2):
+            self.writeRuntimeLog(
+                f'corner_escape_trigger hwnd={hwnd} repeat={repeat_count} level={self.corner_stuck_level.get(hwnd, 0)}'
+            )
+            self.doCornerEscape(hwnd, current_base, other_base, screen_size, reason='repeat_stuck')
+            self.last_unstuck_at[hwnd] = now
+            self.next_point_index[hwnd] = other_index
+            self.corner_stuck_level[hwnd] = 0
+            return True
 
         dx = other_base[0] - current_base[0]
         dy = other_base[1] - current_base[1]
@@ -723,6 +1117,18 @@ class autoTrain():
             int(current_point[1] + (perp_y / norm) * push + random.randint(-24, 24))
         )
         escape_point = self.clampPoint(escape_point, screen_size)
+        escape_point = self.keepPointAwayFromEdge(escape_point, screen_size)
+
+        corner_enabled = bool(self.map_cfg.get('corner_escape_enabled', True))
+        if corner_enabled and static_count >= (self.motion_trigger_count + 2):
+            self.writeRuntimeLog(
+                f'corner_escape_trigger_motion hwnd={hwnd} static_count={static_count} current={current_point} other={other_point}'
+            )
+            self.doCornerEscape(hwnd, current_point, other_point, screen_size, reason='motion_stuck')
+            self.last_unstuck_at[hwnd] = now
+            self.static_fight_count[hwnd] = 0
+            self.next_point_index[hwnd] = 1 - current_index
+            return True
 
         self.writeRuntimeLog(
             f'motion_stuck_detected hwnd={hwnd} static_count={static_count} reverse_click={escape_point}'
@@ -797,31 +1203,130 @@ class autoTrain():
             return True
         return False
 
+    def calcSceneBrightness(self, screen):
+        h, w = screen.shape[0], screen.shape[1]
+        x0 = int(w * 0.12)
+        x1 = int(w * 0.88)
+        y0 = int(h * 0.14)
+        y1 = int(h * 0.86)
+
+        roi = screen[y0:y1:4, x0:x1:4]
+        if roi.size == 0:
+            return None
+
+        gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+        return float(np.mean(gray))
+
+    def detectBattleState(self, hwnd, screen, check_fight_point):
+        icon_outside = check_fight_point != (0, 0)
+        if not bool(self.map_cfg.get('brightness_detection_enabled', True)):
+            return (not icon_outside), None, None, None, None
+
+        brightness = self.calcSceneBrightness(screen)
+        if brightness is None:
+            return (not icon_outside), None, None, None, None
+
+        baseline = self.brightness_baseline.get(hwnd)
+        if baseline is None:
+            baseline = brightness
+
+        if icon_outside:
+            baseline = baseline * 0.92 + brightness * 0.08
+            self.brightness_baseline[hwnd] = baseline
+        else:
+            self.brightness_baseline[hwnd] = baseline
+
+        enter_delta = max(3.0, float(self.map_cfg.get('brightness_enter_battle_delta', 14.0)))
+        exit_delta = max(2.0, float(self.map_cfg.get('brightness_exit_battle_delta', 9.0)))
+        min_dark = max(25.0, float(self.map_cfg.get('brightness_min_dark_threshold', 65.0)))
+        streak_need = max(1, int(self.map_cfg.get('brightness_streak_need', 2)))
+
+        dark_threshold = max(min_dark, baseline - enter_delta)
+        bright_threshold = max(min_dark + 2.0, baseline - exit_delta)
+
+        dark_streak = self.brightness_dark_streak.get(hwnd, 0)
+        bright_streak = self.brightness_bright_streak.get(hwnd, 0)
+
+        if brightness <= dark_threshold:
+            dark_streak += 1
+            bright_streak = 0
+        elif brightness >= bright_threshold:
+            bright_streak += 1
+            dark_streak = 0
+
+        self.brightness_dark_streak[hwnd] = dark_streak
+        self.brightness_bright_streak[hwnd] = bright_streak
+
+        is_battle = self.brightness_is_battle.get(hwnd, not icon_outside)
+
+        if dark_streak >= streak_need:
+            is_battle = True
+        elif icon_outside and bright_streak >= streak_need:
+            is_battle = False
+
+        # Keep icon as a safety fallback when brightness is still in transition.
+        if not is_battle and not icon_outside and dark_streak == 0 and bright_streak == 0:
+            is_battle = True
+
+        self.brightness_is_battle[hwnd] = is_battle
+        return is_battle, brightness, baseline, dark_threshold, bright_threshold
+
     def start(self):
+        print("[autoTrain.start()] START METHOD CALLED!")
+        self.running = True
         self.writeRuntimeLog('auto_train_start')
         self.map_route_next_index.clear()
         self.circle_angle_map.clear()
         self.two_point_next_index.clear()
+        self.turn_in_battle.clear()
+        self.turn_last_battle_end_at.clear()
+        self.turn_next_move_at.clear()
+        self.brightness_baseline.clear()
+        self.brightness_dark_streak.clear()
+        self.brightness_bright_streak.clear()
+        self.brightness_is_battle.clear()
+        print(f"[autoTrain.start()] Creating threads for {len(self.hwnd)} hwnd(s): {self.hwnd}")
         for hwnd in self.hwnd:
+            print(f"[autoTrain.start()] Creating thread for hwnd={hwnd}")
             self.createThread(hwnd)
+        print(f"[autoTrain.start()] Starting {len(self.threads)} threads")
         for thread in self.threads:
+            print(f"[autoTrain.start()] Starting thread: {thread}")
             thread.start()
+        print(f"[autoTrain.start()] All threads started!")
+
     def stop(self):
         self.writeRuntimeLog('auto_train_stop')
+        self.running = False
         for thread in self.threads:
-            thread.kill()
+            try:
+                print(f"[stop] Killing thread: {thread}")
+                if hasattr(thread, 'kill'):
+                    thread.kill()
+                thread.join(timeout=1.0)
+            except Exception as e:
+                print(f"[stop] Error killing thread: {e}")
 
     def createThread(self,hwnd):
-        th = thread_with_trace(target=self.doWork,args=(hwnd,))
-        th.daemon = True
+        print(f"[createThread] Creating thread_with_trace for hwnd={hwnd}")
+        try:
+            th = threading.Thread(target=self.doWork, args=(hwnd,), daemon=True)
+            print(f"[createThread] threading.Thread created: {th}")
+        except Exception as e:
+            print(f"[createThread] ERROR creating thread_with_trace: {e}")
+            import traceback
+            traceback.print_exc()
+            return
         self.threads.append(th)
+        print(f"[createThread] Thread appended to list, total threads: {len(self.threads)}")
 
     def doWork(self, hwnd):
+        print(f"[doWork] STARTED for hwnd={hwnd}!!!")
         if (self.chatrieng == False):
             # Patrol in lower-middle area using screen ratios (avoid hardcoded corner click).
-            patrol_ratios = [(0.42, 0.74), (0.62, 0.74)]
+            patrol_ratios = [(0.16, 0.74), (0.84, 0.74)]
         else:
-            patrol_ratios = [(0.38, 0.67), (0.66, 0.67)]
+            patrol_ratios = [(0.16, 0.68), (0.84, 0.68)]
 
         if hwnd not in self.next_point_index:
             self.next_point_index[hwnd] = 0
@@ -835,10 +1340,16 @@ class autoTrain():
             self.static_fight_count[hwnd] = 0
         if hwnd not in self.coord_last_changed_at:
             self.coord_last_changed_at[hwnd] = time.time()
+        if hwnd not in self.turn_in_battle:
+            self.turn_in_battle[hwnd] = False
+        if hwnd not in self.turn_last_battle_end_at:
+            self.turn_last_battle_end_at[hwnd] = 0.0
+        if hwnd not in self.turn_next_move_at:
+            self.turn_next_move_at[hwnd] = 0.0
 
         setup_logged = False
 
-        while (True):
+        while self.running:
             screen = imgProcess.captureWindow(hwnd)
             if screen is None:
                 time.sleep(max(0.3, self.delay))
@@ -865,16 +1376,58 @@ class autoTrain():
                     self.writeRuntimeLog(f'warn_points_too_close hwnd={hwnd} distance={distance:.2f} (looks like straight movement)')
                 setup_logged = True
 
+            # If user captured 2 macro points, always patrol between them continuously
+            # like move_to_cua_yeu: click each loop without waiting for battle-state checks.
+            if self.hasTwoMacroPoints():
+                macro_target, macro_source = self.getMacroTarget(hwnd, screen_size)
+                if macro_target is not None:
+                    macro_target = self.keepPointAwayFromEdge(macro_target, screen_size)
+                    self.clickAndTrackStuck(hwnd, macro_target, macro_source)
+                    self.move_counter[hwnd] = self.move_counter.get(hwnd, 0) + 1
+                    self.writeRuntimeLog(
+                        f'move_step hwnd={hwnd} step={self.move_counter[hwnd]} target={macro_source} mode=force_two_point'
+                    )
+                time.sleep(self.two_point_click_interval)
+                continue
+
             checkFight = imgProcess.findImgPoint (self.sanxuat, screen)
             checkTshp = imgProcess.findImgPoint (self.thiensu, screen)
             checkKetban = imgProcess.findImgPoint (self.ketban, screen)
+
+            is_battle, brightness, brightness_base, dark_th, bright_th = self.detectBattleState(hwnd, screen, checkFight)
+
             if checkTshp != (0, 0):
                 autoUtils.click(hwnd, checkTshp)
                 time.sleep(1)
             if checkKetban != (0, 0):
                 autoUtils.click(hwnd, checkKetban)
                 time.sleep(1)
-            if checkFight != (0, 0):
+            if not is_battle:
+                now = time.time()
+                turn_based_mode = bool(self.map_cfg.get('turn_based_mode', True))
+
+                if self.turn_in_battle.get(hwnd, False):
+                    self.turn_in_battle[hwnd] = False
+                    self.turn_last_battle_end_at[hwnd] = now
+                    self.turn_next_move_at[hwnd] = now + random.uniform(0.2, 0.6)
+                    self.writeRuntimeLog(f'turn_battle_end hwnd={hwnd} next_move_at={self.turn_next_move_at[hwnd]:.3f}')
+
+                min_interval = float(self.map_cfg.get('turn_move_interval_min_seconds', 1.2))
+                max_interval = float(self.map_cfg.get('turn_move_interval_max_seconds', 2.4))
+                if min_interval < 0.2:
+                    min_interval = 0.2
+                if max_interval < min_interval:
+                    max_interval = min_interval
+
+                post_battle_wait = max(0.0, float(self.map_cfg.get('turn_post_battle_wait_seconds', 1.0)))
+
+                # For turn-based games, wait for movement cadence and a short post-battle grace period.
+                if turn_based_mode:
+                    last_battle_end = self.turn_last_battle_end_at.get(hwnd, 0.0)
+                    if now < self.turn_next_move_at.get(hwnd, 0.0) or (now - last_battle_end) < post_battle_wait:
+                        time.sleep(self.delay)
+                        continue
+
                 coord_stuck = self.updateCoordinateStuckState(hwnd, screen)
                 motion_score = self.calcMotionScore(hwnd, screen)
                 if motion_score is not None:
@@ -892,18 +1445,24 @@ class autoTrain():
                 target_index = self.next_point_index.get(hwnd, 0)
 
                 if macro_target is not None:
+                    macro_target = self.keepPointAwayFromEdge(macro_target, screen_size)
                     self.clickAndTrackStuck(hwnd, macro_target, macro_source)
                     used_macro = True
                 else:
                     self.mapPatrolClick(hwnd, screen, screen_size, is_stuck=is_stuck_now)
                     target_point = patrol_points[target_index]
                     target_point = self.jitterPoint(target_point, screen_size)
+                    target_point = self.keepPointAwayFromEdge(target_point, screen_size)
                     self.clickAndTrackStuck(hwnd, target_point, f'patrol_p{target_index + 1}')
 
                 self.move_counter[hwnd] = self.move_counter.get(hwnd, 0) + 1
+                if turn_based_mode:
+                    self.turn_next_move_at[hwnd] = now + random.uniform(min_interval, max_interval)
                 self.writeRuntimeLog(
                     f'move_step hwnd={hwnd} step={self.move_counter[hwnd]} target={macro_source if used_macro else ("p1" if target_index == 0 else "p2")} '
-                    f'motion={motion_score if motion_score is not None else "na"} static_count={self.static_fight_count.get(hwnd, 0)}'
+                    f'motion={motion_score if motion_score is not None else "na"} static_count={self.static_fight_count.get(hwnd, 0)} '
+                    f'brightness={brightness if brightness is not None else "na"} base={brightness_base if brightness_base is not None else "na"} '
+                    f'dark_th={dark_th if dark_th is not None else "na"} bright_th={bright_th if bright_th is not None else "na"}'
                 )
 
                 if not used_macro:
@@ -913,6 +1472,13 @@ class autoTrain():
                     if not unstuck_used:
                         self.next_point_index[hwnd] = 1 - target_index
             else:
+                if not self.turn_in_battle.get(hwnd, False):
+                    self.turn_in_battle[hwnd] = True
+                    self.writeRuntimeLog(
+                        f'turn_battle_start hwnd={hwnd} brightness={brightness if brightness is not None else "na"} '
+                        f'base={brightness_base if brightness_base is not None else "na"} '
+                        f'dark_th={dark_th if dark_th is not None else "na"}'
+                    )
                 self.static_fight_count[hwnd] = 0
                 self.prev_motion_frame.pop(hwnd, None)
             time.sleep(self.delay)

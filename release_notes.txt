@@ -1,4 +1,7 @@
-Windy - VPT App v1.0.3
-- Fix packaged app crash: ModuleNotFoundError: openpyxl
-- Build script now installs runtime dependencies before PyInstaller
-- Force include openpyxl and et_xmlfile in main app spec
+Windy - VPT App v1.1.0
+- Giao dien moi (web app) dong goi san, khong can Python/Node
+- Them Auto Treo Cua (Thanh Pho Chim)
+- Them Auto Treo Thai Co
+- Tele NPC, quest ngay (Tri An, Nhan qua, Tinh Linh, Phu ban, Thoi trang, Tu hanh)
+- Quan ly tai khoan + mo game Flash20 kem san
+- Chia se ban tai: giai nen va bam "Run Windy - VPT App.bat"

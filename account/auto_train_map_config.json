@@ -1,7 +1,25 @@
 {
   "enabled": true,
   "map_button_image": "./img/image.png",
-  "click_interval_seconds": 9.0,
+  "click_interval_seconds": 3.5,
+  "stuck_repath_interval_seconds": 1.3,
+  "safe_edge_margin_ratio": 0.11,
+  "corner_escape_enabled": true,
+  "corner_escape_trigger_repeat": 5,
+  "corner_escape_push_px": 240,
+  "corner_escape_side_px": 170,
+  "tele_avoid_enabled": true,
+  "tele_avoid_tolerance": 0.72,
+  "tele_avoid_radius_px": 115,
+  "turn_based_mode": true,
+  "turn_move_interval_min_seconds": 0.45,
+  "turn_move_interval_max_seconds": 0.9,
+  "turn_post_battle_wait_seconds": 0.35,
+  "brightness_detection_enabled": true,
+  "brightness_enter_battle_delta": 14.0,
+  "brightness_exit_battle_delta": 9.0,
+  "brightness_min_dark_threshold": 65.0,
+  "brightness_streak_need": 2,
   "always_patrol": true,
   "map_trigger_mode": "always",
   "map_coord_max": {
@@ -22,16 +40,16 @@
   },
   "map_route_points_ratio": [
     {
-      "x": 0.462857,
-      "y": 0.327988
+      "x": 0.70381,
+      "y": 0.774052
     },
     {
-      "x": 0.507619,
-      "y": 0.300292
+      "x": 0.688571,
+      "y": 0.333819
     },
     {
-      "x": 0.56381,
-      "y": 0.325073
+      "x": 0.377143,
+      "y": 0.591837
     },
     {
       "x": 0.510476,
@@ -40,16 +58,16 @@
   ],
   "macro_mode": "circle",
   "macro_center_ratio": {
-    "x": 0.46,
-    "y": 0.56414
+    "x": 0.508571,
+    "y": 0.46793
   },
   "macro_point_a_ratio": {
-    "x": 0.330476,
-    "y": 0.465015
+    "x": 0.109524,
+    "y": 0.488338
   },
   "macro_point_b_ratio": {
-    "x": 0.660952,
-    "y": 0.813411
+    "x": 0.937143,
+    "y": 0.45481
   },
   "macro_circle_radius_px": 120
 }

@@ -9,3 +9,32 @@
 /venv/
 __pycache__/
 .idea/
+node_modules/
+.next/
+_ref/
+ui/node_modules/
+ui/.next/
+state_tu_hanh.json
+state_*.json
+
+# Logs and scratch captures (runtime noise, not source)
+*.log
+*.err
+*.out
+npc_audit.jsonl
+npc_audit_progress.txt
+npc_audit_report.csv
+npc_audit_report.txt
+dbg*.png
+hud_*.png
+ctl_*.png
+rr0_*.png
+state_now.*
+auto_zoom.png
+crop_top.png
+key_test.png
+build_output.txt
+
+# Decompiled Scratch/Flash references (large, regenerable)
+decompiled_refs/
+design-system/
