@@ -1,3 +1,3 @@
-Windy - VPT App v1.2.1
-- Sua loi Start account khong mo cua so game: phan biet dung process Flash (theo PID) thay vi doan theo ten chung 'Adobe Flash Player'
-- Cac ban v1.2.0 bam Cap Nhat de len 1.2.1
+Windy - VPT App v1.2.2
+- Sua loi ban build khong mo duoc cua so game khi bam .bat (Flash20 nam trong _internal, code tim sai thu muc)
+- Tu cap nhat cung sua duong dan _internal

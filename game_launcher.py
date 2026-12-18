@@ -26,6 +26,19 @@ FLASH_TITLE_KEYWORDS = (
 
 
 def app_root() -> str:
+    """Folder holding bundled data. PyInstaller onedir puts data under _MEIPASS
+    (the _internal folder); the exe lives one level up. Prefer _MEIPASS so
+    Resources/Flash20.exe resolves, fall back to the exe dir."""
+    if getattr(sys, "frozen", False):
+        meipass = getattr(sys, "_MEIPASS", "")
+        if meipass and os.path.isdir(meipass):
+            return meipass
+        return os.path.dirname(os.path.abspath(sys.executable))
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def exe_dir() -> str:
+    """Folder the exe actually runs from (for reading/writing app_version etc.)."""
     if getattr(sys, "frozen", False):
         return os.path.dirname(os.path.abspath(sys.executable))
     return os.path.dirname(os.path.abspath(__file__))

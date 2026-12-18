@@ -21,9 +21,22 @@ import zipfile
 
 
 def _root() -> str:
-    """The folder the app actually runs from (exe dir when frozen)."""
+    """Folder holding bundled data (app_version.json, update_config.json).
+
+    PyInstaller onedir puts these under _MEIPASS (_internal); the exe lives one
+    level up, so read from _MEIPASS to find them."""
     if getattr(sys, "frozen", False):
-        return os.path.dirname(sys.executable)
+        meipass = getattr(sys, "_MEIPASS", "")
+        if meipass and os.path.isdir(meipass):
+            return meipass
+        return os.path.dirname(os.path.abspath(sys.executable))
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def _exe_dir() -> str:
+    """Folder the exe runs from — the update .bat must replace files here."""
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(os.path.abspath(sys.executable))
     return os.path.dirname(os.path.abspath(__file__))
 
 
@@ -85,7 +98,8 @@ def apply(package_url: str, version: str, entry_folder: str, entry_exe: str) -> 
     """Download + extract the release, then hand off to a .bat that replaces the
     files and relaunches after this process exits. The caller then quits the app.
     """
-    root = _root()
+    root = _root()          # data folder (_internal when frozen) — read-only
+    target = _exe_dir()     # folder the exe runs from — files get replaced here
     temp = tempfile.mkdtemp(prefix="windy_update_")
     zip_path = os.path.join(temp, "update.zip")
     extract_dir = os.path.join(temp, "extracted")
@@ -113,7 +127,7 @@ def apply(package_url: str, version: str, entry_folder: str, entry_exe: str) -> 
         return {"ok": True, "staged": preview, "restart": False,
                 "detail": "Chạy dạng source — đã giải nén vào _update_preview"}
 
-    entry_exe_path = os.path.join(root, entry_exe)
+    entry_exe_path = os.path.join(target, entry_exe)
     relaunch = entry_exe_path if os.path.exists(entry_exe_path) else sys.executable
 
     bat = os.path.join(temp, "apply_update.bat")
@@ -123,12 +137,12 @@ def apply(package_url: str, version: str, entry_folder: str, entry_exe: str) -> 
         # wait for this app to close so the files aren't locked
         for _ in range(20):
             fh.write("timeout /t 1 /nobreak >nul\n")
-        fh.write(f'xcopy /e /i /y /q "{source}" "{root}\\"\n')
+        fh.write(f'xcopy /e /i /y /q "{source}" "{target}\\"\n')
         fh.write(f'start "" "{relaunch}"\n')
         fh.write("del \"%~f0\"\n")
 
     try:
-        subprocess.Popen(["cmd", "/c", bat], cwd=root,
+        subprocess.Popen(["cmd", "/c", bat], cwd=target,
                          creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
     except Exception as e:                              # noqa: BLE001
         return {"ok": False, "error": f"Không chạy được trình cập nhật: {e}"}
