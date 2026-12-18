@@ -97,18 +97,27 @@ def resolve_flash_exe(override: Optional[str] = None) -> str:
     )
 
 
-def find_flash_hwnd() -> int:
+def find_flash_hwnd(pid: int = 0) -> int:
+    """Find a Flash window. When pid is given, only windows owned by that
+    process match — Flash titles are all 'Adobe Flash Player 20', so the title
+    alone cannot tell a freshly launched client from another open one."""
+    import win32process
+
     found: List[int] = []
 
     def enum_cb(hwnd, _):
         if not win32gui.IsWindowVisible(hwnd):
             return
-        title = (win32gui.GetWindowText(hwnd) or "").strip()
-        if not title:
+        if win32gui.GetClassName(hwnd) != "ShockwaveFlash":
             return
-        lower = title.lower()
-        if any(k in lower for k in FLASH_TITLE_KEYWORDS):
-            found.append(hwnd)
+        if pid:
+            _, win_pid = win32process.GetWindowThreadProcessId(hwnd)
+            if int(win_pid) != int(pid):
+                return
+        title = (win32gui.GetWindowText(hwnd) or "").strip()
+        if not title and not pid:
+            return
+        found.append(hwnd)
 
     win32gui.EnumWindows(enum_cb, None)
     return found[0] if found else 0
@@ -147,10 +156,10 @@ def normalize_game_link(link: str) -> str:
     return link
 
 
-def wait_for_flash_window(timeout: float = 60.0, poll: float = 0.5) -> int:
+def wait_for_flash_window(timeout: float = 60.0, poll: float = 0.5, pid: int = 0) -> int:
     deadline = time.time() + max(5.0, timeout)
     while time.time() < deadline:
-        hwnd = find_flash_hwnd()
+        hwnd = find_flash_hwnd(pid)
         if hwnd != 0:
             return hwnd
         time.sleep(poll)
@@ -187,13 +196,13 @@ def launch_game(
 
     exe = resolve_flash_exe(flash_exe)
     workdir = os.path.dirname(exe)
-    subprocess.Popen(
+    proc = subprocess.Popen(
         [exe, link],
         cwd=workdir,
         creationflags=DETACHED_PROCESS,
     )
 
-    hwnd = wait_for_flash_window(timeout=wait_timeout)
+    hwnd = wait_for_flash_window(timeout=wait_timeout, pid=proc.pid)
     if hwnd == 0:
         raise RuntimeError(
             "Da mo Flash20 nhung khong thay cua so (Adobe Flash Player ...). "

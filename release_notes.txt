@@ -1,7 +1,3 @@
-﻿Windy - VPT App v1.2.0
-- Auto Farm: chon map (tim kiem, goi y theo level), tai nguyen, Ma Tam
-- Bang map/spawn/loot + Ma Tam tu du lieu game (143 map farm duoc)
-- Auto Vo Han giu luot tu danh, doc exp that tu chat
-- Bug bay (di xuyen vat can), Tele NPC, thong tin client (level/map/vi tri)
-- Tu cap nhat: bam Cap Nhat trong app de tai ban moi va tu cai
-- Giao dien moi: tab gon, theme sang/toi, title bar toi
+Windy - VPT App v1.2.1
+- Sua loi Start account khong mo cua so game: phan biet dung process Flash (theo PID) thay vi doan theo ten chung 'Adobe Flash Player'
+- Cac ban v1.2.0 bam Cap Nhat de len 1.2.1
