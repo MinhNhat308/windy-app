@@ -4,55 +4,55 @@
 
 @layer base {
   :root {
-    --background: 152 30% 96%;
-    --foreground: 222 40% 12%;
+    --background: 150 20% 97%;
+    --foreground: 200 30% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222 40% 12%;
+    --card-foreground: 200 30% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 40% 12%;
-    --primary: 152 76% 36%;
+    --popover-foreground: 200 30% 12%;
+    --primary: 158 64% 34%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 160 25% 90%;
-    --secondary-foreground: 222 40% 14%;
-    --muted: 160 20% 92%;
-    --muted-foreground: 215 16% 38%;
-    --accent: 168 55% 92%;
-    --accent-foreground: 168 70% 24%;
-    --destructive: 0 72% 51%;
-    --border: 160 18% 80%;
-    --input: 160 18% 80%;
-    --ring: 152 76% 36%;
-    --radius: 1.1rem;
-    --chart-1: 152 76% 36%;
-    --chart-2: 199 89% 48%;
+    --secondary: 150 14% 93%;
+    --secondary-foreground: 200 28% 16%;
+    --muted: 150 14% 94%;
+    --muted-foreground: 200 12% 42%;
+    --accent: 158 40% 92%;
+    --accent-foreground: 158 64% 26%;
+    --destructive: 0 68% 50%;
+    --border: 200 14% 86%;
+    --input: 200 14% 86%;
+    --ring: 158 64% 34%;
+    --radius: 0.85rem;
+    --chart-1: 158 64% 34%;
+    --chart-2: 199 80% 45%;
     --chart-3: 43 74% 49%;
-    --chart-4: 280 65% 55%;
-    --chart-5: 340 75% 55%;
-    --glow: 152 76% 36%;
-    --cyan: 191 85% 42%;
+    --chart-4: 280 55% 52%;
+    --chart-5: 340 65% 52%;
+    --glow: 158 64% 34%;
+    --cyan: 192 75% 40%;
   }
 
   .dark {
-    --background: 222 42% 7%;
-    --foreground: 160 30% 96%;
-    --card: 222 32% 12%;
-    --card-foreground: 160 30% 96%;
-    --popover: 222 32% 12%;
-    --popover-foreground: 160 30% 96%;
-    --primary: 152 72% 48%;
-    --primary-foreground: 222 47% 6%;
-    --secondary: 210 28% 16%;
-    --secondary-foreground: 160 30% 96%;
-    --muted: 210 24% 15%;
-    --muted-foreground: 210 15% 68%;
-    --accent: 152 35% 16%;
-    --accent-foreground: 152 72% 72%;
-    --destructive: 0 72% 51%;
-    --border: 210 20% 22%;
-    --input: 210 20% 20%;
-    --ring: 152 72% 48%;
-    --glow: 152 72% 48%;
-    --cyan: 191 90% 55%;
+    --background: 200 22% 8%;
+    --foreground: 150 16% 94%;
+    --card: 200 18% 11%;
+    --card-foreground: 150 16% 94%;
+    --popover: 200 18% 11%;
+    --popover-foreground: 150 16% 94%;
+    --primary: 158 62% 46%;
+    --primary-foreground: 200 40% 8%;
+    --secondary: 200 14% 17%;
+    --secondary-foreground: 150 16% 92%;
+    --muted: 200 12% 16%;
+    --muted-foreground: 200 10% 64%;
+    --accent: 158 30% 18%;
+    --accent-foreground: 158 60% 74%;
+    --destructive: 0 65% 55%;
+    --border: 200 12% 22%;
+    --input: 200 12% 20%;
+    --ring: 158 62% 46%;
+    --glow: 158 62% 46%;
+    --cyan: 192 80% 55%;
   }
 
   * {
@@ -67,10 +67,15 @@
     color-scheme: dark;
   }
 
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
   body {
     @apply text-foreground antialiased;
     font-family: var(--font-sans), "Fira Sans", ui-sans-serif, system-ui, sans-serif;
-    min-height: 100vh;
     background: hsl(var(--background));
   }
 
@@ -131,22 +136,22 @@
   }
 
   .panel-shell {
-    background: hsl(var(--card) / 0.55);
-    border: 1px solid hsl(var(--border) / 0.55);
+    background: hsl(var(--card) / 0.72);
+    border: 1px solid hsl(var(--border) / 0.9);
     border-radius: calc(var(--radius) + 4px);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     box-shadow:
-      0 1px 0 hsl(0 0% 100% / 0.35) inset,
-      0 18px 50px hsl(222 47% 11% / 0.08);
+      0 1px 0 hsl(0 0% 100% / 0.25) inset,
+      0 18px 50px hsl(200 40% 10% / 0.08);
   }
 
   .dark .panel-shell {
-    background: hsl(var(--card) / 0.42);
-    border-color: hsl(0 0% 100% / 0.1);
+    background: hsl(var(--card) / 0.6);
+    border-color: hsl(var(--border) / 1);
     box-shadow:
-      0 1px 0 hsl(0 0% 100% / 0.06) inset,
-      0 22px 60px hsl(0 0% 0% / 0.35);
+      0 1px 0 hsl(0 0% 100% / 0.04) inset,
+      0 22px 60px hsl(0 0% 0% / 0.4);
   }
 
   .panel-inset {
@@ -229,4 +234,35 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Dark, slim scrollbars so no light strip shows at the window edge */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.6);
+}
+/* The page-level scrollbar sits flush against the webview frame; hide just it
+   so the app reaches the window edge, while inner lists keep their thin bars. */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+html {
+  background: hsl(var(--background));
+  scrollbar-width: none;
 }

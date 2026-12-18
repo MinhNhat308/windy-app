@@ -1,0 +1,3362 @@
+[
+ {
+  "creature": "Asmodeus",
+  "heart_count": 1,
+  "hearts": [
+   "Máu Rồng Bất Tử (Asmodeus)"
+  ],
+  "sample_heart": "Máu Rồng Bất Tử (Asmodeus)",
+  "maps": [
+   "Hư Không Mạc"
+  ]
+ },
+ {
+  "creature": "Atula Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Phạn Âm Hủy Diệt (Atula Vương)"
+  ],
+  "sample_heart": "Phạn Âm Hủy Diệt (Atula Vương)",
+  "maps": []
+ },
+ {
+  "creature": "Avatar",
+  "heart_count": 1,
+  "hearts": [
+   "Kỵ Sĩ Mị Ảnh (Avatar)"
+  ],
+  "sample_heart": "Kỵ Sĩ Mị Ảnh (Avatar)",
+  "maps": []
+ },
+ {
+  "creature": "Beelzebub",
+  "heart_count": 1,
+  "hearts": [
+   "Long Tinh (Beelzebub)"
+  ],
+  "sample_heart": "Long Tinh (Beelzebub)",
+  "maps": [
+   "Lê Dương Nam"
+  ]
+ },
+ {
+  "creature": "Belphegor",
+  "heart_count": 1,
+  "hearts": [
+   "Long Giáp Trầm Thụy (Belphegor)"
+  ],
+  "sample_heart": "Long Giáp Trầm Thụy (Belphegor)",
+  "maps": [
+   "Băng Tuyết Nguyên",
+   "Ngọc Phong Lâm"
+  ]
+ },
+ {
+  "creature": "Binh Lính Tộc Sói",
+  "heart_count": 1,
+  "hearts": [
+   "Gậy Binh Lính Sói (Binh Lính Tộc Sói)"
+  ],
+  "sample_heart": "Gậy Binh Lính Sói (Binh Lính Tộc Sói)",
+  "maps": []
+ },
+ {
+  "creature": "Bà Ngoại Sói",
+  "heart_count": 1,
+  "hearts": [
+   "Khăn Vuông Bà Ngoại (Bà Ngoại Sói)"
+  ],
+  "sample_heart": "Khăn Vuông Bà Ngoại (Bà Ngoại Sói)",
+  "maps": [
+   "Kỵ Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Bàn Thạch Long",
+  "heart_count": 1,
+  "hearts": [
+   "Ấn Chương Nham Thạch (Bàn Thạch Long)"
+  ],
+  "sample_heart": "Ấn Chương Nham Thạch (Bàn Thạch Long)",
+  "maps": [
+   "Cổ Thành"
+  ]
+ },
+ {
+  "creature": "Bá Chủ Bù Nhìn",
+  "heart_count": 1,
+  "hearts": [
+   "Dây Thường Kiên Cố (Bá Chủ Bù Nhìn)"
+  ],
+  "sample_heart": "Dây Thường Kiên Cố (Bá Chủ Bù Nhìn)",
+  "maps": []
+ },
+ {
+  "creature": "Bá Vương Hải Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Giác Mút Bá Vương (Bá Vương Hải Tinh)"
+  ],
+  "sample_heart": "Giác Mút Bá Vương (Bá Vương Hải Tinh)",
+  "maps": [
+   "Lê Dương Đảo"
+  ]
+ },
+ {
+  "creature": "Bách Thảo Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Thuốc Vạn Năng (Bách Thảo Tinh)"
+  ],
+  "sample_heart": "Thuốc Vạn Năng (Bách Thảo Tinh)",
+  "maps": []
+ },
+ {
+  "creature": "Bò Cạp Răng Độc",
+  "heart_count": 1,
+  "hearts": [
+   "Sỏi Độc Nóng (Bò Cạp Răng Độc)"
+  ],
+  "sample_heart": "Sỏi Độc Nóng (Bò Cạp Răng Độc)",
+  "maps": [
+   "Hộ Chi Địa"
+  ]
+ },
+ {
+  "creature": "Bò Cạp Tím",
+  "heart_count": 1,
+  "hearts": [
+   "Châm Độc Tử Thanh (Bò Cạp Tím)"
+  ],
+  "sample_heart": "Châm Độc Tử Thanh (Bò Cạp Tím)",
+  "maps": [
+   "Kỳ Thạch Địa"
+  ]
+ },
+ {
+  "creature": "Bò Cạp Độc",
+  "heart_count": 1,
+  "hearts": [
+   "Châm Độc Đỏ (Bò Cạp Độc)"
+  ],
+  "sample_heart": "Châm Độc Đỏ (Bò Cạp Độc)",
+  "maps": []
+ },
+ {
+  "creature": "Bóng Đen Thủ Hộ",
+  "heart_count": 1,
+  "hearts": [
+   "Loan Đoan Võ Sĩ (Bóng Đen Thủ Hộ)"
+  ],
+  "sample_heart": "Loan Đoan Võ Sĩ (Bóng Đen Thủ Hộ)",
+  "maps": []
+ },
+ {
+  "creature": "Búp Bê Máy",
+  "heart_count": 1,
+  "hearts": [
+   "Lò Xo Cường Lực (Búp Bê Máy)"
+  ],
+  "sample_heart": "Lò Xo Cường Lực (Búp Bê Máy)",
+  "maps": [
+   "Quân Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Búp Bê Đầu To",
+  "heart_count": 1,
+  "hearts": [
+   "Chú Đầu Nhỏ (Búp Bê Đầu To)"
+  ],
+  "sample_heart": "Chú Đầu Nhỏ (Búp Bê Đầu To)",
+  "maps": [
+   "Quân Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Băng Cung Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Mảnh Vỡ Băng Tinh (Băng Cung Chiến Sĩ)"
+  ],
+  "sample_heart": "Mảnh Vỡ Băng Tinh (Băng Cung Chiến Sĩ)",
+  "maps": [
+   "Tuyết Lâm"
+  ]
+ },
+ {
+  "creature": "Băng Cung Chiến Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Hàn Sương Chỉ Hoàn (Băng Cung Chiến Thần)"
+  ],
+  "sample_heart": "Hàn Sương Chỉ Hoàn (Băng Cung Chiến Thần)",
+  "maps": []
+ },
+ {
+  "creature": "Băng Cung Chiến Tướng",
+  "heart_count": 1,
+  "hearts": [
+   "Băng Tinh (Băng Cung Chiến Tướng)"
+  ],
+  "sample_heart": "Băng Tinh (Băng Cung Chiến Tướng)",
+  "maps": [
+   "Tuyết Lâm"
+  ]
+ },
+ {
+  "creature": "Băng Thạch Tuyết Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Băng Lôi Bảo Thạch (Băng Thạch Tuyết Thần)"
+  ],
+  "sample_heart": "Băng Lôi Bảo Thạch (Băng Thạch Tuyết Thần)",
+  "maps": []
+ },
+ {
+  "creature": "Băng Tinh Bướng Bỉnh",
+  "heart_count": 1,
+  "hearts": [
+   "Kẹo Hồ Lô Lạnh (Băng Tinh Bướng Bỉnh)"
+  ],
+  "sample_heart": "Kẹo Hồ Lô Lạnh (Băng Tinh Bướng Bỉnh)",
+  "maps": [
+   "Băng Tuyết Nguyên"
+  ]
+ },
+ {
+  "creature": "Băng Xuyên Thủ Hộ",
+  "heart_count": 1,
+  "hearts": [
+   "Mũ Sắt Hàn Sương (Băng Xuyên Thủ Hộ)"
+  ],
+  "sample_heart": "Mũ Sắt Hàn Sương (Băng Xuyên Thủ Hộ)",
+  "maps": []
+ },
+ {
+  "creature": "Bươm Bướm Xinh",
+  "heart_count": 1,
+  "hearts": [
+   "Phấn Độc Vong Linh (Bươm Bướm Xinh)"
+  ],
+  "sample_heart": "Phấn Độc Vong Linh (Bươm Bướm Xinh)",
+  "maps": [
+   "Thiên Đường Thần Thánh"
+  ]
+ },
+ {
+  "creature": "Bươm Bướn",
+  "heart_count": 1,
+  "hearts": [
+   "Hoa Văn Rực Rỡ (Bươm Bướn)"
+  ],
+  "sample_heart": "Hoa Văn Rực Rỡ (Bươm Bướn)",
+  "maps": []
+ },
+ {
+  "creature": "Bạch Kim Thuẫn",
+  "heart_count": 1,
+  "hearts": [
+   "Hợp Kim Xúc Cảm (Bạch Kim Thuẫn)"
+  ],
+  "sample_heart": "Hợp Kim Xúc Cảm (Bạch Kim Thuẫn)",
+  "maps": [
+   "Thánh Ước Địa"
+  ]
+ },
+ {
+  "creature": "Bạch Tuộc Lục",
+  "heart_count": 1,
+  "hearts": [
+   "Độc Giác Phỉ Thúy (Bạch Tuộc Lục)"
+  ],
+  "sample_heart": "Độc Giác Phỉ Thúy (Bạch Tuộc Lục)",
+  "maps": [
+   "Lê Dương Bắc"
+  ]
+ },
+ {
+  "creature": "Bạch Tuộc Máy",
+  "heart_count": 1,
+  "hearts": [
+   "Cánh Tay Robot (Bạch Tuộc Máy)"
+  ],
+  "sample_heart": "Cánh Tay Robot (Bạch Tuộc Máy)",
+  "maps": [
+   "Tầng 1 Mê Huyễn Động"
+  ]
+ },
+ {
+  "creature": "Bạch Tuộc Vương Lục",
+  "heart_count": 1,
+  "hearts": [
+   "Độc Thủ Phỉ Thúy (Bạch Tuộc Vương Lục)"
+  ],
+  "sample_heart": "Độc Thủ Phỉ Thúy (Bạch Tuộc Vương Lục)",
+  "maps": [
+   "Lê Dương Bắc"
+  ]
+ },
+ {
+  "creature": "Bạch Tuộc Xanh",
+  "heart_count": 1,
+  "hearts": [
+   "Sừng Bích Lam (Bạch Tuộc Xanh)"
+  ],
+  "sample_heart": "Sừng Bích Lam (Bạch Tuộc Xanh)",
+  "maps": [
+   "Lê Dương Đảo"
+  ]
+ },
+ {
+  "creature": "Bạch Tuộc Độc",
+  "heart_count": 1,
+  "hearts": [
+   "Sừng Kịch Độc (Bạch Tuộc Độc)"
+  ],
+  "sample_heart": "Sừng Kịch Độc (Bạch Tuộc Độc)",
+  "maps": [
+   "Lê Dương Nam"
+  ]
+ },
+ {
+  "creature": "Bạo Liệt Long",
+  "heart_count": 1,
+  "hearts": [
+   "Ma Hạch Bạo Nộ (Bạo Liệt Long)"
+  ],
+  "sample_heart": "Ma Hạch Bạo Nộ (Bạo Liệt Long)",
+  "maps": [
+   "Mị Hoặc Lâm"
+  ]
+ },
+ {
+  "creature": "Bọ Cánh Cứng",
+  "heart_count": 1,
+  "hearts": [
+   "Mảnh Sara (Bọ Cánh Cứng)"
+  ],
+  "sample_heart": "Mảnh Sara (Bọ Cánh Cứng)",
+  "maps": []
+ },
+ {
+  "creature": "Bọt Thủy Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Kim Cang Thạch (Bọt Thủy Tinh)"
+  ],
+  "sample_heart": "Kim Cang Thạch (Bọt Thủy Tinh)",
+  "maps": []
+ },
+ {
+  "creature": "Bối Bối Long",
+  "heart_count": 1,
+  "hearts": [
+   "Vảy Rồng Kỳ Dị (Bối Bối Long)"
+  ],
+  "sample_heart": "Vảy Rồng Kỳ Dị (Bối Bối Long)",
+  "maps": [
+   "Kỳ Thạch Địa"
+  ]
+ },
+ {
+  "creature": "Bối Long",
+  "heart_count": 1,
+  "hearts": [
+   "Sừng Rồng Kỳ Dị (Bối Long)"
+  ],
+  "sample_heart": "Sừng Rồng Kỳ Dị (Bối Long)",
+  "maps": [
+   "Kỳ Thạch Địa"
+  ]
+ },
+ {
+  "creature": "Chim Ưng Cổ",
+  "heart_count": 1,
+  "hearts": [
+   "Lợi Trảo Kiên Cố (Chim Ưng Cổ)"
+  ],
+  "sample_heart": "Lợi Trảo Kiên Cố (Chim Ưng Cổ)",
+  "maps": [
+   "Thánh Ước Địa"
+  ]
+ },
+ {
+  "creature": "Chiến Sĩ Sói",
+  "heart_count": 1,
+  "hearts": [
+   "Gương Chiến Sĩ (Chiến Sĩ Sói)"
+  ],
+  "sample_heart": "Gương Chiến Sĩ (Chiến Sĩ Sói)",
+  "maps": [
+   "Kỵ Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Chiến Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Bất Bại Chỉ Hoàn (Chiến Thần)"
+  ],
+  "sample_heart": "Bất Bại Chỉ Hoàn (Chiến Thần)",
+  "maps": []
+ },
+ {
+  "creature": "Chiến Thần Sói",
+  "heart_count": 1,
+  "hearts": [
+   "Răng Sói Mãnh Liệt (Chiến Thần Sói)"
+  ],
+  "sample_heart": "Răng Sói Mãnh Liệt (Chiến Thần Sói)",
+  "maps": []
+ },
+ {
+  "creature": "Chuồn Chuồn Gió",
+  "heart_count": 1,
+  "hearts": [
+   "Mắt Kép Thủy Tinh (Chuồn Chuồn Gió)"
+  ],
+  "sample_heart": "Mắt Kép Thủy Tinh (Chuồn Chuồn Gió)",
+  "maps": [
+   "Thiên Đường Thần Thánh"
+  ]
+ },
+ {
+  "creature": "Chuột Tuyết Mạo Hiểm",
+  "heart_count": 1,
+  "hearts": [
+   "Giày Trượt Băng Cực Tốc (Chuột Tuyết Mạo Hiểm)"
+  ],
+  "sample_heart": "Giày Trượt Băng Cực Tốc (Chuột Tuyết Mạo Hiểm)",
+  "maps": [
+   "Băng Tuyết Nguyên"
+  ]
+ },
+ {
+  "creature": "Cua Kỳ Quái",
+  "heart_count": 1,
+  "hearts": [
+   "Giáp Xác Linh Hoạt (Cua Kỳ Quái)"
+  ],
+  "sample_heart": "Giáp Xác Linh Hoạt (Cua Kỳ Quái)",
+  "maps": [
+   "Thành Phố Chìm"
+  ]
+ },
+ {
+  "creature": "Cua Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Càng Kéo Lớn (Cua Yêu)"
+  ],
+  "sample_heart": "Càng Kéo Lớn (Cua Yêu)",
+  "maps": [
+   "Mê Quang Tự"
+  ]
+ },
+ {
+  "creature": "Cuồng Bạo Thần Tử",
+  "heart_count": 1,
+  "hearts": [
+   "Trang Sức Cuồng Bạo (Cuồng Bạo Thần Tử)"
+  ],
+  "sample_heart": "Trang Sức Cuồng Bạo (Cuồng Bạo Thần Tử)",
+  "maps": []
+ },
+ {
+  "creature": "Cánh Tay Viễn Cổ",
+  "heart_count": 1,
+  "hearts": [
+   "Viễn Cổ Chỉ Giáp (Cánh Tay Viễn Cổ)"
+  ],
+  "sample_heart": "Viễn Cổ Chỉ Giáp (Cánh Tay Viễn Cổ)",
+  "maps": [
+   "Hộ Chi Địa"
+  ]
+ },
+ {
+  "creature": "Cáo Đen Tuyết Nguyên",
+  "heart_count": 1,
+  "hearts": [
+   "Hoa Hồng Băng Giá (Cáo Đen Tuyết Nguyên)"
+  ],
+  "sample_heart": "Hoa Hồng Băng Giá (Cáo Đen Tuyết Nguyên)",
+  "maps": [
+   "Mã Thạch Tuyết"
+  ]
+ },
+ {
+  "creature": "Cát Hải Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Tinh Tú Sa Mạc (Cát Hải Tinh)"
+  ],
+  "sample_heart": "Tinh Tú Sa Mạc (Cát Hải Tinh)",
+  "maps": [
+   "Thiên Lục Châu"
+  ]
+ },
+ {
+  "creature": "Cây Mê Ảo",
+  "heart_count": 1,
+  "hearts": [
+   "Âm Thanh Lã Lướt (Cây Mê Ảo)"
+  ],
+  "sample_heart": "Âm Thanh Lã Lướt (Cây Mê Ảo)",
+  "maps": [
+   "Tầng 1 Mê Huyễn Động"
+  ]
+ },
+ {
+  "creature": "Cây Mị Hoặc",
+  "heart_count": 1,
+  "hearts": [
+   "Nhan Sắc Giáng Trần (Cây Mị Hoặc)"
+  ],
+  "sample_heart": "Nhan Sắc Giáng Trần (Cây Mị Hoặc)",
+  "maps": [
+   "Tầng 1 Mê Huyễn Động"
+  ]
+ },
+ {
+  "creature": "Cây Xương Rồng",
+  "heart_count": 1,
+  "hearts": [
+   "Nguồn Gốc Sa Mạc (Cây Xương Rồng)"
+  ],
+  "sample_heart": "Nguồn Gốc Sa Mạc (Cây Xương Rồng)",
+  "maps": [
+   "Ngọc Phong Lâm"
+  ]
+ },
+ {
+  "creature": "Cơ Giáp Phá Băng Loại 300",
+  "heart_count": 1,
+  "hearts": [
+   "Dầu Bôi Trơn (Cơ Giáp Phá Băng Loại 300)"
+  ],
+  "sample_heart": "Dầu Bôi Trơn (Cơ Giáp Phá Băng Loại 300)",
+  "maps": [
+   "Mã Thạch Tuyết"
+  ]
+ },
+ {
+  "creature": "Cơ Giáp Phá Băng Loại 9000",
+  "heart_count": 1,
+  "hearts": [
+   "Dầu Bôi Trơn Đóng Băng (Cơ Giáp Phá Băng Loại 9000)"
+  ],
+  "sample_heart": "Dầu Bôi Trơn Đóng Băng (Cơ Giáp Phá Băng Loại 9000)",
+  "maps": [
+   "Mã Thạch Tuyết"
+  ]
+ },
+ {
+  "creature": "Cướp Mộ",
+  "heart_count": 1,
+  "hearts": [
+   "Bút Ký Mị Hoặc (Cướp Mộ)"
+  ],
+  "sample_heart": "Bút Ký Mị Hoặc (Cướp Mộ)",
+  "maps": [
+   "Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Cướp Mộ Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Cuốc Nhỏ Tinh Xảo (Cướp Mộ Chiến Sĩ)"
+  ],
+  "sample_heart": "Cuốc Nhỏ Tinh Xảo (Cướp Mộ Chiến Sĩ)",
+  "maps": [
+   "Mật Đạo 1",
+   "Mật Đạo 2"
+  ]
+ },
+ {
+  "creature": "Cốt Cá",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Mạch Nước Ngầm (Cốt Cá)"
+  ],
+  "sample_heart": "Bào Mạch Nước Ngầm (Cốt Cá)",
+  "maps": [
+   "Thành Phố Chìm"
+  ]
+ },
+ {
+  "creature": "Cổ Lão Ông",
+  "heart_count": 1,
+  "hearts": [
+   "Phệ Tâm Ám Cổ (Cổ Lão Ông)"
+  ],
+  "sample_heart": "Phệ Tâm Ám Cổ (Cổ Lão Ông)",
+  "maps": [
+   "Thần Di Cảnh"
+  ]
+ },
+ {
+  "creature": "Cổ Thụ Khô Cằn",
+  "heart_count": 1,
+  "hearts": [
+   "Nguồn Gốc Khô Cằn (Cổ Thụ Khô Cằn)"
+  ],
+  "sample_heart": "Nguồn Gốc Khô Cằn (Cổ Thụ Khô Cằn)",
+  "maps": [
+   "Hư Không Mạc"
+  ]
+ },
+ {
+  "creature": "Cổ Thụ Lá Khô",
+  "heart_count": 1,
+  "hearts": [
+   "Lá Khô Bất Diệt (Cổ Thụ Lá Khô)"
+  ],
+  "sample_heart": "Lá Khô Bất Diệt (Cổ Thụ Lá Khô)",
+  "maps": [
+   "Quang Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Cổ Thụ Lão Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Cổ Thụ Ngàn Năm (Cổ Thụ Lão Yêu)"
+  ],
+  "sample_heart": "Cổ Thụ Ngàn Năm (Cổ Thụ Lão Yêu)",
+  "maps": []
+ },
+ {
+  "creature": "Cự Lực Kim Cang Chiến Tướng",
+  "heart_count": 1,
+  "hearts": [
+   "Chày Kim Cang (Cự Lực Kim Cang Chiến Tướng)"
+  ],
+  "sample_heart": "Chày Kim Cang (Cự Lực Kim Cang Chiến Tướng)",
+  "maps": [
+   "Mật Đạo 1",
+   "Mật Đạo 2"
+  ]
+ },
+ {
+  "creature": "Cự Ma Thạch Tượng",
+  "heart_count": 1,
+  "hearts": [
+   "Nghịch Thời Kế (Cự Ma Thạch Tượng)"
+  ],
+  "sample_heart": "Nghịch Thời Kế (Cự Ma Thạch Tượng)",
+  "maps": []
+ },
+ {
+  "creature": "Cự Ma Ảo Thạch",
+  "heart_count": 1,
+  "hearts": [
+   "Totem Thạch Hóa (Cự Ma Ảo Thạch)"
+  ],
+  "sample_heart": "Totem Thạch Hóa (Cự Ma Ảo Thạch)",
+  "maps": []
+ },
+ {
+  "creature": "Cự Nhân Ma",
+  "heart_count": 1,
+  "hearts": [
+   "Đồng Tử Cực Đại (Cự Nhân Ma)"
+  ],
+  "sample_heart": "Đồng Tử Cực Đại (Cự Nhân Ma)",
+  "maps": []
+ },
+ {
+  "creature": "Cự Phong Thần Tử",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Cự Phong (Cự Phong Thần Tử)"
+  ],
+  "sample_heart": "Tâm Cự Phong (Cự Phong Thần Tử)",
+  "maps": [
+   "Vân Lộc Sơn"
+  ]
+ },
+ {
+  "creature": "Diệt Thần Chi Thủ",
+  "heart_count": 1,
+  "hearts": [
+   "Hồng Liên Liệt Diệm (Diệt Thần Chi Thủ)"
+  ],
+  "sample_heart": "Hồng Liên Liệt Diệm (Diệt Thần Chi Thủ)",
+  "maps": []
+ },
+ {
+  "creature": "Dây Rong",
+  "heart_count": 1,
+  "hearts": [
+   "Dải Lụa Sắc Nhọn (Dây Rong)"
+  ],
+  "sample_heart": "Dải Lụa Sắc Nhọn (Dây Rong)",
+  "maps": [
+   "Thành Phố Chìm"
+  ]
+ },
+ {
+  "creature": "Dê Sói",
+  "heart_count": 1,
+  "hearts": [
+   "Giả Diện (Dê Sói)"
+  ],
+  "sample_heart": "Giả Diện (Dê Sói)",
+  "maps": []
+ },
+ {
+  "creature": "Dơi U Minh",
+  "heart_count": 1,
+  "hearts": [
+   "Sóng Âm Kỳ Dị (Dơi U Minh)"
+  ],
+  "sample_heart": "Sóng Âm Kỳ Dị (Dơi U Minh)",
+  "maps": [
+   "Vĩnh Dạ Cảng"
+  ]
+ },
+ {
+  "creature": "Dạ Xoa Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Dạ Xoa Thương Kích (Dạ Xoa Vương)"
+  ],
+  "sample_heart": "Dạ Xoa Thương Kích (Dạ Xoa Vương)",
+  "maps": []
+ },
+ {
+  "creature": "Dực Long",
+  "heart_count": 1,
+  "hearts": [
+   "Khinh Chất Long Cốt (Dực Long)"
+  ],
+  "sample_heart": "Khinh Chất Long Cốt (Dực Long)",
+  "maps": [
+   "Thánh Ước Địa"
+  ]
+ },
+ {
+  "creature": "Dực Long Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Long Cốt Chiến Giáp (Dực Long Chiến Sĩ)"
+  ],
+  "sample_heart": "Long Cốt Chiến Giáp (Dực Long Chiến Sĩ)",
+  "maps": [
+   "Mật Đạo 3"
+  ]
+ },
+ {
+  "creature": "Dực Long Thủ Hộ",
+  "heart_count": 1,
+  "hearts": [
+   "Cánh Rồng Tro (Dực Long Thủ Hộ)"
+  ],
+  "sample_heart": "Cánh Rồng Tro (Dực Long Thủ Hộ)",
+  "maps": [
+   "Tầng 1 Mê Huyễn Động"
+  ]
+ },
+ {
+  "creature": "Gai Nhọn Thâm Uyên",
+  "heart_count": 1,
+  "hearts": [
+   "Gai Móc (Gai Nhọn Thâm Uyên)"
+  ],
+  "sample_heart": "Gai Móc (Gai Nhọn Thâm Uyên)",
+  "maps": []
+ },
+ {
+  "creature": "Giáp Chiến Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Chiến Trang Vô Địch (Giáp Chiến Thần)"
+  ],
+  "sample_heart": "Chiến Trang Vô Địch (Giáp Chiến Thần)",
+  "maps": [
+   "Đăng Vân Địa"
+  ]
+ },
+ {
+  "creature": "Gấu Bùn",
+  "heart_count": 1,
+  "hearts": [
+   "Bùn Lầy (Gấu Bùn)"
+  ],
+  "sample_heart": "Bùn Lầy (Gấu Bùn)",
+  "maps": [
+   "Tháp Khắc Nguyên"
+  ]
+ },
+ {
+  "creature": "Gấu Mật",
+  "heart_count": 1,
+  "hearts": [
+   "Đường Mật (Gấu Mật)"
+  ],
+  "sample_heart": "Đường Mật (Gấu Mật)",
+  "maps": [
+   "Lạp Tuyết Địa"
+  ]
+ },
+ {
+  "creature": "Gấu Mật Mị Hoặc",
+  "heart_count": 1,
+  "hearts": [
+   "Lọ Đường (Gấu Mật Mị Hoặc)"
+  ],
+  "sample_heart": "Lọ Đường (Gấu Mật Mị Hoặc)",
+  "maps": [
+   "Mị Hoặc Lâm"
+  ]
+ },
+ {
+  "creature": "Gấu Siêu Mập",
+  "heart_count": 1,
+  "hearts": [
+   "Móng Gấu Siêu Mập (Gấu Siêu Mập)"
+  ],
+  "sample_heart": "Móng Gấu Siêu Mập (Gấu Siêu Mập)",
+  "maps": []
+ },
+ {
+  "creature": "Gấu Trúc",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Hắc Nhật (Gấu Trúc)"
+  ],
+  "sample_heart": "Tâm Hắc Nhật (Gấu Trúc)",
+  "maps": [
+   "Trầm Thụy Lâm"
+  ]
+ },
+ {
+  "creature": "Gấu Trúc Hồ Lô",
+  "heart_count": 1,
+  "hearts": [
+   "Túi Đen (Gấu Trúc Hồ Lô)"
+  ],
+  "sample_heart": "Túi Đen (Gấu Trúc Hồ Lô)",
+  "maps": [
+   "Linh Lan"
+  ]
+ },
+ {
+  "creature": "Gấu Trúc Kungfu",
+  "heart_count": 1,
+  "hearts": [
+   "Đai Vô Địch (Gấu Trúc Kungfu)"
+  ],
+  "sample_heart": "Đai Vô Địch (Gấu Trúc Kungfu)",
+  "maps": [
+   "Linh Lan"
+  ]
+ },
+ {
+  "creature": "Gấu Tuyết",
+  "heart_count": 1,
+  "hearts": [
+   "Mật Gấu Tuyết (Gấu Tuyết)"
+  ],
+  "sample_heart": "Mật Gấu Tuyết (Gấu Tuyết)",
+  "maps": [
+   "Lạp Tuyết Địa"
+  ]
+ },
+ {
+  "creature": "Gấu Tuyết Tàn Bạo",
+  "heart_count": 1,
+  "hearts": [
+   "Mật Gấu Tuyết (Gấu Tuyết Tàn Bạo)"
+  ],
+  "sample_heart": "Mật Gấu Tuyết (Gấu Tuyết Tàn Bạo)",
+  "maps": []
+ },
+ {
+  "creature": "Gấu Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Mật Gấu Vương (Gấu Vương)"
+  ],
+  "sample_heart": "Mật Gấu Vương (Gấu Vương)",
+  "maps": [
+   "Trầm Thụy Lâm"
+  ]
+ },
+ {
+  "creature": "Gấu Đen",
+  "heart_count": 1,
+  "hearts": [
+   "Tay Gấu Đen (Gấu Đen)"
+  ],
+  "sample_heart": "Tay Gấu Đen (Gấu Đen)",
+  "maps": []
+ },
+ {
+  "creature": "Gấu Đen Khổng Lồ",
+  "heart_count": 1,
+  "hearts": [
+   "Mật Gấu Đen (Gấu Đen Khổng Lồ)"
+  ],
+  "sample_heart": "Mật Gấu Đen (Gấu Đen Khổng Lồ)",
+  "maps": [
+   "Trầm Thụy Lâm"
+  ]
+ },
+ {
+  "creature": "Hercules",
+  "heart_count": 1,
+  "hearts": [
+   "Mũ Sắt Hercules (Hercules)"
+  ],
+  "sample_heart": "Mũ Sắt Hercules (Hercules)",
+  "maps": [
+   "Tử Tức Đảo"
+  ]
+ },
+ {
+  "creature": "Hoàng Tử Ếch",
+  "heart_count": 1,
+  "hearts": [
+   "Nụ Hôn Hoàng Tử (Hoàng Tử Ếch)"
+  ],
+  "sample_heart": "Nụ Hôn Hoàng Tử (Hoàng Tử Ếch)",
+  "maps": [
+   "Lê Dương Nam"
+  ]
+ },
+ {
+  "creature": "Hải Dương Nữ",
+  "heart_count": 1,
+  "hearts": [
+   "Hàn Nhâm Thụ Cầm (Hải Dương Nữ)"
+  ],
+  "sample_heart": "Hàn Nhâm Thụ Cầm (Hải Dương Nữ)",
+  "maps": [
+   "Mê Quang Tự"
+  ]
+ },
+ {
+  "creature": "Hải Dương Thị Nữ",
+  "heart_count": 1,
+  "hearts": [
+   "Tiếng Đàn Siren (Hải Dương Thị Nữ)"
+  ],
+  "sample_heart": "Tiếng Đàn Siren (Hải Dương Thị Nữ)",
+  "maps": [
+   "Mê Quang Tự"
+  ]
+ },
+ {
+  "creature": "Hải Tinh Phệ Hồn",
+  "heart_count": 1,
+  "hearts": [
+   "Giác Mút Phệ Hồn (Hải Tinh Phệ Hồn)"
+  ],
+  "sample_heart": "Giác Mút Phệ Hồn (Hải Tinh Phệ Hồn)",
+  "maps": []
+ },
+ {
+  "creature": "Hải Tinh Tử Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Giác Hút Tử Thần (Hải Tinh Tử Thần)"
+  ],
+  "sample_heart": "Giác Hút Tử Thần (Hải Tinh Tử Thần)",
+  "maps": [
+   "Tử Tức Đảo"
+  ]
+ },
+ {
+  "creature": "Hải Tinh Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Cánh Tay Hải Vương (Hải Tinh Vương)"
+  ],
+  "sample_heart": "Cánh Tay Hải Vương (Hải Tinh Vương)",
+  "maps": [
+   "Lê Dương Thôn"
+  ]
+ },
+ {
+  "creature": "Hải Tặc",
+  "heart_count": 1,
+  "hearts": [
+   "Bí Bảo Đồ (Hải Tặc)"
+  ],
+  "sample_heart": "Bí Bảo Đồ (Hải Tặc)",
+  "maps": []
+ },
+ {
+  "creature": "Hấp Huyết Hoa Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Hoa Hồng Máu Đỏ (Hấp Huyết Hoa Yêu)"
+  ],
+  "sample_heart": "Hoa Hồng Máu Đỏ (Hấp Huyết Hoa Yêu)",
+  "maps": []
+ },
+ {
+  "creature": "Hấp Huyết Hải Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Tim Hải Tinh (Hấp Huyết Hải Tinh)"
+  ],
+  "sample_heart": "Tim Hải Tinh (Hấp Huyết Hải Tinh)",
+  "maps": [
+   "Lê Dương Thôn"
+  ]
+ },
+ {
+  "creature": "Hề Ác Ma",
+  "heart_count": 1,
+  "hearts": [
+   "Xiếc Tà Ác (Hề Ác Ma)"
+  ],
+  "sample_heart": "Xiếc Tà Ác (Hề Ác Ma)",
+  "maps": [
+   "Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Hỏa Cơ Giáp",
+  "heart_count": 1,
+  "hearts": [
+   "Hợp Kim Dung Nham (Hỏa Cơ Giáp)"
+  ],
+  "sample_heart": "Hợp Kim Dung Nham (Hỏa Cơ Giáp)",
+  "maps": [
+   "Đăng Vân Địa"
+  ]
+ },
+ {
+  "creature": "Hỏa Kê",
+  "heart_count": 1,
+  "hearts": [
+   "Lông Hỏa Diệm (Hỏa Kê)"
+  ],
+  "sample_heart": "Lông Hỏa Diệm (Hỏa Kê)",
+  "maps": [
+   "Thiện Tĩnh Địa"
+  ]
+ },
+ {
+  "creature": "Hồ Điệp Quang",
+  "heart_count": 1,
+  "hearts": [
+   "Văn Lộ Ảo Quang (Hồ Điệp Quang)"
+  ],
+  "sample_heart": "Văn Lộ Ảo Quang (Hồ Điệp Quang)",
+  "maps": [
+   "Ngọc Phong Lâm"
+  ]
+ },
+ {
+  "creature": "Hồn Ma Thượng Cổ",
+  "heart_count": 1,
+  "hearts": [
+   "Thẻ Xăm (Hồn Ma Thượng Cổ)"
+  ],
+  "sample_heart": "Thẻ Xăm (Hồn Ma Thượng Cổ)",
+  "maps": [
+   "Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Hổ Bì Dương Xanh",
+  "heart_count": 1,
+  "hearts": [
+   "Áo Hổ Bì (Hổ Bì Dương Xanh)"
+  ],
+  "sample_heart": "Áo Hổ Bì (Hổ Bì Dương Xanh)",
+  "maps": [
+   "Lạp Tuyết Địa"
+  ]
+ },
+ {
+  "creature": "Hổ Ruồi",
+  "heart_count": 1,
+  "hearts": [
+   "Nọc Độc Đen (Hổ Ruồi)"
+  ],
+  "sample_heart": "Nọc Độc Đen (Hổ Ruồi)",
+  "maps": [
+   "Ngọc Phong Lâm"
+  ]
+ },
+ {
+  "creature": "Hổ Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Tiếng Thét Giả Mạo (Hổ Tinh)"
+  ],
+  "sample_heart": "Tiếng Thét Giả Mạo (Hổ Tinh)",
+  "maps": [
+   "Vân Lộc Sơn"
+  ]
+ },
+ {
+  "creature": "Hổ Tinh Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Tiếng Hổ Gầm (Hổ Tinh Chiến Sĩ)"
+  ],
+  "sample_heart": "Tiếng Hổ Gầm (Hổ Tinh Chiến Sĩ)",
+  "maps": [
+   "Mật Đạo 1",
+   "Mật Đạo 2"
+  ]
+ },
+ {
+  "creature": "Hổ Vô Đại Sư",
+  "heart_count": 1,
+  "hearts": [
+   "Mặt Nạ Hổ Vô (Hổ Vô Đại Sư)"
+  ],
+  "sample_heart": "Mặt Nạ Hổ Vô (Hổ Vô Đại Sư)",
+  "maps": []
+ },
+ {
+  "creature": "Khâu Lăng Sơn Quái",
+  "heart_count": 1,
+  "hearts": [
+   "Cỏ Rêu Kỳ Dị (Khâu Lăng Sơn Quái)"
+  ],
+  "sample_heart": "Cỏ Rêu Kỳ Dị (Khâu Lăng Sơn Quái)",
+  "maps": [
+   "Trầm Thụy Lâm"
+  ]
+ },
+ {
+  "creature": "Khổng Lồ Lex",
+  "heart_count": 1,
+  "hearts": [
+   "Đoạn Không Chiến Nhẫn (Khổng Lồ Lex)"
+  ],
+  "sample_heart": "Đoạn Không Chiến Nhẫn (Khổng Lồ Lex)",
+  "maps": [
+   "Tử Tức Đảo"
+  ]
+ },
+ {
+  "creature": "Khổng Lồ Sa Mạc",
+  "heart_count": 1,
+  "hearts": [
+   "Tim Khổng Lồ Sa Mạc (Khổng Lồ Sa Mạc)"
+  ],
+  "sample_heart": "Tim Khổng Lồ Sa Mạc (Khổng Lồ Sa Mạc)",
+  "maps": [
+   "Hư Không Mạc"
+  ]
+ },
+ {
+  "creature": "Khổng Lồ Thâm Uyên",
+  "heart_count": 1,
+  "hearts": [
+   "Đọa Lạc Chỉ Hoàn (Khổng Lồ Thâm Uyên)"
+  ],
+  "sample_heart": "Đọa Lạc Chỉ Hoàn (Khổng Lồ Thâm Uyên)",
+  "maps": []
+ },
+ {
+  "creature": "Khổng Lồ Vân Thiên",
+  "heart_count": 1,
+  "hearts": [
+   "Mắt Người Khổng Lồ (Khổng Lồ Vân Thiên)"
+  ],
+  "sample_heart": "Mắt Người Khổng Lồ (Khổng Lồ Vân Thiên)",
+  "maps": [
+   "Thiên Lục Châu"
+  ]
+ },
+ {
+  "creature": "Kiến Miệng Rộng",
+  "heart_count": 1,
+  "hearts": [
+   "Độc Giác Linh Mẫn (Kiến Miệng Rộng)"
+  ],
+  "sample_heart": "Độc Giác Linh Mẫn (Kiến Miệng Rộng)",
+  "maps": [
+   "Linh Lan"
+  ]
+ },
+ {
+  "creature": "Kẻ Lang Thang",
+  "heart_count": 1,
+  "hearts": [
+   "Hình Xăm Thanh Long (Kẻ Lang Thang)"
+  ],
+  "sample_heart": "Hình Xăm Thanh Long (Kẻ Lang Thang)",
+  "maps": [
+   "Đông Xuất Vân"
+  ]
+ },
+ {
+  "creature": "Kỵ Sĩ Cơ Giáp",
+  "heart_count": 1,
+  "hearts": [
+   "Bàn Đạp Cơ Giới (Kỵ Sĩ Cơ Giáp)"
+  ],
+  "sample_heart": "Bàn Đạp Cơ Giới (Kỵ Sĩ Cơ Giáp)",
+  "maps": []
+ },
+ {
+  "creature": "Lan Thảo Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Lá Mật Dược (Lan Thảo Tinh)"
+  ],
+  "sample_heart": "Lá Mật Dược (Lan Thảo Tinh)",
+  "maps": [
+   "Linh Lan"
+  ]
+ },
+ {
+  "creature": "Lang Bì Dương",
+  "heart_count": 1,
+  "hearts": [
+   "Áo Lang Bì (Lang Bì Dương)"
+  ],
+  "sample_heart": "Áo Lang Bì (Lang Bì Dương)",
+  "maps": [
+   "Quang Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Lang Nha Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Răng Nanh Khổng Lồ (Lang Nha Vương)"
+  ],
+  "sample_heart": "Răng Nanh Khổng Lồ (Lang Nha Vương)",
+  "maps": [
+   "Băng Tuyết Nguyên"
+  ]
+ },
+ {
+  "creature": "Leviathan",
+  "heart_count": 1,
+  "hearts": [
+   "Gông Rồng (Leviathan)"
+  ],
+  "sample_heart": "Gông Rồng (Leviathan)",
+  "maps": [
+   "Vân Lộc Sơn"
+  ]
+ },
+ {
+  "creature": "Long Phi Dực",
+  "heart_count": 1,
+  "hearts": [
+   "Phi Dực Trảo (Long Phi Dực)"
+  ],
+  "sample_heart": "Phi Dực Trảo (Long Phi Dực)",
+  "maps": [
+   "Thánh Ước Địa"
+  ]
+ },
+ {
+  "creature": "Lucifer",
+  "heart_count": 1,
+  "hearts": [
+   "Xích Rồng (Lucifer)"
+  ],
+  "sample_heart": "Xích Rồng (Lucifer)",
+  "maps": [
+   "Vân Lộc Sơn"
+  ]
+ },
+ {
+  "creature": "Lão Cổ Thụ",
+  "heart_count": 1,
+  "hearts": [
+   "Cổ Thụ Bất Diệt (Lão Cổ Thụ)"
+  ],
+  "sample_heart": "Cổ Thụ Bất Diệt (Lão Cổ Thụ)",
+  "maps": [
+   "Quang Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Lê Dương Hồ Tặc",
+  "heart_count": 1,
+  "hearts": [
+   "Mái Chéo Lướt Sóng (Lê Dương Hồ Tặc)"
+  ],
+  "sample_heart": "Mái Chéo Lướt Sóng (Lê Dương Hồ Tặc)",
+  "maps": [
+   "Lê Dương Thôn"
+  ]
+ },
+ {
+  "creature": "Lôi Bạo",
+  "heart_count": 1,
+  "hearts": [
+   "Chiến Chùy Tử Điện (Lôi Bạo)"
+  ],
+  "sample_heart": "Chiến Chùy Tử Điện (Lôi Bạo)",
+  "maps": [
+   "Tử Tức Đảo"
+  ]
+ },
+ {
+  "creature": "Lôi Nộ Chiến Ma",
+  "heart_count": 1,
+  "hearts": [
+   "Chiến Phủ Lôi Điện (Lôi Nộ Chiến Ma)"
+  ],
+  "sample_heart": "Chiến Phủ Lôi Điện (Lôi Nộ Chiến Ma)",
+  "maps": []
+ },
+ {
+  "creature": "Lợi Trảo Long",
+  "heart_count": 1,
+  "hearts": [
+   "Long Tinh Nhẫn (Lợi Trảo Long)"
+  ],
+  "sample_heart": "Long Tinh Nhẫn (Lợi Trảo Long)",
+  "maps": [
+   "Thần Di Cảnh"
+  ]
+ },
+ {
+  "creature": "Ma Binh Siêu Cấp",
+  "heart_count": 1,
+  "hearts": [
+   "Thủy Tinh Nguyên Tố (Ma Binh Siêu Cấp)"
+  ],
+  "sample_heart": "Thủy Tinh Nguyên Tố (Ma Binh Siêu Cấp)",
+  "maps": []
+ },
+ {
+  "creature": "Ma Chiến",
+  "heart_count": 1,
+  "hearts": [
+   "Ác Ma Chiến Kích (Ma Chiến)"
+  ],
+  "sample_heart": "Ác Ma Chiến Kích (Ma Chiến)",
+  "maps": []
+ },
+ {
+  "creature": "Ma Cát",
+  "heart_count": 1,
+  "hearts": [
+   "Hồn Sa Mạc (Ma Cát)"
+  ],
+  "sample_heart": "Hồn Sa Mạc (Ma Cát)",
+  "maps": [
+   "Chỉ Phong Cốc"
+  ]
+ },
+ {
+  "creature": "Ma Cát Chỉ Phong",
+  "heart_count": 1,
+  "hearts": [
+   "Định Phong Châu (Ma Cát Chỉ Phong)"
+  ],
+  "sample_heart": "Định Phong Châu (Ma Cát Chỉ Phong)",
+  "maps": []
+ },
+ {
+  "creature": "Ma Linh",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Ma Linh (Ma Linh)"
+  ],
+  "sample_heart": "Tâm Ma Linh (Ma Linh)",
+  "maps": [
+   "Phục Ma Cốc"
+  ]
+ },
+ {
+  "creature": "Ma Linh Dị Thú",
+  "heart_count": 1,
+  "hearts": [
+   "Nước Mắt Kỳ Dị (Ma Linh Dị Thú)"
+  ],
+  "sample_heart": "Nước Mắt Kỳ Dị (Ma Linh Dị Thú)",
+  "maps": []
+ },
+ {
+  "creature": "Ma Quân",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Ma Quân (Ma Quân)"
+  ],
+  "sample_heart": "Tâm Ma Quân (Ma Quân)",
+  "maps": []
+ },
+ {
+  "creature": "Ma Thạch Tượng",
+  "heart_count": 1,
+  "hearts": [
+   "Bức Họa Gác Chuông (Ma Thạch Tượng)"
+  ],
+  "sample_heart": "Bức Họa Gác Chuông (Ma Thạch Tượng)",
+  "maps": [
+   "Đăng Vân Địa"
+  ]
+ },
+ {
+  "creature": "Ma Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Phù Văn Giáng Thế (Ma Thần)"
+  ],
+  "sample_heart": "Phù Văn Giáng Thế (Ma Thần)",
+  "maps": []
+ },
+ {
+  "creature": "Ma Vương Bát Giác",
+  "heart_count": 1,
+  "hearts": [
+   "Giác Hút Ma Vương (Ma Vương Bát Giác)"
+  ],
+  "sample_heart": "Giác Hút Ma Vương (Ma Vương Bát Giác)",
+  "maps": []
+ },
+ {
+  "creature": "Ma Vương Cát",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Cát (Ma Vương Cát)"
+  ],
+  "sample_heart": "Tâm Cát (Ma Vương Cát)",
+  "maps": [
+   "Chỉ Phong Cốc"
+  ]
+ },
+ {
+  "creature": "Ma Vương Cực Địa",
+  "heart_count": 1,
+  "hearts": [
+   "Thanh Kiếm Tập Kích (Ma Vương Cực Địa)"
+  ],
+  "sample_heart": "Thanh Kiếm Tập Kích (Ma Vương Cực Địa)",
+  "maps": []
+ },
+ {
+  "creature": "Ma Xà",
+  "heart_count": 1,
+  "hearts": [
+   "Răng Độc Hóa Đá (Ma Xà)"
+  ],
+  "sample_heart": "Răng Độc Hóa Đá (Ma Xà)",
+  "maps": [
+   "Thiên Đường Thần Thánh"
+  ]
+ },
+ {
+  "creature": "Mammon",
+  "heart_count": 1,
+  "hearts": [
+   "Liệt Diệm Thổ Tức (Mammon)"
+  ],
+  "sample_heart": "Liệt Diệm Thổ Tức (Mammon)",
+  "maps": [
+   "Lê Dương Thôn"
+  ]
+ },
+ {
+  "creature": "Mao Mao Cầu",
+  "heart_count": 1,
+  "hearts": [
+   "Viên Thịt (Mao Mao Cầu)"
+  ],
+  "sample_heart": "Viên Thịt (Mao Mao Cầu)",
+  "maps": [
+   "Tuyết Lâm"
+  ]
+ },
+ {
+  "creature": "Mao Mao Cầu Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Bánh Bao Thịt (Mao Mao Cầu Chiến Sĩ)"
+  ],
+  "sample_heart": "Bánh Bao Thịt (Mao Mao Cầu Chiến Sĩ)",
+  "maps": [
+   "Mật Đạo 3"
+  ]
+ },
+ {
+  "creature": "Mehdi",
+  "heart_count": 1,
+  "hearts": [
+   "Khoảnh Khắc Chí Cường (Mehdi)"
+  ],
+  "sample_heart": "Khoảnh Khắc Chí Cường (Mehdi)",
+  "maps": []
+ },
+ {
+  "creature": "Miêu Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Lá Cây Ma Ảo (Miêu Vương)"
+  ],
+  "sample_heart": "Lá Cây Ma Ảo (Miêu Vương)",
+  "maps": []
+ },
+ {
+  "creature": "Mã Não Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Vòng Mã Não (Mã Não Tinh)"
+  ],
+  "sample_heart": "Vòng Mã Não (Mã Não Tinh)",
+  "maps": [
+   "Lê Dương Thôn"
+  ]
+ },
+ {
+  "creature": "Mèo Kính Đen",
+  "heart_count": 1,
+  "hearts": [
+   "Kính Đen Sống Động (Mèo Kính Đen)"
+  ],
+  "sample_heart": "Kính Đen Sống Động (Mèo Kính Đen)",
+  "maps": [
+   "Anh Vũ Cảnh"
+  ]
+ },
+ {
+  "creature": "Mèo Yêu Tinh Nghịch",
+  "heart_count": 1,
+  "hearts": [
+   "Chày Gỗ Sung Khí (Mèo Yêu Tinh Nghịch)"
+  ],
+  "sample_heart": "Chày Gỗ Sung Khí (Mèo Yêu Tinh Nghịch)",
+  "maps": [
+   "Linh Lan"
+  ]
+ },
+ {
+  "creature": "Mê Hồn Chiến Tướng",
+  "heart_count": 1,
+  "hearts": [
+   "Đao Hư Linh (Mê Hồn Chiến Tướng)"
+  ],
+  "sample_heart": "Đao Hư Linh (Mê Hồn Chiến Tướng)",
+  "maps": [
+   "Mật Đạo 3"
+  ]
+ },
+ {
+  "creature": "Mê Hồn Giáo Chủ",
+  "heart_count": 1,
+  "hearts": [
+   "Mê Hồn Hương (Mê Hồn Giáo Chủ)"
+  ],
+  "sample_heart": "Mê Hồn Hương (Mê Hồn Giáo Chủ)",
+  "maps": [
+   "Mê Quang Tự"
+  ]
+ },
+ {
+  "creature": "Mê Hồn Quái",
+  "heart_count": 1,
+  "hearts": [
+   "Mị Hoặc Khí Thể (Mê Hồn Quái)"
+  ],
+  "sample_heart": "Mị Hoặc Khí Thể (Mê Hồn Quái)",
+  "maps": [
+   "Tầng 1 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Mê Ảo Tiểu Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Thỏi Vàng Tinh Xảo (Mê Ảo Tiểu Yêu)"
+  ],
+  "sample_heart": "Thỏi Vàng Tinh Xảo (Mê Ảo Tiểu Yêu)",
+  "maps": []
+ },
+ {
+  "creature": "Mê Ảo Yêu Nấm",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Mê Ảo (Mê Ảo Yêu Nấm)"
+  ],
+  "sample_heart": "Bào Tử Mê Ảo (Mê Ảo Yêu Nấm)",
+  "maps": []
+ },
+ {
+  "creature": "Mê Ảo Ác Long",
+  "heart_count": 1,
+  "hearts": [
+   "Vỏ Thần Khí (Mê Ảo Ác Long )"
+  ],
+  "sample_heart": "Vỏ Thần Khí (Mê Ảo Ác Long )",
+  "maps": []
+ },
+ {
+  "creature": "Mẫu Dạ Xoa",
+  "heart_count": 1,
+  "hearts": [
+   "Hổ Yếu Đuối (Mẫu Dạ Xoa)"
+  ],
+  "sample_heart": "Hổ Yếu Đuối (Mẫu Dạ Xoa)",
+  "maps": [
+   "Tháp Khắc Nguyên"
+  ]
+ },
+ {
+  "creature": "Mộng Lão Ông",
+  "heart_count": 1,
+  "hearts": [
+   "Mộng Cảnh Thạch (Mộng Lão Ông)"
+  ],
+  "sample_heart": "Mộng Cảnh Thạch (Mộng Lão Ông)",
+  "maps": [
+   "Thần Di Cảnh"
+  ]
+ },
+ {
+  "creature": "Nguyên Tố Lục",
+  "heart_count": 1,
+  "hearts": [
+   "Vạn Vật Quang Huy (Nguyên Tố Lục)"
+  ],
+  "sample_heart": "Vạn Vật Quang Huy (Nguyên Tố Lục)",
+  "maps": [
+   "Không Gian Ma Chiến",
+   "Tầng 2 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Nguyên Tố Tím",
+  "heart_count": 1,
+  "hearts": [
+   "Tinh Thần Quang Huy (Nguyên Tố Tím)"
+  ],
+  "sample_heart": "Tinh Thần Quang Huy (Nguyên Tố Tím)",
+  "maps": [
+   "Không Gian Ma Chiến",
+   "Tầng 2 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Nguyên Tố Vàng",
+  "heart_count": 1,
+  "hearts": [
+   "Thánh Dương Quang Huy (Nguyên Tố Vàng)"
+  ],
+  "sample_heart": "Thánh Dương Quang Huy (Nguyên Tố Vàng)",
+  "maps": [
+   "Không Gian Ma Chiến",
+   "Tầng 2 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Nguyên Tố Xanh",
+  "heart_count": 1,
+  "hearts": [
+   "Hải Dương Quang Huy (Nguyên Tố Xanh)"
+  ],
+  "sample_heart": "Hải Dương Quang Huy (Nguyên Tố Xanh)",
+  "maps": [
+   "Không Gian Ma Chiến",
+   "Tầng 2 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Ngân Câu Cá Mập",
+  "heart_count": 1,
+  "hearts": [
+   "Bí Ngân Thủ Câu (Ngân Câu Cá Mập)"
+  ],
+  "sample_heart": "Bí Ngân Thủ Câu (Ngân Câu Cá Mập)",
+  "maps": []
+ },
+ {
+  "creature": "Người Cây Nhát Gan",
+  "heart_count": 1,
+  "hearts": [
+   "Dây Đai Chạy Trốn (Người Cây Nhát Gan)"
+  ],
+  "sample_heart": "Dây Đai Chạy Trốn (Người Cây Nhát Gan)",
+  "maps": []
+ },
+ {
+  "creature": "Người Máy Navi",
+  "heart_count": 1,
+  "hearts": [
+   "Hợp Kim Carbon (Người Máy Navi)"
+  ],
+  "sample_heart": "Hợp Kim Carbon (Người Máy Navi)",
+  "maps": [
+   "Đoạn Cốc"
+  ]
+ },
+ {
+  "creature": "Người Rơm",
+  "heart_count": 1,
+  "hearts": [
+   "Cột Gỗ Thông Linh (Người Rơm)"
+  ],
+  "sample_heart": "Cột Gỗ Thông Linh (Người Rơm)",
+  "maps": [
+   "Mị Hoặc Lâm"
+  ]
+ },
+ {
+  "creature": "Nham Quái",
+  "heart_count": 1,
+  "hearts": [
+   "Hoa Cang Nham (Nham Quái)"
+  ],
+  "sample_heart": "Hoa Cang Nham (Nham Quái)",
+  "maps": [
+   "Chỉ Phong Cốc"
+  ]
+ },
+ {
+  "creature": "Nhện Độc",
+  "heart_count": 1,
+  "hearts": [
+   "Lưới Mục Nát (Nhện Độc)"
+  ],
+  "sample_heart": "Lưới Mục Nát (Nhện Độc)",
+  "maps": []
+ },
+ {
+  "creature": "Nhện Độc Đỏ",
+  "heart_count": 1,
+  "hearts": [
+   "Mắt Kép Máy (Nhện Độc Đỏ)"
+  ],
+  "sample_heart": "Mắt Kép Máy (Nhện Độc Đỏ)",
+  "maps": [
+   "Đăng Vân Địa"
+  ]
+ },
+ {
+  "creature": "Nấm Bướm Hồng",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Đỏ (Nấm Bướm Hồng)"
+  ],
+  "sample_heart": "Bào Tử Đỏ (Nấm Bướm Hồng)",
+  "maps": [
+   "Đông Xuất Vân"
+  ]
+ },
+ {
+  "creature": "Nấm Cực Độc",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Kịch Độc (Nấm Cực Độc)"
+  ],
+  "sample_heart": "Bào Tử Kịch Độc (Nấm Cực Độc)",
+  "maps": [
+   "Tháp Khắc Nguyên"
+  ]
+ },
+ {
+  "creature": "Nấm Huyết Sắc",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Huyết Sắc (Nấm Huyết Sắc)"
+  ],
+  "sample_heart": "Bào Tử Huyết Sắc (Nấm Huyết Sắc)",
+  "maps": [
+   "Trầm Thụy Lâm"
+  ]
+ },
+ {
+  "creature": "Nấm Kim Điệp",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Hoàng Kim (Nấm Kim Điệp)"
+  ],
+  "sample_heart": "Bào Tử Hoàng Kim (Nấm Kim Điệp)",
+  "maps": [
+   "Thiện Tĩnh Địa"
+  ]
+ },
+ {
+  "creature": "Nấm Lục",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Ngọc Bích (Nấm Lục)"
+  ],
+  "sample_heart": "Bào Tử Ngọc Bích (Nấm Lục)",
+  "maps": [
+   "Vân Đài"
+  ]
+ },
+ {
+  "creature": "Nấm Xanh",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử U Lam (Nấm Xanh)"
+  ],
+  "sample_heart": "Bào Tử U Lam (Nấm Xanh)",
+  "maps": [
+   "Đông Xuất Vân"
+  ]
+ },
+ {
+  "creature": "Nấm Yêu Huyết Hồng",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Phi Sắc (Nấm Yêu Huyết Hồng)"
+  ],
+  "sample_heart": "Bào Tử Phi Sắc (Nấm Yêu Huyết Hồng)",
+  "maps": []
+ },
+ {
+  "creature": "Nấm Ăn Thịt",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Hủ Tức (Nấm Ăn Thịt)"
+  ],
+  "sample_heart": "Bào Tử Hủ Tức (Nấm Ăn Thịt)",
+  "maps": [
+   "Lê Dương Thôn"
+  ]
+ },
+ {
+  "creature": "Nấm Đông Cô",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Xanh Biếc (Nấm Đông Cô)"
+  ],
+  "sample_heart": "Bào Tử Xanh Biếc (Nấm Đông Cô)",
+  "maps": [
+   "Vân Đài"
+  ]
+ },
+ {
+  "creature": "Nấm Đỏ",
+  "heart_count": 1,
+  "hearts": [
+   "Bào Tử Đỏ Rực (Nấm Đỏ)"
+  ],
+  "sample_heart": "Bào Tử Đỏ Rực (Nấm Đỏ)",
+  "maps": [
+   "Thiện Tĩnh Địa"
+  ]
+ },
+ {
+  "creature": "Nắp Ấm Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "A-xít Ăn Mòn (Nắp Ấm Tinh)"
+  ],
+  "sample_heart": "A-xít Ăn Mòn (Nắp Ấm Tinh)",
+  "maps": []
+ },
+ {
+  "creature": "Nữ Vương Phá Hoại",
+  "heart_count": 1,
+  "hearts": [
+   "Dây Chuyền Hắc Viêm (Nữ Vương Phá Hoại)"
+  ],
+  "sample_heart": "Dây Chuyền Hắc Viêm (Nữ Vương Phá Hoại)",
+  "maps": []
+ },
+ {
+  "creature": "Ong Cửu Li",
+  "heart_count": 1,
+  "hearts": [
+   "Liên Châm Cửu Tinh (Ong Cửu Li)"
+  ],
+  "sample_heart": "Liên Châm Cửu Tinh (Ong Cửu Li)",
+  "maps": [
+   "Ngọc Phong Lâm"
+  ]
+ },
+ {
+  "creature": "Ong Cửu Li Kịch Độc",
+  "heart_count": 1,
+  "hearts": [
+   "Đuôi Độc Đoạt Hồn (Ong Cửu Li Kịch Độc)"
+  ],
+  "sample_heart": "Đuôi Độc Đoạt Hồn (Ong Cửu Li Kịch Độc)",
+  "maps": []
+ },
+ {
+  "creature": "Ong Cực Độc",
+  "heart_count": 1,
+  "hearts": [
+   "Đuôi Độc Chí Tử (Ong Cực Độc)"
+  ],
+  "sample_heart": "Đuôi Độc Chí Tử (Ong Cực Độc)",
+  "maps": [
+   "Tầng 1 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Pharrell Omnic",
+  "heart_count": 1,
+  "hearts": [
+   "Kết Tinh Tinh Toái (Pharrell Omnic)"
+  ],
+  "sample_heart": "Kết Tinh Tinh Toái (Pharrell Omnic)",
+  "maps": []
+ },
+ {
+  "creature": "Pháp Khí Apollo",
+  "heart_count": 1,
+  "hearts": [
+   "Chiến Xa Thái Dương (Pháp Khí Apollo)"
+  ],
+  "sample_heart": "Chiến Xa Thái Dương (Pháp Khí Apollo)",
+  "maps": []
+ },
+ {
+  "creature": "Phù Thủy Hắc Ám",
+  "heart_count": 1,
+  "hearts": [
+   "Tinh Cầu Hắc Diệu (Phù Thủy Hắc Ám)"
+  ],
+  "sample_heart": "Tinh Cầu Hắc Diệu (Phù Thủy Hắc Ám)",
+  "maps": []
+ },
+ {
+  "creature": "Phù Thủy Thánh Ước",
+  "heart_count": 1,
+  "hearts": [
+   "Quyển Sách Điêu Linh (Phù Thủy Thánh Ước)"
+  ],
+  "sample_heart": "Quyển Sách Điêu Linh (Phù Thủy Thánh Ước)",
+  "maps": []
+ },
+ {
+  "creature": "Phù Thủy Đen",
+  "heart_count": 1,
+  "hearts": [
+   "Quả Cầu Hắc Ám (Phù Thủy Đen)"
+  ],
+  "sample_heart": "Quả Cầu Hắc Ám (Phù Thủy Đen)",
+  "maps": [
+   "Tử Tức Đảo"
+  ]
+ },
+ {
+  "creature": "Phản Quân Cổ Thành",
+  "heart_count": 1,
+  "hearts": [
+   "Kỳ Thương (Phản Quân Cổ Thành)"
+  ],
+  "sample_heart": "Kỳ Thương (Phản Quân Cổ Thành)",
+  "maps": []
+ },
+ {
+  "creature": "Phẫn Nộ Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Liệt Diệm Cuồng Bạo (Phẫn Nộ Vương)"
+  ],
+  "sample_heart": "Liệt Diệm Cuồng Bạo (Phẫn Nộ Vương)",
+  "maps": [
+   "Băng Tuyết Nguyên"
+  ]
+ },
+ {
+  "creature": "Phệ Quang Dạ Ma",
+  "heart_count": 1,
+  "hearts": [
+   "Trường Thương Vĩnh Dạ (Phệ Quang Dạ Ma)"
+  ],
+  "sample_heart": "Trường Thương Vĩnh Dạ (Phệ Quang Dạ Ma)",
+  "maps": []
+ },
+ {
+  "creature": "Phỉ Thúy Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Vòng Phỉ Thúy (Phỉ Thúy Tinh)"
+  ],
+  "sample_heart": "Vòng Phỉ Thúy (Phỉ Thúy Tinh)",
+  "maps": [
+   "Lê Dương Đảo"
+  ]
+ },
+ {
+  "creature": "Phục Ma Thủ Vệ",
+  "heart_count": 1,
+  "hearts": [
+   "Kiếm Thủ Vệ (Phục Ma Thủ Vệ)"
+  ],
+  "sample_heart": "Kiếm Thủ Vệ (Phục Ma Thủ Vệ)",
+  "maps": [
+   "Phục Ma Cốc"
+  ]
+ },
+ {
+  "creature": "Phủ Ma",
+  "heart_count": 1,
+  "hearts": [
+   "Viễn Cổ Chiến Phủ (Phủ Ma)"
+  ],
+  "sample_heart": "Viễn Cổ Chiến Phủ (Phủ Ma)",
+  "maps": []
+ },
+ {
+  "creature": "Quái Vật Thần Bí",
+  "heart_count": 1,
+  "hearts": [
+   "Đinh Ốc Kỳ Quái (Quái Vật Thần Bí)"
+  ],
+  "sample_heart": "Đinh Ốc Kỳ Quái (Quái Vật Thần Bí)",
+  "maps": [
+   "Không Gian Ma Chiến",
+   "Tầng 2 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Quân Sư Cẩu Đầu",
+  "heart_count": 1,
+  "hearts": [
+   "Nến Trí Tuệ (Quân Sư Cẩu Đầu)"
+  ],
+  "sample_heart": "Nến Trí Tuệ (Quân Sư Cẩu Đầu)",
+  "maps": []
+ },
+ {
+  "creature": "Quỷ Ham Ăn",
+  "heart_count": 1,
+  "hearts": [
+   "Tà Âm (Quỷ Ham Ăn)"
+  ],
+  "sample_heart": "Tà Âm (Quỷ Ham Ăn)",
+  "maps": [
+   "Vân Lộc Sơn"
+  ]
+ },
+ {
+  "creature": "Quỷ Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Bút Ký Ác Linh (Quỷ Vương)"
+  ],
+  "sample_heart": "Bút Ký Ác Linh (Quỷ Vương)",
+  "maps": []
+ },
+ {
+  "creature": "Rùa Nika",
+  "heart_count": 1,
+  "hearts": [
+   "Quy Giáp Kiên Cố (Rùa Nika)"
+  ],
+  "sample_heart": "Quy Giáp Kiên Cố (Rùa Nika)",
+  "maps": [
+   "Mê Quang Tự"
+  ]
+ },
+ {
+  "creature": "Rắn Mắt Kính",
+  "heart_count": 1,
+  "hearts": [
+   "Răng Nanh Kịch Độc (Rắn Mắt Kính)"
+  ],
+  "sample_heart": "Răng Nanh Kịch Độc (Rắn Mắt Kính)",
+  "maps": []
+ },
+ {
+  "creature": "Sa Tặc Cuồng Phong",
+  "heart_count": 1,
+  "hearts": [
+   "Loan Đao Nhanh Nhẹn (Sa Tặc Cuồng Phong)"
+  ],
+  "sample_heart": "Loan Đao Nhanh Nhẹn (Sa Tặc Cuồng Phong)",
+  "maps": [
+   "Thiên Lục Châu"
+  ]
+ },
+ {
+  "creature": "Sa Tặc Lão Nhị",
+  "heart_count": 1,
+  "hearts": [
+   "Thần Phù Trung Nhị (Sa Tặc Lão Nhị)"
+  ],
+  "sample_heart": "Thần Phù Trung Nhị (Sa Tặc Lão Nhị)",
+  "maps": [
+   "Thiên Lục Châu"
+  ]
+ },
+ {
+  "creature": "Samael",
+  "heart_count": 1,
+  "hearts": [
+   "Đuôi Nhọn Kịch Độc (Samael)"
+  ],
+  "sample_heart": "Đuôi Nhọn Kịch Độc (Samael)",
+  "maps": [
+   "Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Siêu Nhân Gấu Trúc",
+  "heart_count": 1,
+  "hearts": [
+   "Hắc Nhật Phệ Phong (Siêu Nhân Gấu Trúc)"
+  ],
+  "sample_heart": "Hắc Nhật Phệ Phong (Siêu Nhân Gấu Trúc)",
+  "maps": []
+ },
+ {
+  "creature": "Solomon",
+  "heart_count": 1,
+  "hearts": [
+   "Khế Ước Trụ Ma Thần (Solomon)"
+  ],
+  "sample_heart": "Khế Ước Trụ Ma Thần (Solomon)",
+  "maps": []
+ },
+ {
+  "creature": "Sylph",
+  "heart_count": 1,
+  "hearts": [
+   "Ngôi Sao Lục Giác (Sylph)"
+  ],
+  "sample_heart": "Ngôi Sao Lục Giác (Sylph)",
+  "maps": [
+   "Cổ Thành"
+  ]
+ },
+ {
+  "creature": "Sơn Quái Hoang Mạc",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Đài Nguyên (Sơn Quái Hoang Mạc)"
+  ],
+  "sample_heart": "Tâm Đài Nguyên (Sơn Quái Hoang Mạc)",
+  "maps": [
+   "Kỵ Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Sư Tử Khổng Lồ",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Thú Vương (Sư Tử Khổng Lồ)"
+  ],
+  "sample_heart": "Tâm Thú Vương (Sư Tử Khổng Lồ)",
+  "maps": [
+   "Chỉ Phong Cốc"
+  ]
+ },
+ {
+  "creature": "Sư Tử Lục Châu",
+  "heart_count": 1,
+  "hearts": [
+   "Vương Miện Thụ Đằng (Sư Tử Lục Châu)"
+  ],
+  "sample_heart": "Vương Miện Thụ Đằng (Sư Tử Lục Châu)",
+  "maps": []
+ },
+ {
+  "creature": "Sứ Giả Băng Tuyết",
+  "heart_count": 1,
+  "hearts": [
+   "Kiếm Thủy Tinh (Sứ Giả Băng Tuyết)"
+  ],
+  "sample_heart": "Kiếm Thủy Tinh (Sứ Giả Băng Tuyết)",
+  "maps": [
+   "Đoạn Cốc"
+  ]
+ },
+ {
+  "creature": "Sứ Giả Thánh Quang",
+  "heart_count": 1,
+  "hearts": [
+   "Thập Tự Giá Cổ (Sứ Giả Thánh Quang)"
+  ],
+  "sample_heart": "Thập Tự Giá Cổ (Sứ Giả Thánh Quang)",
+  "maps": [
+   "Thánh Ước Địa"
+  ]
+ },
+ {
+  "creature": "Sứ Giả Địa Ngục",
+  "heart_count": 1,
+  "hearts": [
+   "Hỏa Diệm U Lục (Sứ Giả Địa Ngục)"
+  ],
+  "sample_heart": "Hỏa Diệm U Lục (Sứ Giả Địa Ngục)",
+  "maps": [
+   "Hộ Chi Địa"
+  ]
+ },
+ {
+  "creature": "Thanatos",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Hư Ảo (Thanatos)"
+  ],
+  "sample_heart": "Tâm Hư Ảo (Thanatos)",
+  "maps": []
+ },
+ {
+  "creature": "Thiên Diện Quái",
+  "heart_count": 1,
+  "hearts": [
+   "Mặt Nạ Thiên Biến (Thiên Diện Quái)"
+  ],
+  "sample_heart": "Mặt Nạ Thiên Biến (Thiên Diện Quái)",
+  "maps": [
+   "Phục Ma Cốc"
+  ]
+ },
+ {
+  "creature": "Thánh Kiếm",
+  "heart_count": 1,
+  "hearts": [
+   "Vỏ Kiếm Torres (Thánh Kiếm)"
+  ],
+  "sample_heart": "Vỏ Kiếm Torres (Thánh Kiếm)",
+  "maps": [
+   "Thần Di Cảnh"
+  ]
+ },
+ {
+  "creature": "Thạch Bia Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Chiến Trang Mật Văn (Thạch Bia Chiến Sĩ)"
+  ],
+  "sample_heart": "Chiến Trang Mật Văn (Thạch Bia Chiến Sĩ)",
+  "maps": [
+   "Mật Đạo 3"
+  ]
+ },
+ {
+  "creature": "Thạch Bia Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Văn Tự Tàn Phá (Thạch Bia Tinh)"
+  ],
+  "sample_heart": "Văn Tự Tàn Phá (Thạch Bia Tinh)",
+  "maps": [
+   "Hộ Chi Địa"
+  ]
+ },
+ {
+  "creature": "Thạch Hải Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Giác Mút Thạch Hóa (Thạch Hải Tinh)"
+  ],
+  "sample_heart": "Giác Mút Thạch Hóa (Thạch Hải Tinh)",
+  "maps": [
+   "Lê Dương Nam"
+  ]
+ },
+ {
+  "creature": "Thạch Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Măng Đá Thần Bí (Thạch Yêu)"
+  ],
+  "sample_heart": "Măng Đá Thần Bí (Thạch Yêu)",
+  "maps": []
+ },
+ {
+  "creature": "Thảo Tinh Linh",
+  "heart_count": 1,
+  "hearts": [
+   "Sinh Linh Phỉ Thúy (Thảo Tinh Linh)"
+  ],
+  "sample_heart": "Sinh Linh Phỉ Thúy (Thảo Tinh Linh)",
+  "maps": []
+ },
+ {
+  "creature": "Thất Sắc Kê",
+  "heart_count": 1,
+  "hearts": [
+   "Lông Thất Sắc (Thất Sắc Kê)"
+  ],
+  "sample_heart": "Lông Thất Sắc (Thất Sắc Kê)",
+  "maps": []
+ },
+ {
+  "creature": "Thất Sắc Thần Lộc",
+  "heart_count": 1,
+  "hearts": [
+   "Thuấn Tư Cực Quang (Thất Sắc Thần Lộc)"
+  ],
+  "sample_heart": "Thuấn Tư Cực Quang (Thất Sắc Thần Lộc)",
+  "maps": [
+   "Thiên Đường Thần Thánh"
+  ]
+ },
+ {
+  "creature": "Thất Vị Kê",
+  "heart_count": 1,
+  "hearts": [
+   "Lông Thất Vị (Thất Vị Kê)"
+  ],
+  "sample_heart": "Lông Thất Vị (Thất Vị Kê)",
+  "maps": [
+   "Vân Đài"
+  ]
+ },
+ {
+  "creature": "Thần Chết",
+  "heart_count": 1,
+  "hearts": [
+   "Sách Tử Tức (Thần Chết)"
+  ],
+  "sample_heart": "Sách Tử Tức (Thần Chết)",
+  "maps": []
+ },
+ {
+  "creature": "Thần Quan Mất Trí",
+  "heart_count": 1,
+  "hearts": [
+   "Khóa Linh Hồn (Thần Quan Mất Trí)"
+  ],
+  "sample_heart": "Khóa Linh Hồn (Thần Quan Mất Trí)",
+  "maps": [
+   "Thần Di Cảnh"
+  ]
+ },
+ {
+  "creature": "Thầy Bắt Quỷ",
+  "heart_count": 1,
+  "hearts": [
+   "Gậy Đoạt Hồn (Thầy Bắt Quỷ)"
+  ],
+  "sample_heart": "Gậy Đoạt Hồn (Thầy Bắt Quỷ)",
+  "maps": [
+   "Đăng Vân Địa"
+  ]
+ },
+ {
+  "creature": "Thầy Mo Nghịch Pháp",
+  "heart_count": 1,
+  "hearts": [
+   "Totem Đầu Thú (Thầy Mo Nghịch Pháp )"
+  ],
+  "sample_heart": "Totem Đầu Thú (Thầy Mo Nghịch Pháp )",
+  "maps": []
+ },
+ {
+  "creature": "Thầy Tế Lễ",
+  "heart_count": 1,
+  "hearts": [
+   "Sách Vong Linh (Thầy Tế Lễ)"
+  ],
+  "sample_heart": "Sách Vong Linh (Thầy Tế Lễ)",
+  "maps": []
+ },
+ {
+  "creature": "Thỏ Chiến Tướng",
+  "heart_count": 1,
+  "hearts": [
+   "Saxophone Kim Cương (Thỏ Chiến Tướng)"
+  ],
+  "sample_heart": "Saxophone Kim Cương (Thỏ Chiến Tướng)",
+  "maps": [
+   "Quân Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Thỏ Hoang Điên Loạn",
+  "heart_count": 1,
+  "hearts": [
+   "Đuôi Linh Hoạt (Thỏ Hoang Điên Loạn)"
+  ],
+  "sample_heart": "Đuôi Linh Hoạt (Thỏ Hoang Điên Loạn)",
+  "maps": [
+   "Kỵ Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Thỏ Lưu Manh",
+  "heart_count": 1,
+  "hearts": [
+   "Hình Xăm Răng Vổ (Thỏ Lưu Manh)"
+  ],
+  "sample_heart": "Hình Xăm Răng Vổ (Thỏ Lưu Manh)",
+  "maps": [
+   "Đông Xuất Vân"
+  ]
+ },
+ {
+  "creature": "Thỏ Điên Răng Vổ",
+  "heart_count": 1,
+  "hearts": [
+   "Răng Vổ Sắc Bén (Thỏ Điên Răng Vổ)"
+  ],
+  "sample_heart": "Răng Vổ Sắc Bén (Thỏ Điên Răng Vổ)",
+  "maps": []
+ },
+ {
+  "creature": "Thỏ Đại Ca",
+  "heart_count": 1,
+  "hearts": [
+   "Đại Danh Cà Rốt (Thỏ Đại Ca)"
+  ],
+  "sample_heart": "Đại Danh Cà Rốt (Thỏ Đại Ca)",
+  "maps": [
+   "Đông Xuất Vân"
+  ]
+ },
+ {
+  "creature": "Thợ Săn Cá Mập",
+  "heart_count": 1,
+  "hearts": [
+   "Tam Xoa Kích (Thợ Săn Cá Mập)"
+  ],
+  "sample_heart": "Tam Xoa Kích (Thợ Săn Cá Mập)",
+  "maps": [
+   "Vĩnh Dạ Cảng"
+  ]
+ },
+ {
+  "creature": "Thợ Săn Ekimos",
+  "heart_count": 1,
+  "hearts": [
+   "Áo Khoác Giữ Ấm (Thợ Săn Ekimos)"
+  ],
+  "sample_heart": "Áo Khoác Giữ Ấm (Thợ Săn Ekimos)",
+  "maps": []
+ },
+ {
+  "creature": "Thủ Lĩnh Cổ Thụ",
+  "heart_count": 1,
+  "hearts": [
+   "Sinh Vật Simla (Thủ Lĩnh Cổ Thụ)"
+  ],
+  "sample_heart": "Sinh Vật Simla (Thủ Lĩnh Cổ Thụ)",
+  "maps": [
+   "Quang Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Thủ Lĩnh Gấu Tuyết",
+  "heart_count": 1,
+  "hearts": [
+   "Tim Gấu Tuyết (Thủ Lĩnh Gấu Tuyết)"
+  ],
+  "sample_heart": "Tim Gấu Tuyết (Thủ Lĩnh Gấu Tuyết)",
+  "maps": [
+   "Lạp Tuyết Địa"
+  ]
+ },
+ {
+  "creature": "Thủ Lĩnh Hải Tặc",
+  "heart_count": 1,
+  "hearts": [
+   "Chân Móc Câu (Thủ Lĩnh Hải Tặc)"
+  ],
+  "sample_heart": "Chân Móc Câu (Thủ Lĩnh Hải Tặc)",
+  "maps": []
+ },
+ {
+  "creature": "Thủ Lĩnh Sơn Quái",
+  "heart_count": 1,
+  "hearts": [
+   "Totem Nham Thạch (Thủ Lĩnh Sơn Quái)"
+  ],
+  "sample_heart": "Totem Nham Thạch (Thủ Lĩnh Sơn Quái)",
+  "maps": [
+   "Thiện Tĩnh Địa"
+  ]
+ },
+ {
+  "creature": "Thủ Lĩnh Thất Vị Kê",
+  "heart_count": 1,
+  "hearts": [
+   "Mão Thất Vị (Thủ Lĩnh Thất Vị Kê)"
+  ],
+  "sample_heart": "Mão Thất Vị (Thủ Lĩnh Thất Vị Kê)",
+  "maps": [
+   "Vân Đài"
+  ]
+ },
+ {
+  "creature": "Thủ Vệ Sói Mẹ",
+  "heart_count": 1,
+  "hearts": [
+   "Tấn Tiệp Lang Trảo (Thủ Vệ Sói Mẹ)"
+  ],
+  "sample_heart": "Tấn Tiệp Lang Trảo (Thủ Vệ Sói Mẹ)",
+  "maps": [
+   "Tháp Khắc Nguyên"
+  ]
+ },
+ {
+  "creature": "Thủy Lam Bọt",
+  "heart_count": 1,
+  "hearts": [
+   "Bọt Khí Bích U (Thủy Lam Bọt)"
+  ],
+  "sample_heart": "Bọt Khí Bích U (Thủy Lam Bọt)",
+  "maps": [
+   "Lê Dương Bắc"
+  ]
+ },
+ {
+  "creature": "Thủy Long",
+  "heart_count": 1,
+  "hearts": [
+   "Sương Đông Long Nha (Thủy Long)"
+  ],
+  "sample_heart": "Sương Đông Long Nha (Thủy Long)",
+  "maps": [
+   "Tuyết Lâm"
+  ]
+ },
+ {
+  "creature": "Thủy Quái Gào Rống",
+  "heart_count": 1,
+  "hearts": [
+   "Hải Tiếu Chỉ Hoàn (Thủy Quái Gào Rống)"
+  ],
+  "sample_heart": "Hải Tiếu Chỉ Hoàn (Thủy Quái Gào Rống)",
+  "maps": [
+   "Thành Phố Chìm"
+  ]
+ },
+ {
+  "creature": "Thủy Quái Răng Nhọn",
+  "heart_count": 1,
+  "hearts": [
+   "Sóng Thần (Thủy Quái Răng Nhọn)"
+  ],
+  "sample_heart": "Sóng Thần (Thủy Quái Răng Nhọn)",
+  "maps": [
+   "Thành Phố Chìm"
+  ]
+ },
+ {
+  "creature": "Thực Nhân Hoa Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Răng Nanh (Thực Nhân Hoa Chiến Sĩ)"
+  ],
+  "sample_heart": "Răng Nanh (Thực Nhân Hoa Chiến Sĩ)",
+  "maps": [
+   "Mật Đạo 1",
+   "Mật Đạo 2"
+  ]
+ },
+ {
+  "creature": "Thực Nhân Hoa Mê Ảo",
+  "heart_count": 1,
+  "hearts": [
+   "Răng Nanh Mê Ảo (Thực Nhân Hoa Mê Ảo)"
+  ],
+  "sample_heart": "Răng Nanh Mê Ảo (Thực Nhân Hoa Mê Ảo)",
+  "maps": []
+ },
+ {
+  "creature": "Tinh Linh Cực Quang",
+  "heart_count": 1,
+  "hearts": [
+   "Tinh Cầu Huyền Diệu (Tinh Linh Cực Quang)"
+  ],
+  "sample_heart": "Tinh Cầu Huyền Diệu (Tinh Linh Cực Quang)",
+  "maps": [
+   "Đoạn Cốc"
+  ]
+ },
+ {
+  "creature": "Tiểu Cương Thi",
+  "heart_count": 1,
+  "hearts": [
+   "Phù Mục Rữa (Tiểu Cương Thi)"
+  ],
+  "sample_heart": "Phù Mục Rữa (Tiểu Cương Thi)",
+  "maps": [
+   "Hư Không Mạc"
+  ]
+ },
+ {
+  "creature": "Tiểu Cổ Thụ",
+  "heart_count": 1,
+  "hearts": [
+   "Chồi Non (Tiểu Cổ Thụ)"
+  ],
+  "sample_heart": "Chồi Non (Tiểu Cổ Thụ)",
+  "maps": [
+   "Vân Đài"
+  ]
+ },
+ {
+  "creature": "Tiểu Hải Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Tinh Tú Hải Dương (Tiểu Hải Tinh)"
+  ],
+  "sample_heart": "Tinh Tú Hải Dương (Tiểu Hải Tinh)",
+  "maps": [
+   "Lê Dương Bắc"
+  ]
+ },
+ {
+  "creature": "Tiểu Sơn Quái",
+  "heart_count": 1,
+  "hearts": [
+   "Chỉ Giáp Nham Chất (Tiểu Sơn Quái)"
+  ],
+  "sample_heart": "Chỉ Giáp Nham Chất (Tiểu Sơn Quái)",
+  "maps": [
+   "Thiện Tĩnh Địa"
+  ]
+ },
+ {
+  "creature": "Tiểu Thái Dương",
+  "heart_count": 1,
+  "hearts": [
+   "Đá Liệt Diệm (Tiểu Thái Dương)"
+  ],
+  "sample_heart": "Đá Liệt Diệm (Tiểu Thái Dương)",
+  "maps": [
+   "Kỳ Thạch Địa"
+  ]
+ },
+ {
+  "creature": "Tiểu Thái Dương Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Nhung Nham Thạch (Tiểu Thái Dương Chiến Sĩ)"
+  ],
+  "sample_heart": "Nhung Nham Thạch (Tiểu Thái Dương Chiến Sĩ)",
+  "maps": [
+   "Mật Đạo 3"
+  ]
+ },
+ {
+  "creature": "Tiểu Tiểu Ma Cát",
+  "heart_count": 1,
+  "hearts": [
+   "Kim Sa (Tiểu Tiểu Ma Cát)"
+  ],
+  "sample_heart": "Kim Sa (Tiểu Tiểu Ma Cát)",
+  "maps": [
+   "Tầng 1 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Trúc Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Khúc Kính Thông U (Trúc Yêu)"
+  ],
+  "sample_heart": "Khúc Kính Thông U (Trúc Yêu)",
+  "maps": [
+   "Quân Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Trư Yêu Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Lót Vai Đinh Tán (Trư Yêu Chiến Sĩ)"
+  ],
+  "sample_heart": "Lót Vai Đinh Tán (Trư Yêu Chiến Sĩ)",
+  "maps": [
+   "Mật Đạo 1",
+   "Mật Đạo 2"
+  ]
+ },
+ {
+  "creature": "Trưởng Lão Sơn Quái",
+  "heart_count": 1,
+  "hearts": [
+   "Râu Sơn Quái (Trưởng Lão Sơn Quái)"
+  ],
+  "sample_heart": "Râu Sơn Quái (Trưởng Lão Sơn Quái)",
+  "maps": []
+ },
+ {
+  "creature": "Tung Thạch Giả",
+  "heart_count": 1,
+  "hearts": [
+   "Thân Xà Chỉ Hoàn (Tung Thạch Giả)"
+  ],
+  "sample_heart": "Thân Xà Chỉ Hoàn (Tung Thạch Giả)",
+  "maps": [
+   "Cổ Thành"
+  ]
+ },
+ {
+  "creature": "Tuyết Thú",
+  "heart_count": 1,
+  "hearts": [
+   "Nộ Hỏa Thương Lam (Tuyết Thú)"
+  ],
+  "sample_heart": "Nộ Hỏa Thương Lam (Tuyết Thú)",
+  "maps": [
+   "Băng Tuyết Nguyên"
+  ]
+ },
+ {
+  "creature": "Tuyết Thú Mã Não",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Hàn Sương (Tuyết Thú Mã Não)"
+  ],
+  "sample_heart": "Tâm Hàn Sương (Tuyết Thú Mã Não)",
+  "maps": [
+   "Mã Thạch Tuyết"
+  ]
+ },
+ {
+  "creature": "Tuyết Vực Mai Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Mảnh Bình Thường (Tuyết Vực Mai Yêu)"
+  ],
+  "sample_heart": "Mảnh Bình Thường (Tuyết Vực Mai Yêu)",
+  "maps": [
+   "Tuyết Lâm"
+  ]
+ },
+ {
+  "creature": "Tuần Binh Sói Mẹ",
+  "heart_count": 1,
+  "hearts": [
+   "Tấn Tiệp Lang Nha (Tuần Binh Sói Mẹ)"
+  ],
+  "sample_heart": "Tấn Tiệp Lang Nha (Tuần Binh Sói Mẹ)",
+  "maps": [
+   "Tháp Khắc Nguyên"
+  ]
+ },
+ {
+  "creature": "Tuần Lộc Mị Ảnh",
+  "heart_count": 1,
+  "hearts": [
+   "Dật Thái Lưu Quang (Tuần Lộc Mị Ảnh)"
+  ],
+  "sample_heart": "Dật Thái Lưu Quang (Tuần Lộc Mị Ảnh)",
+  "maps": [
+   "Thiên Đường Thần Thánh"
+  ]
+ },
+ {
+  "creature": "Tà Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Quải Trụy Thâm Uyên (Tà Thần)"
+  ],
+  "sample_heart": "Quải Trụy Thâm Uyên (Tà Thần)",
+  "maps": []
+ },
+ {
+  "creature": "Tê Trảo Long",
+  "heart_count": 1,
+  "hearts": [
+   "Chỉ Giáp Hóa Thạch (Tê Trảo Long)"
+  ],
+  "sample_heart": "Chỉ Giáp Hóa Thạch (Tê Trảo Long)",
+  "maps": [
+   "Tầng 1 Không Gian Đa Chiều"
+  ]
+ },
+ {
+  "creature": "Tên Tan Sương Mù",
+  "heart_count": 1,
+  "hearts": [
+   "Mũi tên Tán Hồn (Tên Tan Sương Mù)"
+  ],
+  "sample_heart": "Mũi tên Tán Hồn (Tên Tan Sương Mù)",
+  "maps": []
+ },
+ {
+  "creature": "Tí Hon Hộ Vệ",
+  "heart_count": 1,
+  "hearts": [
+   "Cuốc Hoàng Kim (Tí Hon Hộ Vệ)"
+  ],
+  "sample_heart": "Cuốc Hoàng Kim (Tí Hon Hộ Vệ)",
+  "maps": [
+   "Vân Lộc Sơn"
+  ]
+ },
+ {
+  "creature": "Tí Hon Rừng Rậm",
+  "heart_count": 1,
+  "hearts": [
+   "Cưa Đốn Củi Bạc (Tí Hon Rừng Rậm)"
+  ],
+  "sample_heart": "Cưa Đốn Củi Bạc (Tí Hon Rừng Rậm)",
+  "maps": [
+   "Mị Hoặc Lâm"
+  ]
+ },
+ {
+  "creature": "Tí Hon Thủ Lĩnh",
+  "heart_count": 1,
+  "hearts": [
+   "Sơn Tâm Bảo Thạch (Tí Hon Thủ Lĩnh)"
+  ],
+  "sample_heart": "Sơn Tâm Bảo Thạch (Tí Hon Thủ Lĩnh)",
+  "maps": [
+   "Mị Hoặc Lâm"
+  ]
+ },
+ {
+  "creature": "Tí Hon Đào Đất",
+  "heart_count": 1,
+  "hearts": [
+   "Xẻng Thép (Tí Hon Đào Đất)"
+  ],
+  "sample_heart": "Xẻng Thép (Tí Hon Đào Đất)",
+  "maps": [
+   "Kỳ Thạch Địa"
+  ]
+ },
+ {
+  "creature": "Tí Hon Đốn Gỗ",
+  "heart_count": 1,
+  "hearts": [
+   "Rìu Bí Ngân (Tí Hon Đốn Gỗ)"
+  ],
+  "sample_heart": "Rìu Bí Ngân (Tí Hon Đốn Gỗ)",
+  "maps": [
+   "Vân Lộc Sơn"
+  ]
+ },
+ {
+  "creature": "Tư Tế Cẩu Đầu",
+  "heart_count": 1,
+  "hearts": [
+   "Nến Địa Ngục (Tư Tế Cẩu Đầu)"
+  ],
+  "sample_heart": "Nến Địa Ngục (Tư Tế Cẩu Đầu)",
+  "maps": []
+ },
+ {
+  "creature": "Tư Tế Ma Cốc",
+  "heart_count": 1,
+  "hearts": [
+   "Nồi Thuốc Ma Quỷ (Tư Tế Ma Cốc)"
+  ],
+  "sample_heart": "Nồi Thuốc Ma Quỷ (Tư Tế Ma Cốc)",
+  "maps": []
+ },
+ {
+  "creature": "Tư Tế Sói",
+  "heart_count": 1,
+  "hearts": [
+   "Totem Hoang Dã (Tư Tế Sói)"
+  ],
+  "sample_heart": "Totem Hoang Dã (Tư Tế Sói)",
+  "maps": []
+ },
+ {
+  "creature": "Tướng Lĩnh Sói",
+  "heart_count": 1,
+  "hearts": [
+   "Hồn Chiến Lang (Tướng Lĩnh Sói)"
+  ],
+  "sample_heart": "Hồn Chiến Lang (Tướng Lĩnh Sói)",
+  "maps": [
+   "Kỵ Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Tộc Navi",
+  "heart_count": 1,
+  "hearts": [
+   "Chiến Cung Thán Khiên (Tộc Navi)"
+  ],
+  "sample_heart": "Chiến Cung Thán Khiên (Tộc Navi)",
+  "maps": [
+   "Đoạn Cốc"
+  ]
+ },
+ {
+  "creature": "Tử Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Bảo Thạch Địa Ngục (Tử Thần)"
+  ],
+  "sample_heart": "Bảo Thạch Địa Ngục (Tử Thần)",
+  "maps": []
+ },
+ {
+  "creature": "Tử Vong Trảo",
+  "heart_count": 1,
+  "hearts": [
+   "Chỉ Giáp Băng Giá (Tử Vong Trảo)"
+  ],
+  "sample_heart": "Chỉ Giáp Băng Giá (Tử Vong Trảo)",
+  "maps": [
+   "Cổ Thành"
+  ]
+ },
+ {
+  "creature": "U Hồn Ma Nữ",
+  "heart_count": 1,
+  "hearts": [
+   "Vô Tận Thương Tâm (U Hồn Ma Nữ)"
+  ],
+  "sample_heart": "Vô Tận Thương Tâm (U Hồn Ma Nữ)",
+  "maps": [
+   "Hư Không Mạc"
+  ]
+ },
+ {
+  "creature": "U Hồn Mê Quang",
+  "heart_count": 1,
+  "hearts": [
+   "Định Hướng Nghi (U Hồn Mê Quang)"
+  ],
+  "sample_heart": "Định Hướng Nghi (U Hồn Mê Quang)",
+  "maps": []
+ },
+ {
+  "creature": "Vong Linh Ma Thuẫn",
+  "heart_count": 1,
+  "hearts": [
+   "Vong Linh Hộ Thủ (Vong Linh Ma Thuẫn)"
+  ],
+  "sample_heart": "Vong Linh Hộ Thủ (Vong Linh Ma Thuẫn)",
+  "maps": []
+ },
+ {
+  "creature": "Vong Linh Thuẫn",
+  "heart_count": 1,
+  "hearts": [
+   "Khoáng Thạch Tử Tức (Vong Linh Thuẫn)"
+  ],
+  "sample_heart": "Khoáng Thạch Tử Tức (Vong Linh Thuẫn)",
+  "maps": [
+   "Cổ Thành"
+  ]
+ },
+ {
+  "creature": "Vong Linh Viễn Cổ",
+  "heart_count": 1,
+  "hearts": [
+   "Bùa Chú Bất Tử (Vong Linh Viễn Cổ)"
+  ],
+  "sample_heart": "Bùa Chú Bất Tử (Vong Linh Viễn Cổ)",
+  "maps": [
+   "Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Vong Linh Địa Ngục",
+  "heart_count": 1,
+  "hearts": [
+   "Tiếng Khóc Thâm Sâu (Vong Linh Địa Ngục)"
+  ],
+  "sample_heart": "Tiếng Khóc Thâm Sâu (Vong Linh Địa Ngục)",
+  "maps": [
+   "Hộ Chi Địa"
+  ]
+ },
+ {
+  "creature": "Vệ Binh Bạch Cốt",
+  "heart_count": 1,
+  "hearts": [
+   "Thuẫn Cốt (Vệ Binh Bạch Cốt)"
+  ],
+  "sample_heart": "Thuẫn Cốt (Vệ Binh Bạch Cốt)",
+  "maps": []
+ },
+ {
+  "creature": "Vị Thần Sa Ngã",
+  "heart_count": 1,
+  "hearts": [
+   "Pháp Trượng Phán Xét (Vị Thần Sa Ngã)"
+  ],
+  "sample_heart": "Pháp Trượng Phán Xét (Vị Thần Sa Ngã)",
+  "maps": []
+ },
+ {
+  "creature": "Xà Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Đầu Medusa (Xà Yêu)"
+  ],
+  "sample_heart": "Đầu Medusa (Xà Yêu)",
+  "maps": [
+   "Cổ Đạo"
+  ]
+ },
+ {
+  "creature": "Xà Yêu Hắc Ám",
+  "heart_count": 1,
+  "hearts": [
+   "Tất Hắc Phù Văn (Xà Yêu Hắc Ám)"
+  ],
+  "sample_heart": "Tất Hắc Phù Văn (Xà Yêu Hắc Ám)",
+  "maps": [
+   "Vĩnh Dạ Cảng"
+  ]
+ },
+ {
+  "creature": "Xác Ướp Bồi Táng",
+  "heart_count": 1,
+  "hearts": [
+   "Vải Ám Kim (Xác Ướp Bồi Táng)"
+  ],
+  "sample_heart": "Vải Ám Kim (Xác Ướp Bồi Táng)",
+  "maps": []
+ },
+ {
+  "creature": "Xương Rồng Cực Độc",
+  "heart_count": 1,
+  "hearts": [
+   "Gai Độc Chí Mạng (Xương Rồng Cực Độc)"
+  ],
+  "sample_heart": "Gai Độc Chí Mạng (Xương Rồng Cực Độc)",
+  "maps": [
+   "Tầng 1 Mê Huyễn Động"
+  ]
+ },
+ {
+  "creature": "Xương Rồng Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Gai Nhọn Phỉ Thúy (Xương Rồng Tinh)"
+  ],
+  "sample_heart": "Gai Nhọn Phỉ Thúy (Xương Rồng Tinh)",
+  "maps": [
+   "Chỉ Phong Cốc"
+  ]
+ },
+ {
+  "creature": "Yêu Bướm Mộng Ma",
+  "heart_count": 1,
+  "hearts": [
+   "Cánh Mộng Yểm (Yêu Bướm Mộng Ma)"
+  ],
+  "sample_heart": "Cánh Mộng Yểm (Yêu Bướm Mộng Ma)",
+  "maps": []
+ },
+ {
+  "creature": "Yêu Hoa Diệp Hồn",
+  "heart_count": 1,
+  "hearts": [
+   "Lá Mũi Tên (Yêu Hoa Diệp Hồn)"
+  ],
+  "sample_heart": "Lá Mũi Tên (Yêu Hoa Diệp Hồn)",
+  "maps": [
+   "Anh Vũ Cảnh"
+  ]
+ },
+ {
+  "creature": "Yêu Hoa Mê Hoặc",
+  "heart_count": 1,
+  "hearts": [
+   "Cánh Hoa Mê Hoặc (Yêu Hoa Mê Hoặc)"
+  ],
+  "sample_heart": "Cánh Hoa Mê Hoặc (Yêu Hoa Mê Hoặc)",
+  "maps": [
+   "Anh Vũ Cảnh"
+  ]
+ },
+ {
+  "creature": "Yêu Hoa Thất Hồn",
+  "heart_count": 1,
+  "hearts": [
+   "Phấn Hoa Đoạt Hồn (Yêu Hoa Thất Hồn)"
+  ],
+  "sample_heart": "Phấn Hoa Đoạt Hồn (Yêu Hoa Thất Hồn)",
+  "maps": [
+   "Anh Vũ Cảnh"
+  ]
+ },
+ {
+  "creature": "Yêu Hoa Vương",
+  "heart_count": 1,
+  "hearts": [
+   "Phấn Hoa Dị Biệt (Yêu Hoa Vương)"
+  ],
+  "sample_heart": "Phấn Hoa Dị Biệt (Yêu Hoa Vương)",
+  "maps": [
+   "Anh Vũ Cảnh"
+  ]
+ },
+ {
+  "creature": "Yêu Hồ",
+  "heart_count": 1,
+  "hearts": [
+   "Đuôi Lửa Đỏ (Yêu Hồ)"
+  ],
+  "sample_heart": "Đuôi Lửa Đỏ (Yêu Hồ)",
+  "maps": [
+   "Phục Ma Cốc"
+  ]
+ },
+ {
+  "creature": "Yêu Quái Mị Hoặc",
+  "heart_count": 1,
+  "hearts": [
+   "Pháp Trượng Mị Hoặc (Yêu Quái Mị Hoặc)"
+  ],
+  "sample_heart": "Pháp Trượng Mị Hoặc (Yêu Quái Mị Hoặc)",
+  "maps": []
+ },
+ {
+  "creature": "Yêu Quái Ẩn Trúc",
+  "heart_count": 1,
+  "hearts": [
+   "Phù Văn Quỷ Yêu (Yêu Quái Ẩn Trúc)"
+  ],
+  "sample_heart": "Phù Văn Quỷ Yêu (Yêu Quái Ẩn Trúc)",
+  "maps": []
+ },
+ {
+  "creature": "Ác Hổ Ma Giới",
+  "heart_count": 1,
+  "hearts": [
+   "U Minh Chỉ Hoàn (Ác Hổ Ma Giới)"
+  ],
+  "sample_heart": "U Minh Chỉ Hoàn (Ác Hổ Ma Giới)",
+  "maps": []
+ },
+ {
+  "creature": "Ác Ma Thượng Cổ",
+  "heart_count": 1,
+  "hearts": [
+   "Pháp Trượng Lục Mang Tinh (Ác Ma Thượng Cổ)"
+  ],
+  "sample_heart": "Pháp Trượng Lục Mang Tinh (Ác Ma Thượng Cổ)",
+  "maps": []
+ },
+ {
+  "creature": "Ác Thú Huyết Đồng",
+  "heart_count": 1,
+  "hearts": [
+   "Dấu Ấn Xích Hồng (Ác Thú Huyết Đồng)"
+  ],
+  "sample_heart": "Dấu Ấn Xích Hồng (Ác Thú Huyết Đồng)",
+  "maps": []
+ },
+ {
+  "creature": "Ác Thần",
+  "heart_count": 1,
+  "hearts": [
+   "Dây Xích Hùng Tàn (Ác Thần)"
+  ],
+  "sample_heart": "Dây Xích Hùng Tàn (Ác Thần)",
+  "maps": []
+ },
+ {
+  "creature": "Ánh Sáng Thanh Khiết",
+  "heart_count": 1,
+  "hearts": [
+   "Niệm Châu Giáo Đồ (Ánh Sáng Thanh Khiết)"
+  ],
+  "sample_heart": "Niệm Châu Giáo Đồ (Ánh Sáng Thanh Khiết)",
+  "maps": []
+ },
+ {
+  "creature": "Điêu Linh Chiến Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Chủy Thủ Khát Máu (Điêu Linh Chiến Sĩ)"
+  ],
+  "sample_heart": "Chủy Thủ Khát Máu (Điêu Linh Chiến Sĩ)",
+  "maps": [
+   "Điêu Linh Thôn"
+  ]
+ },
+ {
+  "creature": "Điêu Linh Cung Thủ",
+  "heart_count": 1,
+  "hearts": [
+   "Chiến Cung Khát Máu (Điêu Linh Cung Thủ)"
+  ],
+  "sample_heart": "Chiến Cung Khát Máu (Điêu Linh Cung Thủ)",
+  "maps": [
+   "Điêu Linh Thôn"
+  ]
+ },
+ {
+  "creature": "Điêu Linh Cuồng Chiến",
+  "heart_count": 1,
+  "hearts": [
+   "Chiến Phủ Khát Máu (Điêu Linh Cuồng Chiến)"
+  ],
+  "sample_heart": "Chiến Phủ Khát Máu (Điêu Linh Cuồng Chiến)",
+  "maps": [
+   "Điêu Linh Thôn"
+  ]
+ },
+ {
+  "creature": "Điêu Linh Danh Y",
+  "heart_count": 1,
+  "hearts": [
+   "Thập Tự Giá Khát Máu (Điêu Linh Danh Y)"
+  ],
+  "sample_heart": "Thập Tự Giá Khát Máu (Điêu Linh Danh Y)",
+  "maps": [
+   "Điêu Linh Thôn"
+  ]
+ },
+ {
+  "creature": "Điêu Linh Tiểu Đội Trưởng",
+  "heart_count": 1,
+  "hearts": [
+   "Đao Chỉ Huy Khát Máu (Điêu Linh Tiểu Đội Trưởng)"
+  ],
+  "sample_heart": "Đao Chỉ Huy Khát Máu (Điêu Linh Tiểu Đội Trưởng)",
+  "maps": [
+   "Điêu Linh Thôn"
+  ]
+ },
+ {
+  "creature": "Đoạt Mộng Ma Linh",
+  "heart_count": 1,
+  "hearts": [
+   "Chủy Thủ Mộng Cảnh (Đoạt Mộng Ma Linh)"
+  ],
+  "sample_heart": "Chủy Thủ Mộng Cảnh (Đoạt Mộng Ma Linh)",
+  "maps": []
+ },
+ {
+  "creature": "Đại Sứ Băng Tuyết",
+  "heart_count": 1,
+  "hearts": [
+   "Pháp Trượng Thủy Tinh (Đại Sứ Băng Tuyết)"
+  ],
+  "sample_heart": "Pháp Trượng Thủy Tinh (Đại Sứ Băng Tuyết)",
+  "maps": [
+   "Đoạn Cốc"
+  ]
+ },
+ {
+  "creature": "Độc Nhãn Da Xanh",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Trong Sáng (Độc Nhãn Da Xanh)"
+  ],
+  "sample_heart": "Tâm Trong Sáng (Độc Nhãn Da Xanh)",
+  "maps": [
+   "Lạp Tuyết Địa"
+  ]
+ },
+ {
+  "creature": "Độc Nhãn Tinh",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Mụ Mị (Độc Nhãn Tinh)"
+  ],
+  "sample_heart": "Tâm Mụ Mị (Độc Nhãn Tinh)",
+  "maps": [
+   "Quang Bình Nguyên"
+  ]
+ },
+ {
+  "creature": "Độc Nhãn Ốc Đảo",
+  "heart_count": 1,
+  "hearts": [
+   "Tâm Lục Châu (Độc Nhãn Ốc Đảo)"
+  ],
+  "sample_heart": "Tâm Lục Châu (Độc Nhãn Ốc Đảo)",
+  "maps": [
+   "Thiên Lục Châu"
+  ]
+ },
+ {
+  "creature": "Độc Xà",
+  "heart_count": 1,
+  "hearts": [
+   "Độc Dịch Chí Tử (Độc Xà)"
+  ],
+  "sample_heart": "Độc Dịch Chí Tử (Độc Xà)",
+  "maps": []
+ },
+ {
+  "creature": "Ảo Mộng Nữ Yêu",
+  "heart_count": 1,
+  "hearts": [
+   "Dải Lụa Mê Ảo (Ảo Mộng Nữ Yêu)"
+  ],
+  "sample_heart": "Dải Lụa Mê Ảo (Ảo Mộng Nữ Yêu)",
+  "maps": []
+ },
+ {
+  "creature": "Ấu Cương Thi",
+  "heart_count": 1,
+  "hearts": [
+   "Phù Phong Ấn (Ấu Cương Thi)"
+  ],
+  "sample_heart": "Phù Phong Ấn (Ấu Cương Thi)",
+  "maps": [
+   "Hư Không Mạc"
+  ]
+ },
+ {
+  "creature": "Ếch Xanh Medusa",
+  "heart_count": 1,
+  "hearts": [
+   "Xà Phát (Ếch Xanh Medusa)"
+  ],
+  "sample_heart": "Xà Phát (Ếch Xanh Medusa)",
+  "maps": [
+   "Lê Dương Nam"
+  ]
+ },
+ {
+  "creature": "Ếch Độc Đầm Lầy",
+  "heart_count": 1,
+  "hearts": [
+   "Bùn Chí Tử (Ếch Độc Đầm Lầy)"
+  ],
+  "sample_heart": "Bùn Chí Tử (Ếch Độc Đầm Lầy)",
+  "maps": [
+   "Vĩnh Dạ Cảng"
+  ]
+ },
+ {
+  "creature": "Ốc Giáo Quan",
+  "heart_count": 1,
+  "hearts": [
+   "Vỏ Kỳ Ảo (Ốc Giáo Quan)"
+  ],
+  "sample_heart": "Vỏ Kỳ Ảo (Ốc Giáo Quan)",
+  "maps": []
+ },
+ {
+  "creature": "Ốc Tiểu Binh",
+  "heart_count": 1,
+  "hearts": [
+   "Mảnh Vỏ Ốc (Ốc Tiểu Binh)"
+  ],
+  "sample_heart": "Mảnh Vỏ Ốc (Ốc Tiểu Binh)",
+  "maps": [
+   "Lê Dương Bắc"
+  ]
+ },
+ {
+  "creature": "Ốc Tiểu Đội Trưởng",
+  "heart_count": 1,
+  "hearts": [
+   "Vỏ Lấp Lánh (Ốc Tiểu Đội Trưởng)"
+  ],
+  "sample_heart": "Vỏ Lấp Lánh (Ốc Tiểu Đội Trưởng)",
+  "maps": [
+   "Lê Dương Đảo"
+  ]
+ },
+ {
+  "creature": "Ốc Vệ Sĩ",
+  "heart_count": 1,
+  "hearts": [
+   "Ốc Nhỏ (Ốc Vệ Sĩ)"
+  ],
+  "sample_heart": "Ốc Nhỏ (Ốc Vệ Sĩ)",
+  "maps": [
+   "Lê Dương Đảo"
+  ]
+ },
+ {
+  "creature": "Ốc Đội Trưởng",
+  "heart_count": 1,
+  "hearts": [
+   "Vỏ Ốc Lớn (Ốc Đội Trưởng)"
+  ],
+  "sample_heart": "Vỏ Ốc Lớn (Ốc Đội Trưởng)",
+  "maps": [
+   "Lê Dương Nam"
+  ]
+ }
+]

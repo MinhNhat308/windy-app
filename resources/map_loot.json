@@ -1,0 +1,9261 @@
+{
+ "140105": {
+  "name": "Mật Đạo 2",
+  "creatures": 5,
+  "item_kinds": 21,
+  "total_weight": 2544,
+  "items": [
+   {
+    "item_id": 5511,
+    "name": "Ma Tâm (Răng Nanh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5457,
+    "name": "Ma Tâm (Lót Vai Đinh Tán)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5393,
+    "name": "Ma Tâm (Cuốc Nhỏ Tinh Xảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5573,
+    "name": "Ma Tâm (Tiếng Hổ Gầm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5456,
+    "name": "Ma Tâm (Chày Kim Cang)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 1381,
+    "name": "Trực Giác Dã Thú",
+    "kind": "5",
+    "level": "0",
+    "weight": 11
+   },
+   {
+    "item_id": 1378,
+    "name": "Ngạnh Xác Hóa",
+    "kind": "5",
+    "level": "0",
+    "weight": 11
+   },
+   {
+    "item_id": 1376,
+    "name": "Thú Tính Tỉnh Ngộ",
+    "kind": "5",
+    "level": "0",
+    "weight": 11
+   },
+   {
+    "item_id": 1380,
+    "name": "Tinh Thần Tập Trung",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1382,
+    "name": "Báo Chi Tấn Tiệp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1377,
+    "name": "Cổ Long Chi Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1379,
+    "name": "Vẻ Ngoài Yếu Ớt",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1374,
+    "name": "Thụ Bì Ngoại Sáo",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1375,
+    "name": "Trí Tuệ Thiên Nhiên",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1383,
+    "name": "Vỏ Ngoài Phóng Điện",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1384,
+    "name": "Long Lân Chi Giáp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1386,
+    "name": "Thụ Bì Ngoại Sáo Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1391,
+    "name": "Vẻ Ngoài Yếu Ớt Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1395,
+    "name": "Vỏ Ngoài Phóng Điện Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2272,
+    "name": "Rương Tiền (1 triệu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 6232,
+    "name": "Kỷ Niệm Chương Pháp Thuật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "140106": {
+  "name": "Mật Đạo 1",
+  "creatures": 5,
+  "item_kinds": 21,
+  "total_weight": 2544,
+  "items": [
+   {
+    "item_id": 5511,
+    "name": "Ma Tâm (Răng Nanh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5457,
+    "name": "Ma Tâm (Lót Vai Đinh Tán)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5393,
+    "name": "Ma Tâm (Cuốc Nhỏ Tinh Xảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5573,
+    "name": "Ma Tâm (Tiếng Hổ Gầm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5456,
+    "name": "Ma Tâm (Chày Kim Cang)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 1381,
+    "name": "Trực Giác Dã Thú",
+    "kind": "5",
+    "level": "0",
+    "weight": 11
+   },
+   {
+    "item_id": 1378,
+    "name": "Ngạnh Xác Hóa",
+    "kind": "5",
+    "level": "0",
+    "weight": 11
+   },
+   {
+    "item_id": 1376,
+    "name": "Thú Tính Tỉnh Ngộ",
+    "kind": "5",
+    "level": "0",
+    "weight": 11
+   },
+   {
+    "item_id": 1380,
+    "name": "Tinh Thần Tập Trung",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1382,
+    "name": "Báo Chi Tấn Tiệp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1377,
+    "name": "Cổ Long Chi Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1379,
+    "name": "Vẻ Ngoài Yếu Ớt",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1374,
+    "name": "Thụ Bì Ngoại Sáo",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1375,
+    "name": "Trí Tuệ Thiên Nhiên",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1383,
+    "name": "Vỏ Ngoài Phóng Điện",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1384,
+    "name": "Long Lân Chi Giáp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1386,
+    "name": "Thụ Bì Ngoại Sáo Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1391,
+    "name": "Vẻ Ngoài Yếu Ớt Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1395,
+    "name": "Vỏ Ngoài Phóng Điện Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2272,
+    "name": "Rương Tiền (1 triệu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 6232,
+    "name": "Kỷ Niệm Chương Pháp Thuật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "2001": {
+  "name": "Tầng 1 Mê Huyễn Động",
+  "creatures": 5,
+  "item_kinds": 32,
+  "total_weight": 200956,
+  "items": [
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 14000
+   },
+   {
+    "item_id": 7,
+    "name": "Kim Loại",
+    "kind": "6",
+    "level": "0",
+    "weight": 12220
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 12220
+   },
+   {
+    "item_id": 22,
+    "name": "Ngọc",
+    "kind": "6",
+    "level": "0",
+    "weight": 12220
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 12220
+   },
+   {
+    "item_id": 27,
+    "name": "Lông Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 12220
+   },
+   {
+    "item_id": 259,
+    "name": "Hamburger",
+    "kind": "5",
+    "level": "1",
+    "weight": 12000
+   },
+   {
+    "item_id": 105,
+    "name": "Khoai Tây Chiên",
+    "kind": "5",
+    "level": "1",
+    "weight": 12000
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 10300
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10040
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10040
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10040
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10040
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10020
+   },
+   {
+    "item_id": 260,
+    "name": "Mì Chan Canh Đặc",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 261,
+    "name": "Mì Bò",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 1757,
+    "name": "Bột Thôi Miên",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 14,
+    "name": "Liệt Văn Mệnh Thạch",
+    "kind": "5",
+    "level": "2",
+    "weight": 2000
+   },
+   {
+    "item_id": 15,
+    "name": "Liệt Văn Trí Thạch",
+    "kind": "5",
+    "level": "2",
+    "weight": 2000
+   },
+   {
+    "item_id": 47,
+    "name": "Liệt Văn Lực Thạch",
+    "kind": "5",
+    "level": "2",
+    "weight": 2000
+   },
+   {
+    "item_id": 48,
+    "name": "Liệt Văn Thần Thạch",
+    "kind": "5",
+    "level": "2",
+    "weight": 2000
+   },
+   {
+    "item_id": 49,
+    "name": "Liệt Văn Xảo Thạch",
+    "kind": "5",
+    "level": "2",
+    "weight": 2000
+   },
+   {
+    "item_id": 1357,
+    "name": "Tiền Đồng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1476
+   },
+   {
+    "item_id": 126,
+    "name": "Pháp Lực Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 1200
+   },
+   {
+    "item_id": 110,
+    "name": "Cầu Mệnh Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 1200
+   },
+   {
+    "item_id": 113,
+    "name": "Sinh Mệnh Hoàn",
+    "kind": "5",
+    "level": "9",
+    "weight": 1000
+   },
+   {
+    "item_id": 127,
+    "name": "Pháp Lực Hoàn",
+    "kind": "5",
+    "level": "6",
+    "weight": 1000
+   },
+   {
+    "item_id": 5654,
+    "name": "Ma Tâm (Cánh Rồng Tro)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5535,
+    "name": "Ma Tâm (Cánh Tay Robot)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5510,
+    "name": "Ma Tâm (Âm Thanh Lã Lướt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5509,
+    "name": "Ma Tâm (Gai Độc Chí Mạng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5677,
+    "name": "Ma Tâm (Nhan Sắc Giáng Trần)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "7": {
+  "name": "Quân Cổ Đạo",
+  "creatures": 5,
+  "item_kinds": 19,
+  "total_weight": 37162,
+  "items": [
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 9500
+   },
+   {
+    "item_id": 248,
+    "name": "Kim Thuộc Tơ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 253,
+    "name": "Tuyết Liên Trí Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 181,
+    "name": "Tâm Huyền Thỏ Chiến Tướng",
+    "kind": "5",
+    "level": "0",
+    "weight": 2200
+   },
+   {
+    "item_id": 1359,
+    "name": "Tiền Vàng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1752
+   },
+   {
+    "item_id": 5542,
+    "name": "Ma Tâm (Lò Xo Cường Lực)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 202,
+    "name": "Di Vật Hiền Triết",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 5541,
+    "name": "Ma Tâm (Chú Đầu Nhỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5603,
+    "name": "Ma Tâm (Khúc Kính Thông U)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5411,
+    "name": "Ma Tâm (Saxophone Kim Cương)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5526,
+    "name": "Ma Tâm (A-xít Ăn Mòn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   }
+  ]
+ },
+ "22": {
+  "name": "Tuyết Lâm",
+  "creatures": 5,
+  "item_kinds": 17,
+  "total_weight": 42462,
+  "items": [
+   {
+    "item_id": 208,
+    "name": "Lệnh Bài Thông Hành",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 248,
+    "name": "Kim Thuộc Tơ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 5500
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 244,
+    "name": "Tuyết Vực Hoa",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 1359,
+    "name": "Tiền Vàng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1752
+   },
+   {
+    "item_id": 1913,
+    "name": "Sổ Ố Vàng",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5539,
+    "name": "Ma Tâm (Băng Tinh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 205,
+    "name": "Thư Kỳ Quái",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 1750,
+    "name": "Thiên Niên Hàn Băng",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 207,
+    "name": "Danh Sách Phản Nghịch",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 215,
+    "name": "Lông Mao Mao Cầu",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 5540,
+    "name": "Ma Tâm (Mảnh Vỡ Băng Tinh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5525,
+    "name": "Ma Tâm (Mảnh Bình Thường)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5663,
+    "name": "Ma Tâm (Sương Đông Long Nha)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5602,
+    "name": "Ma Tâm (Viên Thịt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   }
+  ]
+ },
+ "18": {
+  "name": "Kỳ Thạch Địa",
+  "creatures": 5,
+  "item_kinds": 20,
+  "total_weight": 45074,
+  "items": [
+   {
+    "item_id": 254,
+    "name": "Mảnh Vỡ Trí Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 248,
+    "name": "Kim Thuộc Tơ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 1916,
+    "name": "Linh Tính Toái Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 245,
+    "name": "Nham Thạch Kỳ Dị",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 289,
+    "name": "Ốc Vít",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 1359,
+    "name": "Tiền Vàng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2164
+   },
+   {
+    "item_id": 1912,
+    "name": "Sổ Cũ Nát",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5665,
+    "name": "Ma Tâm (Vảy Rồng Kỳ Dị)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5544,
+    "name": "Ma Tâm (Đá Liệt Diệm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5666,
+    "name": "Ma Tâm (Sừng Rồng Kỳ Dị)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5412,
+    "name": "Ma Tâm (Xẻng Thép)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5478,
+    "name": "Ma Tâm (Châm Độc Tử Thanh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   }
+  ]
+ },
+ "19": {
+  "name": "Linh Lan",
+  "creatures": 5,
+  "item_kinds": 25,
+  "total_weight": 78445,
+  "items": [
+   {
+    "item_id": 222,
+    "name": "Lá Lan Thảo Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 254,
+    "name": "Mảnh Vỡ Trí Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 224,
+    "name": "Rễ Lan Thảo Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 9999
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 9500
+   },
+   {
+    "item_id": 248,
+    "name": "Kim Thuộc Tơ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 230,
+    "name": "Đầu Kiến Miệng Rộng",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 258,
+    "name": "Tiêu Bản Mèo Yêu Tinh Nghịch",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 219,
+    "name": "Tiêu Bản Gấu Trúc Hồ Lô",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 221,
+    "name": "Tiêu Bản Lan Thảo Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 220,
+    "name": "Tiêu Bản Kiến Miệng Rộng",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 1359,
+    "name": "Tiền Vàng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2646
+   },
+   {
+    "item_id": 5481,
+    "name": "Ma Tâm (Đai Vô Địch)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 209,
+    "name": "Cổ Trùng",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 1793,
+    "name": "Cổ Nguyên",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 226,
+    "name": "Gỗ Trầm Hương",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 5613,
+    "name": "Ma Tâm (Chày Gỗ Sung Khí)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5480,
+    "name": "Ma Tâm (Túi Đen)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5529,
+    "name": "Ma Tâm (Lá Mật Dược)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5546,
+    "name": "Ma Tâm (Độc Giác Linh Mẫn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   }
+  ]
+ },
+ "21": {
+  "name": "Chỉ Phong Cốc",
+  "creatures": 5,
+  "item_kinds": 26,
+  "total_weight": 97475,
+  "items": [
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 19000
+   },
+   {
+    "item_id": 254,
+    "name": "Mảnh Vỡ Trí Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 1789,
+    "name": "Roi Luyện Sư",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 223,
+    "name": "Tiếng Gầm Sư Tử",
+    "kind": "5",
+    "level": "0",
+    "weight": 9999
+   },
+   {
+    "item_id": 248,
+    "name": "Kim Thuộc Tơ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 1916,
+    "name": "Linh Tính Toái Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 212,
+    "name": "Gai Xương Rồng Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1781,
+    "name": "Xương Rồng Trấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1359,
+    "name": "Tiền Vàng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2646
+   },
+   {
+    "item_id": 1783,
+    "name": "Thịt Sư Tử Khổng Lồ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5607,
+    "name": "Ma Tâm (Tâm Cát)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 227,
+    "name": "Đất Ảo Trần",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 1785,
+    "name": "Gậy Khuấy",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 5477,
+    "name": "Ma Tâm (Tâm Thú Vương)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5606,
+    "name": "Ma Tâm (Hồn Sa Mạc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5608,
+    "name": "Ma Tâm (Gai Nhọn Phỉ Thúy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5545,
+    "name": "Ma Tâm (Hoa Cang Nham)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   }
+  ]
+ },
+ "2": {
+  "name": "Đông Xuất Vân",
+  "creatures": 5,
+  "item_kinds": 28,
+  "total_weight": 98226,
+  "items": [
+   {
+    "item_id": 603,
+    "name": "Túi Độc Của Nấm",
+    "kind": "5",
+    "level": "0",
+    "weight": 19000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 610,
+    "name": "Thi Thể Của Thỏ Đại Ca",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 727,
+    "name": "Da Động Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 729,
+    "name": "Lông Nhung Động Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 574,
+    "name": "Mẩu Giấy Viết Mật Ngữ",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 730,
+    "name": "Da Tốt",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 737,
+    "name": "Kim Loại Gỉ",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 738,
+    "name": "Kim Loại Sáng",
+    "kind": "5",
+    "level": "0",
+    "weight": 5500
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 739,
+    "name": "Kim Loại Cứng",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 732,
+    "name": "Da Hoàn Mỹ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 740,
+    "name": "Kim Loại Hảo Hạng",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1356,
+    "name": "Tiền Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 371
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 125,
+    "name": "Thuốc Nước Bổ Lực",
+    "kind": "5",
+    "level": "2",
+    "weight": 100
+   },
+   {
+    "item_id": 158,
+    "name": "Thuốc Viên Hồi Lực",
+    "kind": "5",
+    "level": "1",
+    "weight": 100
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 22,
+    "name": "Ngọc",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5433,
+    "name": "Ma Tâm (Đại Danh Cà Rốt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5502,
+    "name": "Ma Tâm (Bào Tử U Lam)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5432,
+    "name": "Ma Tâm (Hình Xăm Răng Vổ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5375,
+    "name": "Ma Tâm (Hình Xăm Thanh Long)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5501,
+    "name": "Ma Tâm (Bào Tử Đỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "3": {
+  "name": "Vân Đài",
+  "creatures": 5,
+  "item_kinds": 41,
+  "total_weight": 186341,
+  "items": [
+   {
+    "item_id": 603,
+    "name": "Túi Độc Của Nấm",
+    "kind": "5",
+    "level": "0",
+    "weight": 20000
+   },
+   {
+    "item_id": 736,
+    "name": "Gỗ Thô Đẹp",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 40,
+    "name": "Nấm Nhỏ",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 1684,
+    "name": "Bào Tử Nấm Lục",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 516,
+    "name": "Cành Cây Khiết Tịnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 514,
+    "name": "Rau Dại Xanh",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 733,
+    "name": "Cọc Gỗ",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 734,
+    "name": "Gỗ Bản Thô",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 1077,
+    "name": "Cành Cây Giải Độc",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 935,
+    "name": "Máu Của Nấm Đông Cô",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 30,
+    "name": "Lông Vũ Của Thất Vị Kê",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 512,
+    "name": "Thịt Thất Vị Kê",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 745,
+    "name": "Vải Lam",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 746,
+    "name": "Vải Thạch Sa",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 735,
+    "name": "Gỗ Thô Tốt",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 747,
+    "name": "Vải Phù Văn",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 290,
+    "name": "Bưu Kiện",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 748,
+    "name": "Vải Ma Vân",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1,
+    "name": "Thuốc Viên Bổ Máu",
+    "kind": "5",
+    "level": "1",
+    "weight": 400
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 350
+   },
+   {
+    "item_id": 22,
+    "name": "Ngọc",
+    "kind": "6",
+    "level": "0",
+    "weight": 350
+   },
+   {
+    "item_id": 1356,
+    "name": "Tiền Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 317
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 299
+   },
+   {
+    "item_id": 26,
+    "name": "Gấm Vóc",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 27,
+    "name": "Lông Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5430,
+    "name": "Ma Tâm (Mão Thất Vị)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5499,
+    "name": "Ma Tâm (Bào Tử Ngọc Bích)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5498,
+    "name": "Ma Tâm (Chồi Non)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5500,
+    "name": "Ma Tâm (Bào Tử Xanh Biếc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5429,
+    "name": "Ma Tâm (Lông Thất Vị)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "4": {
+  "name": "Thiện Tĩnh Địa",
+  "creatures": 5,
+  "item_kinds": 27,
+  "total_weight": 96933,
+  "items": [
+   {
+    "item_id": 603,
+    "name": "Túi Độc Của Nấm",
+    "kind": "5",
+    "level": "0",
+    "weight": 18000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 33,
+    "name": "Sừng Tiểu Sơn Quái",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 733,
+    "name": "Cọc Gỗ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 734,
+    "name": "Gỗ Bản Thô",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 745,
+    "name": "Vải Lam",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 746,
+    "name": "Vải Thạch Sa",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 735,
+    "name": "Gỗ Thô Tốt",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 747,
+    "name": "Vải Phù Văn",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 736,
+    "name": "Gỗ Thô Đẹp",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 748,
+    "name": "Vải Ma Vân",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 4,
+    "name": "Thuốc Nước Bổ Máu",
+    "kind": "5",
+    "level": "2",
+    "weight": 600
+   },
+   {
+    "item_id": 1356,
+    "name": "Tiền Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 488
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 310
+   },
+   {
+    "item_id": 26,
+    "name": "Gấm Vóc",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 125,
+    "name": "Thuốc Nước Bổ Lực",
+    "kind": "5",
+    "level": "2",
+    "weight": 200
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5377,
+    "name": "Ma Tâm (Totem Nham Thạch)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5504,
+    "name": "Ma Tâm (Bào Tử Đỏ Rực)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5376,
+    "name": "Ma Tâm (Chỉ Giáp Nham Chất)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5503,
+    "name": "Ma Tâm (Bào Tử Hoàng Kim)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5435,
+    "name": "Ma Tâm (Lông Hỏa Diệm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "15": {
+  "name": "Lê Dương Bắc",
+  "creatures": 5,
+  "item_kinds": 37,
+  "total_weight": 151109,
+  "items": [
+   {
+    "item_id": 746,
+    "name": "Vải Thạch Sa",
+    "kind": "5",
+    "level": "0",
+    "weight": 21000
+   },
+   {
+    "item_id": 742,
+    "name": "Ngọc Hoàn Chỉnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 15000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 836,
+    "name": "Tinh Thể Nước",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 578,
+    "name": "Mật Hải Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 741,
+    "name": "Ngọc Vụn",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 727,
+    "name": "Da Động Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 729,
+    "name": "Lông Nhung Động Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 936,
+    "name": "Vỏ Ngoài Của Thủy Lam Bọt",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 745,
+    "name": "Vải Lam",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 730,
+    "name": "Da Tốt",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 621,
+    "name": "Ốc",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5004
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 743,
+    "name": "Vụn Thủy Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 747,
+    "name": "Vải Phù Văn",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 744,
+    "name": "Thủy Tinh Hoàn Mỹ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 732,
+    "name": "Da Hoàn Mỹ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 748,
+    "name": "Vải Ma Vân",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1356,
+    "name": "Tiền Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 685
+   },
+   {
+    "item_id": 26,
+    "name": "Gấm Vóc",
+    "kind": "6",
+    "level": "0",
+    "weight": 410
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 350
+   },
+   {
+    "item_id": 22,
+    "name": "Ngọc",
+    "kind": "6",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 127,
+    "name": "Pháp Lực Hoàn",
+    "kind": "5",
+    "level": "6",
+    "weight": 100
+   },
+   {
+    "item_id": 425,
+    "name": "Đê Cấp Thủy Dược",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 7,
+    "name": "Kim Loại",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 5438,
+    "name": "Ma Tâm (Độc Thủ Phỉ Thúy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5440,
+    "name": "Ma Tâm (Tinh Tú Hải Dương)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5436,
+    "name": "Ma Tâm (Độc Giác Phỉ Thúy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5439,
+    "name": "Ma Tâm (Bọt Khí Bích U)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5379,
+    "name": "Ma Tâm (Mảnh Vỏ Ốc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "40": {
+  "name": "Thiên Lục Châu",
+  "creatures": 5,
+  "item_kinds": 38,
+  "total_weight": 193142,
+  "items": [
+   {
+    "item_id": 593,
+    "name": "Gỗ Lợp Mái",
+    "kind": "5",
+    "level": "0",
+    "weight": 30000
+   },
+   {
+    "item_id": 734,
+    "name": "Gỗ Bản Thô",
+    "kind": "5",
+    "level": "0",
+    "weight": 21000
+   },
+   {
+    "item_id": 577,
+    "name": "Răng Khổng Lồ",
+    "kind": "5",
+    "level": "0",
+    "weight": 18000
+   },
+   {
+    "item_id": 738,
+    "name": "Kim Loại Sáng",
+    "kind": "5",
+    "level": "0",
+    "weight": 15000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 613,
+    "name": "Răng Của Độc Nhãn Xanh",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 733,
+    "name": "Cọc Gỗ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 737,
+    "name": "Kim Loại Gỉ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 524,
+    "name": "Tiêu Bản Đất",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 741,
+    "name": "Ngọc Vụn",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 742,
+    "name": "Ngọc Hoàn Chỉnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 567,
+    "name": "Tinh Thể Cát",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 592,
+    "name": "Thùng Hàng",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 735,
+    "name": "Gỗ Thô Tốt",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 739,
+    "name": "Kim Loại Cứng",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 743,
+    "name": "Vụn Thủy Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 736,
+    "name": "Gỗ Thô Đẹp",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 740,
+    "name": "Kim Loại Hảo Hạng",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 744,
+    "name": "Thủy Tinh Hoàn Mỹ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1356,
+    "name": "Tiền Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 685
+   },
+   {
+    "item_id": 125,
+    "name": "Thuốc Nước Bổ Lực",
+    "kind": "5",
+    "level": "2",
+    "weight": 300
+   },
+   {
+    "item_id": 28,
+    "name": "Da Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 211
+   },
+   {
+    "item_id": 27,
+    "name": "Lông Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 210
+   },
+   {
+    "item_id": 22,
+    "name": "Ngọc",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 24,
+    "name": "Kim Loại Hiếm",
+    "kind": "6",
+    "level": "0",
+    "weight": 121
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 7,
+    "name": "Kim Loại",
+    "kind": "6",
+    "level": "0",
+    "weight": 80
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5383,
+    "name": "Ma Tâm (Thần Phù Trung Nhị)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5382,
+    "name": "Ma Tâm (Tâm Lục Châu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5381,
+    "name": "Ma Tâm (Loan Đao Nhanh Nhẹn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5380,
+    "name": "Ma Tâm (Mắt Người Khổng Lồ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5437,
+    "name": "Ma Tâm (Tinh Tú Sa Mạc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "17": {
+  "name": "Lê Dương Đảo",
+  "creatures": 5,
+  "item_kinds": 30,
+  "total_weight": 75808,
+  "items": [
+   {
+    "item_id": 580,
+    "name": "Cá Tươi",
+    "kind": "5",
+    "level": "0",
+    "weight": 13000
+   },
+   {
+    "item_id": 614,
+    "name": "Thịt Hải Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 787,
+    "name": "Thịt Bạch Tuộc",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 595,
+    "name": "Dịch Của Bạch Tuộc Xanh",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 556,
+    "name": "Dịch Của Phỉ Thúy Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 816,
+    "name": "Thư Của Rink",
+    "kind": "5",
+    "level": "0",
+    "weight": 3500
+   },
+   {
+    "item_id": 974,
+    "name": "Dịch Ốc",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 899,
+    "name": "Hải Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 557,
+    "name": "Thần Bí Dược",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 926,
+    "name": "Dịch Bọt Phỉ Thúy Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 566,
+    "name": "Hộp Kim Loại Kỳ Dị",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1356,
+    "name": "Tiền Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1213
+   },
+   {
+    "item_id": 126,
+    "name": "Pháp Lực Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 400
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 210
+   },
+   {
+    "item_id": 24,
+    "name": "Kim Loại Hiếm",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 125,
+    "name": "Thuốc Nước Bổ Lực",
+    "kind": "5",
+    "level": "2",
+    "weight": 100
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 26,
+    "name": "Gấm Vóc",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 72,
+    "name": "Toái Liệt Băng Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5390,
+    "name": "Ma Tâm (Vỏ Lấp Lánh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5449,
+    "name": "Ma Tâm (Giác Mút Bá Vương)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5448,
+    "name": "Ma Tâm (Sừng Bích Lam)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5447,
+    "name": "Ma Tâm (Vòng Phỉ Thúy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5386,
+    "name": "Ma Tâm (Ốc Nhỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "33": {
+  "name": "Lạp Tuyết Địa",
+  "creatures": 5,
+  "item_kinds": 38,
+  "total_weight": 102665,
+  "items": [
+   {
+    "item_id": 813,
+    "name": "Bình Thủy Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 13500
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 812,
+    "name": "Da Gấu Tuyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 8001
+   },
+   {
+    "item_id": 541,
+    "name": "Mật Ong",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 811,
+    "name": "Mẫu Máu",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 552,
+    "name": "Vuốt Của Gấu Tuyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 564,
+    "name": "Mật Gấu Tuyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 597,
+    "name": "Thức Ăn Của Đại Gấu Tuyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 604,
+    "name": "Tay Gấu",
+    "kind": "5",
+    "level": "0",
+    "weight": 4500
+   },
+   {
+    "item_id": 942,
+    "name": "Tay Phải Gấu Mật",
+    "kind": "5",
+    "level": "0",
+    "weight": 4500
+   },
+   {
+    "item_id": 542,
+    "name": "Chương Nhạc Thứ Nhất",
+    "kind": "5",
+    "level": "0",
+    "weight": 2100
+   },
+   {
+    "item_id": 543,
+    "name": "Chương Nhạc Thứ Hai",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 937,
+    "name": "Cơ Bắp Của Độc Nhãn Da Xanh",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 544,
+    "name": "Chương Nhạc Thứ Ba",
+    "kind": "5",
+    "level": "0",
+    "weight": 1900
+   },
+   {
+    "item_id": 545,
+    "name": "Chương Nhạc Thứ Tư",
+    "kind": "5",
+    "level": "0",
+    "weight": 1800
+   },
+   {
+    "item_id": 546,
+    "name": "Chương Nhạc Thứ Năm",
+    "kind": "5",
+    "level": "0",
+    "weight": 1700
+   },
+   {
+    "item_id": 547,
+    "name": "Chương Nhạc Thứ Sáu",
+    "kind": "5",
+    "level": "0",
+    "weight": 1600
+   },
+   {
+    "item_id": 1356,
+    "name": "Tiền Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 989
+   },
+   {
+    "item_id": 27,
+    "name": "Lông Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 125,
+    "name": "Thuốc Nước Bổ Lực",
+    "kind": "5",
+    "level": "2",
+    "weight": 300
+   },
+   {
+    "item_id": 22,
+    "name": "Ngọc",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 7,
+    "name": "Kim Loại",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 28,
+    "name": "Da Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 127,
+    "name": "Pháp Lực Hoàn",
+    "kind": "5",
+    "level": "6",
+    "weight": 100
+   },
+   {
+    "item_id": 110,
+    "name": "Cầu Mệnh Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 100
+   },
+   {
+    "item_id": 1,
+    "name": "Thuốc Viên Bổ Máu",
+    "kind": "5",
+    "level": "1",
+    "weight": 100
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5445,
+    "name": "Ma Tâm (Tim Gấu Tuyết)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5443,
+    "name": "Ma Tâm (Đường Mật)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5444,
+    "name": "Ma Tâm (Áo Hổ Bì)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5385,
+    "name": "Ma Tâm (Tâm Trong Sáng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5442,
+    "name": "Ma Tâm (Mật Gấu Tuyết)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "26": {
+  "name": "Quang Bình Nguyên",
+  "creatures": 5,
+  "item_kinds": 34,
+  "total_weight": 82131,
+  "items": [
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 558,
+    "name": "Nước Bọt Của Lang Bì Dương",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 560,
+    "name": "Gốc Cây Lá Khô",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 559,
+    "name": "Vỏ Cây Lá Khô",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 561,
+    "name": "Vỏ Cây Lão Cổ Thụ",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 562,
+    "name": "Rễ Cây Lão Cổ Thụ",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 516,
+    "name": "Cành Cây Khiết Tịnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 617,
+    "name": "Tiền Bị Lừa Mất",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 830,
+    "name": "Dây Leo Bền Chắc",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 835,
+    "name": "Dịch Của Lão Cổ Thụ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 912,
+    "name": "Nước Mắt Của Lão Cổ Thụ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 726,
+    "name": "Túi Thư",
+    "kind": "5",
+    "level": "0",
+    "weight": 1700
+   },
+   {
+    "item_id": 1356,
+    "name": "Tiền Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1437
+   },
+   {
+    "item_id": 4,
+    "name": "Thuốc Nước Bổ Máu",
+    "kind": "5",
+    "level": "2",
+    "weight": 300
+   },
+   {
+    "item_id": 7,
+    "name": "Kim Loại",
+    "kind": "6",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 28,
+    "name": "Da Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 113,
+    "name": "Sinh Mệnh Hoàn",
+    "kind": "5",
+    "level": "9",
+    "weight": 100
+   },
+   {
+    "item_id": 127,
+    "name": "Pháp Lực Hoàn",
+    "kind": "5",
+    "level": "6",
+    "weight": 100
+   },
+   {
+    "item_id": 110,
+    "name": "Cầu Mệnh Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 100
+   },
+   {
+    "item_id": 322,
+    "name": "Pháp Lực Thánh Dược",
+    "kind": "5",
+    "level": "6",
+    "weight": 100
+   },
+   {
+    "item_id": 321,
+    "name": "Hồi Huyết Thánh Dược",
+    "kind": "5",
+    "level": "9",
+    "weight": 100
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 4
+   },
+   {
+    "item_id": 5507,
+    "name": "Ma Tâm (Sinh Vật Simla)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5450,
+    "name": "Ma Tâm (Áo Lang Bì)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5505,
+    "name": "Ma Tâm (Lá Khô Bất Diệt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5387,
+    "name": "Ma Tâm (Tâm Mụ Mị)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5506,
+    "name": "Ma Tâm (Cổ Thụ Bất Diệt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "41": {
+  "name": "Kỵ Bình Nguyên",
+  "creatures": 5,
+  "item_kinds": 28,
+  "total_weight": 89763,
+  "items": [
+   {
+    "item_id": 618,
+    "name": "Thịt Thỏ",
+    "kind": "5",
+    "level": "0",
+    "weight": 18000
+   },
+   {
+    "item_id": 601,
+    "name": "Răng Sói Hợp Kim",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 33,
+    "name": "Sừng Tiểu Sơn Quái",
+    "kind": "5",
+    "level": "0",
+    "weight": 10500
+   },
+   {
+    "item_id": 619,
+    "name": "Mê Hồn Hương",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 346,
+    "name": "Mê Hồn Hương Của Bà Ngoại Sói",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 831,
+    "name": "Nanh Sói Sắc Nhọn",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 817,
+    "name": "Mảnh Thiên Lý Truyền Âm",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 834,
+    "name": "Túi Bột Kỳ Quái",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 824,
+    "name": "Máy Dò Tìm",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 829,
+    "name": "Bột Phấn Lưu Lại",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 928,
+    "name": "Xương Chi Sau Của Thỏ Hoang",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 929,
+    "name": "Vuốt Của Chiến Sĩ Sói",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 833,
+    "name": "Súng Tân Thủ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1500
+   },
+   {
+    "item_id": 1357,
+    "name": "Tiền Đồng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 518
+   },
+   {
+    "item_id": 26,
+    "name": "Gấm Vóc",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 24,
+    "name": "Kim Loại Hiếm",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5452,
+    "name": "Ma Tâm (Hồn Chiến Lang)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5453,
+    "name": "Ma Tâm (Khăn Vuông Bà Ngoại)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5451,
+    "name": "Ma Tâm (Đuôi Linh Hoạt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5392,
+    "name": "Ma Tâm (Tâm Đài Nguyên)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5454,
+    "name": "Ma Tâm (Gương Chiến Sĩ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "34": {
+  "name": "Anh Vũ Cảnh",
+  "creatures": 5,
+  "item_kinds": 45,
+  "total_weight": 211943,
+  "items": [
+   {
+    "item_id": 623,
+    "name": "Kính Cận",
+    "kind": "5",
+    "level": "0",
+    "weight": 33500
+   },
+   {
+    "item_id": 622,
+    "name": "Phấn Hoa Của Yêu Hoa Vương",
+    "kind": "5",
+    "level": "0",
+    "weight": 20000
+   },
+   {
+    "item_id": 652,
+    "name": "Mầm Non Của Hoa Yêu",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 679,
+    "name": "Cổ Của Diệp Hồn Yêu Hoa",
+    "kind": "5",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 680,
+    "name": "Nhị Hoa Mê Hoặc",
+    "kind": "5",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 818,
+    "name": "Máu Yêu Hoa Vương",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 826,
+    "name": "Tinh Hoa Vương",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 1314,
+    "name": "Nhị Hoa Hạnh Phúc",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 887,
+    "name": "Sợi Tơ Pháp Lực",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 814,
+    "name": "Trái Tim Đại Dương",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 993,
+    "name": "Băng Hoa Lộ Thủy",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 907,
+    "name": "Băng Tuyết Kết Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 5300
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 933,
+    "name": "Tim Đập",
+    "kind": "5",
+    "level": "0",
+    "weight": 4500
+   },
+   {
+    "item_id": 821,
+    "name": "Thịt Mèo",
+    "kind": "5",
+    "level": "0",
+    "weight": 4500
+   },
+   {
+    "item_id": 903,
+    "name": "Băng Tinh Tinh Thể",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 838,
+    "name": "Phấn Hoa Thất Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 945,
+    "name": "Mật Của Thất Hồn Yêu Hoa",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 840,
+    "name": "Phấn Hoa Diệp Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 948,
+    "name": "Mật Mị Yêu Hoa",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 930,
+    "name": "Móng Của Mèo Kinh Đen",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 946,
+    "name": "Mật Của Diệp Hồn Yêu Hoa",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 967,
+    "name": "Băng Tinh Trấn Tĩnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 885,
+    "name": "Cánh Hoa Quỷ Dị",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 886,
+    "name": "Phấn Hoa Mê Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 911,
+    "name": "Phấn Mê Hoặc",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 844,
+    "name": "Phấn Hoa Mê Hoặc",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 882,
+    "name": "Con Mắt Chân Thật",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 888,
+    "name": "Nhiếp Hồn Pháp Châu",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1357,
+    "name": "Tiền Đồng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 738
+   },
+   {
+    "item_id": 110,
+    "name": "Cầu Mệnh Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 300
+   },
+   {
+    "item_id": 126,
+    "name": "Pháp Lực Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 250
+   },
+   {
+    "item_id": 26,
+    "name": "Gấm Vóc",
+    "kind": "6",
+    "level": "0",
+    "weight": 210
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5514,
+    "name": "Ma Tâm (Phấn Hoa Dị Biệt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5512,
+    "name": "Ma Tâm (Phấn Hoa Đoạt Hồn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5513,
+    "name": "Ma Tâm (Lá Mũi Tên)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5515,
+    "name": "Ma Tâm (Cánh Hoa Mê Hoặc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5574,
+    "name": "Ma Tâm (Kính Đen Sống Động)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "27": {
+  "name": "Trầm Thụy Lâm",
+  "creatures": 5,
+  "item_kinds": 41,
+  "total_weight": 131829,
+  "items": [
+   {
+    "item_id": 640,
+    "name": "Hạt Cà Phê",
+    "kind": "5",
+    "level": "0",
+    "weight": 19500
+   },
+   {
+    "item_id": 681,
+    "name": "Rượu Ngon Của Tinh Linh Thành",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 537,
+    "name": "Mật Thuật Kiếm",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 639,
+    "name": "Đồ Nghề Của Thợ Mộc",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 603,
+    "name": "Túi Độc Của Nấm",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 432,
+    "name": "Bùa Hộ Thân",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 532,
+    "name": "Lục Lạc",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 638,
+    "name": "Tai Của Gấu Đen",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 624,
+    "name": "Bàn Chân Của Đại Gấu Đen",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 604,
+    "name": "Tay Gấu",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 5500
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 949,
+    "name": "Bụi Thủy Tinh Thần Bí",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 898,
+    "name": "Tinh Hoa Nấm Đỏ Độc",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 932,
+    "name": "Đá Pháp Thuật",
+    "kind": "5",
+    "level": "0",
+    "weight": 3500
+   },
+   {
+    "item_id": 982,
+    "name": "Cỏ Bốn Lá",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 906,
+    "name": "Phấn Đỏ Độc",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 891,
+    "name": "Đá Trạm Lam",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 970,
+    "name": "Phấn Thức Tỉnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 915,
+    "name": "Huyết Hùng Sôi Sục",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 913,
+    "name": "Phấn Nguyền Rủa",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 883,
+    "name": "Tinh Hoa Dương Khí",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1357,
+    "name": "Tiền Đồng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1034
+   },
+   {
+    "item_id": 110,
+    "name": "Cầu Mệnh Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 200
+   },
+   {
+    "item_id": 28,
+    "name": "Da Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 24,
+    "name": "Kim Loại Hiếm",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 322,
+    "name": "Pháp Lực Thánh Dược",
+    "kind": "5",
+    "level": "6",
+    "weight": 200
+   },
+   {
+    "item_id": 27,
+    "name": "Lông Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 126,
+    "name": "Pháp Lực Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 100
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5459,
+    "name": "Ma Tâm (Mật Gấu Vương)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5394,
+    "name": "Ma Tâm (Cỏ Rêu Kỳ Dị)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5518,
+    "name": "Ma Tâm (Bào Tử Huyết Sắc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5575,
+    "name": "Ma Tâm (Tâm Hắc Nhật)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5458,
+    "name": "Ma Tâm (Mật Gấu Đen)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "8": {
+  "name": "Tháp Khắc Nguyên",
+  "creatures": 5,
+  "item_kinds": 33,
+  "total_weight": 117088,
+  "items": [
+   {
+    "item_id": 600,
+    "name": "Da Sói",
+    "kind": "5",
+    "level": "0",
+    "weight": 35000
+   },
+   {
+    "item_id": 601,
+    "name": "Răng Sói Hợp Kim",
+    "kind": "5",
+    "level": "0",
+    "weight": 14500
+   },
+   {
+    "item_id": 603,
+    "name": "Túi Độc Của Nấm",
+    "kind": "5",
+    "level": "0",
+    "weight": 13000
+   },
+   {
+    "item_id": 604,
+    "name": "Tay Gấu",
+    "kind": "5",
+    "level": "0",
+    "weight": 11500
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 994,
+    "name": "Đám Bùn Sống",
+    "kind": "5",
+    "level": "0",
+    "weight": 4500
+   },
+   {
+    "item_id": 894,
+    "name": "Cô Hoàng Thảo",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 944,
+    "name": "Tay Trái Gấu Mật",
+    "kind": "5",
+    "level": "0",
+    "weight": 3500
+   },
+   {
+    "item_id": 965,
+    "name": "Bản Totem Của Tộc Sói",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 941,
+    "name": "Dịch Nấm Cực Độc",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 990,
+    "name": "Tán Của Nấm Cực Độc",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 966,
+    "name": "Bản Totem Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1357,
+    "name": "Tiền Đồng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1423
+   },
+   {
+    "item_id": 919,
+    "name": "Cương Đao Lợi Trảo",
+    "kind": "5",
+    "level": "0",
+    "weight": 300
+   },
+   {
+    "item_id": 920,
+    "name": "Yến Hồng Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 300
+   },
+   {
+    "item_id": 921,
+    "name": "Tơ Quỷ Hồn Khuẩn",
+    "kind": "5",
+    "level": "0",
+    "weight": 300
+   },
+   {
+    "item_id": 918,
+    "name": "Da Khiết Bạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 300
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 126,
+    "name": "Pháp Lực Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 100
+   },
+   {
+    "item_id": 113,
+    "name": "Sinh Mệnh Hoàn",
+    "kind": "5",
+    "level": "9",
+    "weight": 100
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 24,
+    "name": "Kim Loại Hiếm",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5399,
+    "name": "Ma Tâm (Hổ Yếu Đuối)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5398,
+    "name": "Ma Tâm (Tấn Tiệp Lang Nha)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5462,
+    "name": "Ma Tâm (Bùn Lầy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5519,
+    "name": "Ma Tâm (Bào Tử Kịch Độc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5396,
+    "name": "Ma Tâm (Tấn Tiệp Lang Trảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "5": {
+  "name": "Lê Dương Thôn",
+  "creatures": 6,
+  "item_kinds": 31,
+  "total_weight": 88502,
+  "items": [
+   {
+    "item_id": 625,
+    "name": "Xúc Tu Của Hải Tinh Vương",
+    "kind": "5",
+    "level": "0",
+    "weight": 18500
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 605,
+    "name": "Hàng Hóa Bị Mất",
+    "kind": "5",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 628,
+    "name": "Huy Hiệu Của Hồ Tặc",
+    "kind": "5",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 603,
+    "name": "Túi Độc Của Nấm",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 614,
+    "name": "Thịt Hải Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 943,
+    "name": "Tuyến Độc Của Hấp Huyết Hải Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 985,
+    "name": "Hải Tảo Hấp Phụ",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 6224,
+    "name": "Mảnh Mật Mã",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 978,
+    "name": "Máu Mã Não Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 2500
+   },
+   {
+    "item_id": 972,
+    "name": "Dịch Nấm Ăn Thịt",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 984,
+    "name": "Dong Hủ Vị Dịch",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 980,
+    "name": "Bình Thuốc U Lam",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1357,
+    "name": "Tiền Đồng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1927
+   },
+   {
+    "item_id": 113,
+    "name": "Sinh Mệnh Hoàn",
+    "kind": "5",
+    "level": "9",
+    "weight": 200
+   },
+   {
+    "item_id": 24,
+    "name": "Kim Loại Hiếm",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 127,
+    "name": "Pháp Lực Hoàn",
+    "kind": "5",
+    "level": "6",
+    "weight": 100
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5464,
+    "name": "Ma Tâm (Cánh Tay Hải Vương)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5520,
+    "name": "Ma Tâm (Bào Tử Hủ Tức)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5465,
+    "name": "Ma Tâm (Vòng Mã Não)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5463,
+    "name": "Ma Tâm (Tim Hải Tinh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5400,
+    "name": "Ma Tâm (Mái Chéo Lướt Sóng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5656,
+    "name": "Ma Tâm (Liệt Diệm Thổ Tức)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "14": {
+  "name": "Hư Không Mạc",
+  "creatures": 6,
+  "item_kinds": 32,
+  "total_weight": 122023,
+  "items": [
+   {
+    "item_id": 627,
+    "name": "Túi Nước",
+    "kind": "5",
+    "level": "0",
+    "weight": 29500
+   },
+   {
+    "item_id": 606,
+    "name": "Dạ Sắc Trùng",
+    "kind": "5",
+    "level": "0",
+    "weight": 16500
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 955,
+    "name": "Ma Tinh Bình",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 979,
+    "name": "Cành Cây Cứng Đầu",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 632,
+    "name": "Cành Cây Khô",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 629,
+    "name": "Thi Phấn",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 631,
+    "name": "U Hồn Đáng Thương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5500
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 630,
+    "name": "Di Vật Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 977,
+    "name": "Bản Totem Khổng Lồ",
+    "kind": "5",
+    "level": "0",
+    "weight": 3300
+   },
+   {
+    "item_id": 954,
+    "name": "Ma Văn Phù",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1357,
+    "name": "Tiền Đồng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2568
+   },
+   {
+    "item_id": 951,
+    "name": "Bột Phấn Thần Bí",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 127,
+    "name": "Pháp Lực Hoàn",
+    "kind": "5",
+    "level": "6",
+    "weight": 100
+   },
+   {
+    "item_id": 110,
+    "name": "Cầu Mệnh Đơn",
+    "kind": "5",
+    "level": "4",
+    "weight": 100
+   },
+   {
+    "item_id": 425,
+    "name": "Đê Cấp Thủy Dược",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 113,
+    "name": "Sinh Mệnh Hoàn",
+    "kind": "5",
+    "level": "9",
+    "weight": 100
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5581,
+    "name": "Ma Tâm (Phù Mục Rữa)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5521,
+    "name": "Ma Tâm (Nguồn Gốc Khô Cằn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5580,
+    "name": "Ma Tâm (Phù Phong Ấn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5582,
+    "name": "Ma Tâm (Vô Tận Thương Tâm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5401,
+    "name": "Ma Tâm (Tim Khổng Lồ Sa Mạc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5657,
+    "name": "Ma Tâm (Máu Rồng Bất Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "6": {
+  "name": "Lê Dương Nam",
+  "creatures": 6,
+  "item_kinds": 34,
+  "total_weight": 171403,
+  "items": [
+   {
+    "item_id": 636,
+    "name": "Kim Loại Thần Bí",
+    "kind": "5",
+    "level": "0",
+    "weight": 22000
+   },
+   {
+    "item_id": 637,
+    "name": "Bu Loong",
+    "kind": "5",
+    "level": "0",
+    "weight": 21000
+   },
+   {
+    "item_id": 801,
+    "name": "Vòi Bạch Tuộc",
+    "kind": "5",
+    "level": "0",
+    "weight": 21000
+   },
+   {
+    "item_id": 578,
+    "name": "Mật Hải Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 21000
+   },
+   {
+    "item_id": 633,
+    "name": "Xúc Tu Của Medusa",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 787,
+    "name": "Thịt Bạch Tuộc",
+    "kind": "5",
+    "level": "0",
+    "weight": 11500
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 956,
+    "name": "Huyết Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 1001,
+    "name": "Dịch Ếch Xanh",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 213,
+    "name": "Ngón Chân Ếch",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 634,
+    "name": "Túi Độc Dịch",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 641,
+    "name": "Thịt Hải Tinh Hóa Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 5500
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1358,
+    "name": "Tiền Bạc Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1348
+   },
+   {
+    "item_id": 425,
+    "name": "Đê Cấp Thủy Dược",
+    "kind": "5",
+    "level": "0",
+    "weight": 300
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 321,
+    "name": "Hồi Huyết Thánh Dược",
+    "kind": "5",
+    "level": "9",
+    "weight": 100
+   },
+   {
+    "item_id": 322,
+    "name": "Pháp Lực Thánh Dược",
+    "kind": "5",
+    "level": "6",
+    "weight": 100
+   },
+   {
+    "item_id": 127,
+    "name": "Pháp Lực Hoàn",
+    "kind": "5",
+    "level": "6",
+    "weight": 100
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 113,
+    "name": "Sinh Mệnh Hoàn",
+    "kind": "5",
+    "level": "9",
+    "weight": 100
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 5
+   },
+   {
+    "item_id": 5585,
+    "name": "Ma Tâm (Nụ Hôn Hoàng Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 607,
+    "name": "Linh Hồn Lẩn Quẩn",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5584,
+    "name": "Ma Tâm (Xà Phát)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5467,
+    "name": "Ma Tâm (Sừng Kịch Độc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5403,
+    "name": "Ma Tâm (Vỏ Ốc Lớn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5466,
+    "name": "Ma Tâm (Giác Mút Thạch Hóa)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5658,
+    "name": "Ma Tâm (Long Tinh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "42": {
+  "name": "Cổ Đạo",
+  "creatures": 6,
+  "item_kinds": 24,
+  "total_weight": 93554,
+  "items": [
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 20500
+   },
+   {
+    "item_id": 1018,
+    "name": "Răng Xà Vương",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 1019,
+    "name": "Vuốt Sắc Xà Vương",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 237,
+    "name": "Ma Thạch Hề",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 71,
+    "name": "Mật Xà Yêu",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 1013,
+    "name": "Vòng Xà Yêu",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1413,
+    "name": "Túi Da Chứa Nước",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1358,
+    "name": "Tiền Bạc Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1744
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 7,
+    "name": "Kim Loại",
+    "kind": "6",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5590,
+    "name": "Ma Tâm (Thẻ Xăm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5659,
+    "name": "Ma Tâm (Đuôi Nhọn Kịch Độc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5404,
+    "name": "Ma Tâm (Bút Ký Mị Hoặc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5589,
+    "name": "Ma Tâm (Xiếc Tà Ác)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5593,
+    "name": "Ma Tâm (Bùa Chú Bất Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5591,
+    "name": "Ma Tâm (Đầu Medusa)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 22,
+    "name": "Ngọc",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   }
+  ]
+ },
+ "16": {
+  "name": "Ngọc Phong Lâm",
+  "creatures": 6,
+  "item_kinds": 24,
+  "total_weight": 58307,
+  "items": [
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 1437,
+    "name": "Xúc Giác",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 239,
+    "name": "Phấn Bướm",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 951,
+    "name": "Bột Phấn Thần Bí",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1435,
+    "name": "Thuốc Giải Độc Ong",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 541,
+    "name": "Mật Ong",
+    "kind": "5",
+    "level": "0",
+    "weight": 3500
+   },
+   {
+    "item_id": 1438,
+    "name": "Thân Xương Rồng Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 3300
+   },
+   {
+    "item_id": 111,
+    "name": "Cánh Bướm",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1358,
+    "name": "Tiền Bạc Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2227
+   },
+   {
+    "item_id": 5473,
+    "name": "Ma Tâm (Văn Lộ Ảo Quang)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5660,
+    "name": "Ma Tâm (Long Giáp Trầm Thụy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5469,
+    "name": "Ma Tâm (Liên Châm Cửu Tinh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5474,
+    "name": "Ma Tâm (Hoa Văn Rực Rỡ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5522,
+    "name": "Ma Tâm (Nguồn Gốc Sa Mạc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5471,
+    "name": "Ma Tâm (Nọc Độc Đen)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 110
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 26,
+    "name": "Gấm Vóc",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 7,
+    "name": "Kim Loại",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   }
+  ]
+ },
+ "35": {
+  "name": "Băng Tuyết Nguyên",
+  "creatures": 6,
+  "item_kinds": 24,
+  "total_weight": 69387,
+  "items": [
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 1021,
+    "name": "Thịt Lợn Rừng",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 240,
+    "name": "Mật Tuyết Thú",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 2097,
+    "name": "Da Tuyết Thú",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 1023,
+    "name": "Băng Ngưng Kết Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 1022,
+    "name": "Răng Lợn Rừng",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 5500
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1439,
+    "name": "Bát Lãng Trống",
+    "kind": "5",
+    "level": "0",
+    "weight": 3600
+   },
+   {
+    "item_id": 1358,
+    "name": "Tiền Bạc Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2227
+   },
+   {
+    "item_id": 5472,
+    "name": "Ma Tâm (Liệt Diệm Cuồng Bạo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5660,
+    "name": "Ma Tâm (Long Giáp Trầm Thụy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 1442,
+    "name": "Thư Tín Sứ",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 5405,
+    "name": "Ma Tâm (Giày Trượt Băng Cực Tốc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5597,
+    "name": "Ma Tâm (Kẹo Hồ Lô Lạnh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5475,
+    "name": "Ma Tâm (Nộ Hỏa Thương Lam)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5470,
+    "name": "Ma Tâm (Răng Nanh Khổng Lồ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 7,
+    "name": "Kim Loại",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 24,
+    "name": "Kim Loại Hiếm",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 22,
+    "name": "Ngọc",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   }
+  ]
+ },
+ "28": {
+  "name": "Vân Lộc Sơn",
+  "creatures": 7,
+  "item_kinds": 21,
+  "total_weight": 52579,
+  "items": [
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 20000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 5500
+   },
+   {
+    "item_id": 1015,
+    "name": "Hắc Lĩnh Cân",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 1358,
+    "name": "Tiền Bạc Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 2809
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 5407,
+    "name": "Ma Tâm (Cuốc Hoàng Kim)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5661,
+    "name": "Ma Tâm (Gông Rồng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5664,
+    "name": "Ma Tâm (Xích Rồng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 1582,
+    "name": "Lông Thú Trắng",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 5409,
+    "name": "Ma Tâm (Tâm Cự Phong)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5598,
+    "name": "Ma Tâm (Tiếng Thét Giả Mạo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5523,
+    "name": "Ma Tâm (Tà Âm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5408,
+    "name": "Ma Tâm (Rìu Bí Ngân)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 20
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 20
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 20
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10
+   }
+  ]
+ },
+ "500": {
+  "name": "Tầng 1 Kho Báu Đại Mạc",
+  "creatures": 2,
+  "item_kinds": 2,
+  "total_weight": 1000,
+  "items": [
+   {
+    "item_id": 5588,
+    "name": "Ma Tâm (Răng Nanh Kịch Độc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5587,
+    "name": "Ma Tâm (Thuẫn Cốt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "501": {
+  "name": "Tầng 2 Kho Báu Đại Mạc",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 4500,
+  "items": [
+   {
+    "item_id": 294,
+    "name": "Phù Văn Chú",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 5588,
+    "name": "Ma Tâm (Răng Nanh Kịch Độc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5587,
+    "name": "Ma Tâm (Thuẫn Cốt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5583,
+    "name": "Ma Tâm (Nến Địa Ngục)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "502": {
+  "name": "Tầng 3 Kho Báu Đại Mạc",
+  "creatures": 2,
+  "item_kinds": 3,
+  "total_weight": 4000,
+  "items": [
+   {
+    "item_id": 294,
+    "name": "Phù Văn Chú",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 5583,
+    "name": "Ma Tâm (Nến Địa Ngục)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5592,
+    "name": "Ma Tâm (Mảnh Sara)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "503": {
+  "name": "Tầng 4 Kho Báu Đại Mạc",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 4500,
+  "items": [
+   {
+    "item_id": 294,
+    "name": "Phù Văn Chú",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 5583,
+    "name": "Ma Tâm (Nến Địa Ngục)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5592,
+    "name": "Ma Tâm (Mảnh Sara)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5596,
+    "name": "Ma Tâm (Vải Ám Kim)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "504": {
+  "name": "Tầng 5 Kho Báu Đại Mạc",
+  "creatures": 2,
+  "item_kinds": 3,
+  "total_weight": 4000,
+  "items": [
+   {
+    "item_id": 294,
+    "name": "Phù Văn Chú",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 5583,
+    "name": "Ma Tâm (Nến Địa Ngục)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5596,
+    "name": "Ma Tâm (Vải Ám Kim)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "23": {
+  "name": "Phục Ma Cốc",
+  "creatures": 5,
+  "item_kinds": 28,
+  "total_weight": 90608,
+  "items": [
+   {
+    "item_id": 238,
+    "name": "Mặt Nạ Thiên Diện Quái",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 242,
+    "name": "Ma Linh Khí",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 241,
+    "name": "Linh Châu Yêu Hồ",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 254,
+    "name": "Mảnh Vỡ Trí Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 248,
+    "name": "Kim Thuộc Tơ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 256,
+    "name": "Ma Bào",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 255,
+    "name": "Ác Ma Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 5500
+   },
+   {
+    "item_id": 231,
+    "name": "Linh Dược Trấn Ma",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 243,
+    "name": "Nửa Trang Công Thức",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1359,
+    "name": "Tiền Vàng Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 3208
+   },
+   {
+    "item_id": 1765,
+    "name": "Mặt Nạ Ác Ma",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5415,
+    "name": "Ma Tâm (Tâm Ma Quân)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 1818,
+    "name": "Kim Chùy",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 1805,
+    "name": "Ma Linh Huyết",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 1837,
+    "name": "Mộng Bảo Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 1803,
+    "name": "Quái Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 1816,
+    "name": "Bình Rượu",
+    "kind": "5",
+    "level": "0",
+    "weight": 800
+   },
+   {
+    "item_id": 5620,
+    "name": "Ma Tâm (Mặt Nạ Thiên Biến)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5414,
+    "name": "Ma Tâm (Tâm Ma Linh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5482,
+    "name": "Ma Tâm (Đuôi Lửa Đỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5549,
+    "name": "Ma Tâm (Kiếm Thủ Vệ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "47": {
+  "name": "Không Gian Ma Chiến",
+  "creatures": 5,
+  "item_kinds": 36,
+  "total_weight": 3650,
+  "items": [
+   {
+    "item_id": 5683,
+    "name": "Ma Tâm (Đinh Ốc Kỳ Quái)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5680,
+    "name": "Ma Tâm (Hải Dương Quang Huy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5682,
+    "name": "Ma Tâm (Tinh Thần Quang Huy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5679,
+    "name": "Ma Tâm (Thánh Dương Quang Huy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5681,
+    "name": "Ma Tâm (Vạn Vật Quang Huy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 298,
+    "name": "Sách Tăng 1.5 Lần EXP (1 Giờ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 1140,
+    "name": "Sách Tăng 3 Lần EXP (1 Giờ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 1857,
+    "name": "Sách Gặp Địch Tại Chỗ  (1 Giờ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 724,
+    "name": "Tiên Hoa",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 327,
+    "name": "Sách Không Gặp Địch",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 328,
+    "name": "Sách Gặp Địch Điên Cuồng (15 phút)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 273,
+    "name": "Chìa Khóa May Mắn",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 783,
+    "name": "Trứng Gà",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 719,
+    "name": "Loa",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 1526,
+    "name": "Quy Nguyên Đơn (Thần Thú)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 275,
+    "name": "Tẩy Tủy Đan Sức Mạnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 276,
+    "name": "Tẩy Tủy Đan Nhanh Nhẹn",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 277,
+    "name": "Tẩy Tủy Đan Thể Chất",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 278,
+    "name": "Tẩy Tủy Đan Trí Lực",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 279,
+    "name": "Tẩy Tủy Đan Tinh Thần",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 3628,
+    "name": "Linh Phiến Bạo Kích Phù",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2906,
+    "name": "Lông Vũ Thăng Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2843,
+    "name": "Mảnh Ghép Cánh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 3740,
+    "name": "Đá Tẩy Luyện",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 3228,
+    "name": "Tinh Hồn Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 3805,
+    "name": "Dược Thủy Tiến Hóa Thú Cưỡi",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2002,
+    "name": "Long Diên Hương",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 4724,
+    "name": "Mảnh Vụn Tinh Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 4838,
+    "name": "Túi Quà Năng Lượng Tự Nhiên",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 4839,
+    "name": "Túi Quà Kinh Nghiệm Mệnh Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1879,
+    "name": "Đầu Quái Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 1880,
+    "name": "Tay Chân Quái Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 1881,
+    "name": "Nguồn Năng Lượng",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 1882,
+    "name": "Thân Quái Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "29": {
+  "name": "Mê Quang Tự",
+  "creatures": 5,
+  "item_kinds": 25,
+  "total_weight": 92230,
+  "items": [
+   {
+    "item_id": 1908,
+    "name": "Ngọc Cua Yêu",
+    "kind": "5",
+    "level": "0",
+    "weight": 11000
+   },
+   {
+    "item_id": 1755,
+    "name": "Quang Minh Thủy Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 1754,
+    "name": "Lệ Hải Dương Nữ",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 1911,
+    "name": "Bản Đồ Du Lịch",
+    "kind": "5",
+    "level": "0",
+    "weight": 9000
+   },
+   {
+    "item_id": 1752,
+    "name": "Mật Rùa Biển",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 1904,
+    "name": "Canh Mê Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1762,
+    "name": "Hải Dương Ngưng Lộ",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 1907,
+    "name": "Ngón Chân Rùa Biển",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 1753,
+    "name": "Mai Cua",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 1895,
+    "name": "Mật Cua Yêu",
+    "kind": "5",
+    "level": "0",
+    "weight": 4000
+   },
+   {
+    "item_id": 1761,
+    "name": "Sách Mê Huyễn Thuật",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5626,
+    "name": "Ma Tâm (Tiếng Đàn Siren)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5417,
+    "name": "Ma Tâm (Mê Hồn Hương)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5485,
+    "name": "Ma Tâm (Quy Giáp Kiên Cố)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5622,
+    "name": "Ma Tâm (Hàn Nhâm Thụ Cầm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5552,
+    "name": "Ma Tâm (Càng Kéo Lớn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   }
+  ]
+ },
+ "24": {
+  "name": "Hộ Chi Địa",
+  "creatures": 5,
+  "item_kinds": 25,
+  "total_weight": 64352,
+  "items": [
+   {
+    "item_id": 1764,
+    "name": "Bụi Hắc Ám",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 1906,
+    "name": "Đuôi Bò Cạp",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 1916,
+    "name": "Linh Tính Toái Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 1759,
+    "name": "Chìa Khóa Địa Ngục",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1760,
+    "name": "Thẻ Thông Hành Địa Ngục",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1743,
+    "name": "Phong Tinh Thể",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1745,
+    "name": "Địa Tinh Thể",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1749,
+    "name": "Thủy Tinh Thể",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1747,
+    "name": "Hỏa Tinh Thể",
+    "kind": "5",
+    "level": "0",
+    "weight": 2000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1122
+   },
+   {
+    "item_id": 2350,
+    "name": "Giấy Thông Hành Ma Giới",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5629,
+    "name": "Ma Tâm (Tiếng Khóc Thâm Sâu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5532,
+    "name": "Ma Tâm (Viễn Cổ Chỉ Giáp)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5553,
+    "name": "Ma Tâm (Văn Tự Tàn Phá)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5487,
+    "name": "Ma Tâm (Sỏi Độc Nóng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5627,
+    "name": "Ma Tâm (Hỏa Diệm U Lục)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   }
+  ]
+ },
+ "20": {
+  "name": "Thánh Ước Địa",
+  "creatures": 5,
+  "item_kinds": 11,
+  "total_weight": 44356,
+  "items": [
+   {
+    "item_id": 2098,
+    "name": "Vỏ Bạch Kim Thuẫn",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 1925,
+    "name": "Áo Vải",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 1924,
+    "name": "Lông Vũ Thượng Đẳng",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 1930,
+    "name": "Vảy Rồng Thượng Đẳng",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 1928,
+    "name": "Thuẫn Kiên Cố",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1356
+   },
+   {
+    "item_id": 5669,
+    "name": "Ma Tâm (Phi Dực Trảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5423,
+    "name": "Ma Tâm (Thập Tự Giá Cổ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5494,
+    "name": "Ma Tâm (Lợi Trảo Kiên Cố)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5561,
+    "name": "Ma Tâm (Hợp Kim Xúc Cảm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5670,
+    "name": "Ma Tâm (Khinh Chất Long Cốt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "36": {
+  "name": "Thần Di Cảnh",
+  "creatures": 5,
+  "item_kinds": 24,
+  "total_weight": 56656,
+  "items": [
+   {
+    "item_id": 1932,
+    "name": "Tinh Hoa Thánh Kiếm",
+    "kind": "5",
+    "level": "0",
+    "weight": 8000
+   },
+   {
+    "item_id": 1900,
+    "name": "Lông Mao Thánh Long",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 1901,
+    "name": "Muỗi",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 1920,
+    "name": "Nguyên Thần Của Thần Quan Mất Trí",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 3286,
+    "name": "Pha Lê Mất Trí",
+    "kind": "5",
+    "level": "0",
+    "weight": 6000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 2093,
+    "name": "Nước Giấc Mơ",
+    "kind": "5",
+    "level": "0",
+    "weight": 4200
+   },
+   {
+    "item_id": 1927,
+    "name": "Linh Hồn Giấc Mộng",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1902,
+    "name": "Đất",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1356
+   },
+   {
+    "item_id": 1914,
+    "name": "Sổ Mất Góc",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 2107,
+    "name": "Vuốt Rồng Thượng Đẳng",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5631,
+    "name": "Ma Tâm (Phệ Tâm Ám Cổ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5556,
+    "name": "Ma Tâm (Vỏ Kiếm Torres)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5632,
+    "name": "Ma Tâm (Mộng Cảnh Thạch)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5420,
+    "name": "Ma Tâm (Khóa Linh Hồn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5668,
+    "name": "Ma Tâm (Long Tinh Nhẫn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 2094,
+    "name": "Hoa Thanh Âm",
+    "kind": "5",
+    "level": "0",
+    "weight": 200
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "505": {
+  "name": "Tầng 1 Lục Tiên Cảnh",
+  "creatures": 2,
+  "item_kinds": 4,
+  "total_weight": 5000,
+  "items": [
+   {
+    "item_id": 1965,
+    "name": "Nhẫn Hồng Bảo Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1986,
+    "name": "Nấm Tiên Cảnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5605,
+    "name": "Ma Tâm (Tinh Cầu Hắc Diệu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5527,
+    "name": "Ma Tâm (Dây Đai Chạy Trốn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "506": {
+  "name": "Tầng 2 Lục Tiên Cảnh",
+  "creatures": 3,
+  "item_kinds": 5,
+  "total_weight": 6000,
+  "items": [
+   {
+    "item_id": 1965,
+    "name": "Nhẫn Hồng Bảo Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 1986,
+    "name": "Nấm Tiên Cảnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1500
+   },
+   {
+    "item_id": 5605,
+    "name": "Ma Tâm (Tinh Cầu Hắc Diệu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5527,
+    "name": "Ma Tâm (Dây Đai Chạy Trốn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5524,
+    "name": "Ma Tâm (Răng Nanh Mê Ảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "507": {
+  "name": "Tầng 3 Lục Tiên Cảnh",
+  "creatures": 2,
+  "item_kinds": 3,
+  "total_weight": 2000,
+  "items": [
+   {
+    "item_id": 1986,
+    "name": "Nấm Tiên Cảnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5524,
+    "name": "Ma Tâm (Răng Nanh Mê Ảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5528,
+    "name": "Ma Tâm (Sinh Linh Phỉ Thúy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "508": {
+  "name": "Tầng 4 Lục Tiên Cảnh",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 3000,
+  "items": [
+   {
+    "item_id": 1986,
+    "name": "Nấm Tiên Cảnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1500
+   },
+   {
+    "item_id": 5524,
+    "name": "Ma Tâm (Răng Nanh Mê Ảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5528,
+    "name": "Ma Tâm (Sinh Linh Phỉ Thúy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5479,
+    "name": "Ma Tâm (Vương Miện Thụ Đằng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "509": {
+  "name": "Tầng 5 Lục Tiên Cảnh",
+  "creatures": 2,
+  "item_kinds": 3,
+  "total_weight": 2000,
+  "items": [
+   {
+    "item_id": 1986,
+    "name": "Nấm Tiên Cảnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5524,
+    "name": "Ma Tâm (Răng Nanh Mê Ảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5479,
+    "name": "Ma Tâm (Vương Miện Thụ Đằng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "48": {
+  "name": "Trấn Ma Tháp",
+  "creatures": 9,
+  "item_kinds": 1,
+  "total_weight": 12000,
+  "items": [
+   {
+    "item_id": 2004,
+    "name": "Chứng Minh Khiêu Chiến",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   }
+  ]
+ },
+ "510": {
+  "name": "Tầng 1 Lang Huyệt Động",
+  "creatures": 5,
+  "item_kinds": 5,
+  "total_weight": 2500,
+  "items": [
+   {
+    "item_id": 5615,
+    "name": "Ma Tâm (Độc Dịch Chí Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5619,
+    "name": "Ma Tâm (Gậy Binh Lính Sói)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5621,
+    "name": "Ma Tâm (Totem Hoang Dã)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5616,
+    "name": "Ma Tâm (Châm Độc Đỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5617,
+    "name": "Ma Tâm (Lưới Mục Nát)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "511": {
+  "name": "Tầng 2 Lang Huyệt Động",
+  "creatures": 5,
+  "item_kinds": 5,
+  "total_weight": 2500,
+  "items": [
+   {
+    "item_id": 5615,
+    "name": "Ma Tâm (Độc Dịch Chí Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5619,
+    "name": "Ma Tâm (Gậy Binh Lính Sói)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5621,
+    "name": "Ma Tâm (Totem Hoang Dã)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5616,
+    "name": "Ma Tâm (Châm Độc Đỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5617,
+    "name": "Ma Tâm (Lưới Mục Nát)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "512": {
+  "name": "Tầng 3 Lang Huyệt Động",
+  "creatures": 6,
+  "item_kinds": 7,
+  "total_weight": 13000,
+  "items": [
+   {
+    "item_id": 2012,
+    "name": "Thực Phẩm Ngon Miệng",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 5615,
+    "name": "Ma Tâm (Độc Dịch Chí Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5619,
+    "name": "Ma Tâm (Gậy Binh Lính Sói)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5621,
+    "name": "Ma Tâm (Totem Hoang Dã)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5616,
+    "name": "Ma Tâm (Châm Độc Đỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5617,
+    "name": "Ma Tâm (Lưới Mục Nát)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5618,
+    "name": "Ma Tâm (Giả Diện)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "513": {
+  "name": "Tầng 3 Lang Huyệt Động",
+  "creatures": 5,
+  "item_kinds": 5,
+  "total_weight": 2500,
+  "items": [
+   {
+    "item_id": 5615,
+    "name": "Ma Tâm (Độc Dịch Chí Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5619,
+    "name": "Ma Tâm (Gậy Binh Lính Sói)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5621,
+    "name": "Ma Tâm (Totem Hoang Dã)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5616,
+    "name": "Ma Tâm (Châm Độc Đỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5617,
+    "name": "Ma Tâm (Lưới Mục Nát)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "514": {
+  "name": "Tầng 4 Lang Huyệt Động",
+  "creatures": 5,
+  "item_kinds": 5,
+  "total_weight": 2500,
+  "items": [
+   {
+    "item_id": 5615,
+    "name": "Ma Tâm (Độc Dịch Chí Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5619,
+    "name": "Ma Tâm (Gậy Binh Lính Sói)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5621,
+    "name": "Ma Tâm (Totem Hoang Dã)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5616,
+    "name": "Ma Tâm (Châm Độc Đỏ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5617,
+    "name": "Ma Tâm (Lưới Mục Nát)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "140104": {
+  "name": "Mật Đạo 3",
+  "creatures": 5,
+  "item_kinds": 21,
+  "total_weight": 2534,
+  "items": [
+   {
+    "item_id": 5599,
+    "name": "Ma Tâm (Bánh Bao Thịt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5662,
+    "name": "Ma Tâm (Long Cốt Chiến Giáp)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5538,
+    "name": "Ma Tâm (Nhung Nham Thạch)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5537,
+    "name": "Ma Tâm (Chiến Trang Mật Văn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5410,
+    "name": "Ma Tâm (Đao Hư Linh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 1381,
+    "name": "Trực Giác Dã Thú",
+    "kind": "5",
+    "level": "0",
+    "weight": 11
+   },
+   {
+    "item_id": 1378,
+    "name": "Ngạnh Xác Hóa",
+    "kind": "5",
+    "level": "0",
+    "weight": 11
+   },
+   {
+    "item_id": 1380,
+    "name": "Tinh Thần Tập Trung",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1382,
+    "name": "Báo Chi Tấn Tiệp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1376,
+    "name": "Thú Tính Tỉnh Ngộ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1375,
+    "name": "Trí Tuệ Thiên Nhiên",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1374,
+    "name": "Thụ Bì Ngoại Sáo",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1379,
+    "name": "Vẻ Ngoài Yếu Ớt",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1377,
+    "name": "Cổ Long Chi Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1384,
+    "name": "Long Lân Chi Giáp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1383,
+    "name": "Vỏ Ngoài Phóng Điện",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1395,
+    "name": "Vỏ Ngoài Phóng Điện Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1391,
+    "name": "Vẻ Ngoài Yếu Ớt Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1386,
+    "name": "Thụ Bì Ngoại Sáo Trung Cấp",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2272,
+    "name": "Rương Tiền (1 triệu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 6232,
+    "name": "Kỷ Niệm Chương Pháp Thuật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "43": {
+  "name": "Đoạn Cốc",
+  "creatures": 5,
+  "item_kinds": 15,
+  "total_weight": 35900,
+  "items": [
+   {
+    "item_id": 2104,
+    "name": "Hàn Băng",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 2101,
+    "name": "Tinh Thể Cấp Nhiệt",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 2102,
+    "name": "Nước Bọt Tinh Linh",
+    "kind": "5",
+    "level": "0",
+    "weight": 3000
+   },
+   {
+    "item_id": 5638,
+    "name": "Ma Tâm (Pháp Trượng Thủy Tinh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5426,
+    "name": "Ma Tâm (Kiếm Thủy Tinh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5563,
+    "name": "Ma Tâm (Hợp Kim Carbon)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5427,
+    "name": "Ma Tâm (Chiến Cung Thán Khiên)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5639,
+    "name": "Ma Tâm (Tinh Cầu Huyền Diệu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "56": {
+  "name": "Mị Hoặc Lâm",
+  "creatures": 5,
+  "item_kinds": 17,
+  "total_weight": 37022,
+  "items": [
+   {
+    "item_id": 2527,
+    "name": "Chìa Khóa",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 541,
+    "name": "Mật Ong",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 2525,
+    "name": "Da Gấu",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 2524,
+    "name": "Móng Rồng",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1122
+   },
+   {
+    "item_id": 5647,
+    "name": "Ma Tâm (Sơn Tâm Bảo Thạch)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5497,
+    "name": "Ma Tâm (Lọ Đường)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5428,
+    "name": "Ma Tâm (Cưa Đốn Củi Bạc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5648,
+    "name": "Ma Tâm (Cột Gỗ Thông Linh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5672,
+    "name": "Ma Tâm (Ma Hạch Bạo Nộ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "55": {
+  "name": "Điêu Linh Thôn",
+  "creatures": 5,
+  "item_kinds": 13,
+  "total_weight": 10022,
+  "items": [
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 1122
+   },
+   {
+    "item_id": 5643,
+    "name": "Ma Tâm (Chiến Phủ Khát Máu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5644,
+    "name": "Ma Tâm (Đao Chỉ Huy Khát Máu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5642,
+    "name": "Ma Tâm (Chiến Cung Khát Máu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5645,
+    "name": "Ma Tâm (Thập Tự Giá Khát Máu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5646,
+    "name": "Ma Tâm (Chủy Thủ Khát Máu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "516": {
+  "name": "Tầng 1 Không Gian Đa Chiều",
+  "creatures": 4,
+  "item_kinds": 6,
+  "total_weight": 2200,
+  "items": [
+   {
+    "item_id": 5461,
+    "name": "Ma Tâm (Đuôi Độc Chí Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5576,
+    "name": "Ma Tâm (Kim Sa)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5655,
+    "name": "Ma Tâm (Chỉ Giáp Hóa Thạch)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5397,
+    "name": "Ma Tâm (Mị Hoặc Khí Thể)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 2809,
+    "name": "Linh Giáp Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 2334,
+    "name": "Tinh Túy Linh Giáp",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   }
+  ]
+ },
+ "61": {
+  "name": "Tử Tức Đảo",
+  "creatures": 5,
+  "item_kinds": 17,
+  "total_weight": 34234,
+  "items": [
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 10000
+   },
+   {
+    "item_id": 3287,
+    "name": "Mảnh Vỡ Lôi Điện",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 3799,
+    "name": "Linh Mai",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 683,
+    "name": "Ngũ Sắc Thần Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 25,
+    "name": "Vải Thô",
+    "kind": "6",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5555,
+    "name": "Ma Tâm (Chiến Chùy Tử Điện)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5551,
+    "name": "Ma Tâm (Đoạn Không Chiến Nhẫn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5623,
+    "name": "Ma Tâm (Giác Hút Tử Thần)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5416,
+    "name": "Ma Tâm (Quả Cầu Hắc Ám)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5484,
+    "name": "Ma Tâm (Mũ Sắt Hercules)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 18,
+    "name": "Gỗ",
+    "kind": "6",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 100
+   },
+   {
+    "item_id": 23,
+    "name": "Pha Lê",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 21,
+    "name": "Gỗ Tốt",
+    "kind": "6",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 1330,
+    "name": "Đông Huyền Lệnh Kỳ (Trắng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 10
+   },
+   {
+    "item_id": 27,
+    "name": "Lông Thú",
+    "kind": "6",
+    "level": "0",
+    "weight": 4
+   }
+  ]
+ },
+ "517": {
+  "name": "Tầng 1 Liệt Diễm Thâm Uyên",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 13500,
+  "items": [
+   {
+    "item_id": 2825,
+    "name": "Tinh Lạp Ma Hóa",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 5612,
+    "name": "Ma Tâm (Dấu Ấn Xích Hồng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5610,
+    "name": "Ma Tâm (Gai Móc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5611,
+    "name": "Ma Tâm (Đọa Lạc Chỉ Hoàn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "518": {
+  "name": "Tầng 2 Liệt Diễm Thâm Uyên",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 13500,
+  "items": [
+   {
+    "item_id": 2825,
+    "name": "Tinh Lạp Ma Hóa",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 5612,
+    "name": "Ma Tâm (Dấu Ấn Xích Hồng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5610,
+    "name": "Ma Tâm (Gai Móc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5611,
+    "name": "Ma Tâm (Đọa Lạc Chỉ Hoàn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "519": {
+  "name": "Tầng 3 Liệt Diễm Thâm Uyên",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 13500,
+  "items": [
+   {
+    "item_id": 2825,
+    "name": "Tinh Lạp Ma Hóa",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 5612,
+    "name": "Ma Tâm (Dấu Ấn Xích Hồng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5610,
+    "name": "Ma Tâm (Gai Móc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5611,
+    "name": "Ma Tâm (Đọa Lạc Chỉ Hoàn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "520": {
+  "name": "Tầng 4 Liệt Diễm Thâm Uyên",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 13500,
+  "items": [
+   {
+    "item_id": 2825,
+    "name": "Tinh Lạp Ma Hóa",
+    "kind": "5",
+    "level": "0",
+    "weight": 12000
+   },
+   {
+    "item_id": 5612,
+    "name": "Ma Tâm (Dấu Ấn Xích Hồng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5610,
+    "name": "Ma Tâm (Gai Móc)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5611,
+    "name": "Ma Tâm (Đọa Lạc Chỉ Hoàn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "67": {
+  "name": "Vĩnh Dạ Cảng",
+  "creatures": 5,
+  "item_kinds": 13,
+  "total_weight": 13388,
+  "items": [
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 4488
+   },
+   {
+    "item_id": 5421,
+    "name": "Ma Tâm (Bí Ngân Thủ Câu)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5531,
+    "name": "Ma Tâm (Bùn Chí Tử)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5486,
+    "name": "Ma Tâm (Sóng Âm Kỳ Dị)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5418,
+    "name": "Ma Tâm (Tam Xoa Kích)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5625,
+    "name": "Ma Tâm (Tất Hắc Phù Văn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "70": {
+  "name": "Mã Thạch Tuyết",
+  "creatures": 5,
+  "item_kinds": 13,
+  "total_weight": 13388,
+  "items": [
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 4488
+   },
+   {
+    "item_id": 5558,
+    "name": "Ma Tâm (Dầu Bôi Trơn Đóng Băng)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5630,
+    "name": "Ma Tâm (Tâm Hàn Sương)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5488,
+    "name": "Ma Tâm (Hoa Hồng Băng Giá)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5419,
+    "name": "Ma Tâm (Áo Khoác Giữ Ấm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5557,
+    "name": "Ma Tâm (Dầu Bôi Trơn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "2003": {
+  "name": "Tầng 3 Mê Huyễn Động",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 8500,
+  "items": [
+   {
+    "item_id": 3019,
+    "name": "Tiểu Quỷ Mê Huyễn",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 5578,
+    "name": "Ma Tâm (Thỏi Vàng Tinh Xảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5579,
+    "name": "Ma Tâm (Bào Tử Mê Ảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5577,
+    "name": "Ma Tâm (Vỏ Thần Khí)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "2004": {
+  "name": "Tầng 4 Mê Huyễn Động",
+  "creatures": 3,
+  "item_kinds": 4,
+  "total_weight": 8500,
+  "items": [
+   {
+    "item_id": 3019,
+    "name": "Tiểu Quỷ Mê Huyễn",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 5578,
+    "name": "Ma Tâm (Thỏi Vàng Tinh Xảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5579,
+    "name": "Ma Tâm (Bào Tử Mê Ảo)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5577,
+    "name": "Ma Tâm (Vỏ Thần Khí)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   }
+  ]
+ },
+ "37": {
+  "name": "Cổ Thành",
+  "creatures": 5,
+  "item_kinds": 15,
+  "total_weight": 30388,
+  "items": [
+   {
+    "item_id": 3285,
+    "name": "Mảnh Vỡ Khiên Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 3289,
+    "name": "Tinh Thể Chiến Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 4488
+   },
+   {
+    "item_id": 5652,
+    "name": "Ma Tâm (Chỉ Giáp Băng Giá)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5650,
+    "name": "Ma Tâm (Ngôi Sao Lục Giác)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5674,
+    "name": "Ma Tâm (Ấn Chương Nham Thạch)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5651,
+    "name": "Ma Tâm (Thân Xà Chỉ Hoàn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5649,
+    "name": "Ma Tâm (Khoáng Thạch Tử Tức)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "44": {
+  "name": "Đăng Vân Địa",
+  "creatures": 5,
+  "item_kinds": 17,
+  "total_weight": 50388,
+  "items": [
+   {
+    "item_id": 3282,
+    "name": "Răng Nhện Độc Đỏ",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 3283,
+    "name": "Năng Nguyên Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 3295,
+    "name": "Năng Lượng Tinh Thể",
+    "kind": "5",
+    "level": "0",
+    "weight": 10000
+   },
+   {
+    "item_id": 3288,
+    "name": "Pha Lê Khống Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 4488
+   },
+   {
+    "item_id": 5571,
+    "name": "Ma Tâm (Chiến Trang Vô Địch)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5566,
+    "name": "Ma Tâm (Mắt Kép Máy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5567,
+    "name": "Ma Tâm (Hợp Kim Dung Nham)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5568,
+    "name": "Ma Tâm (Gậy Đoạt Hồn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5569,
+    "name": "Ma Tâm (Bức Họa Gác Chuông)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   }
+  ]
+ },
+ "525": {
+  "name": "Thành Phố Chìm",
+  "creatures": 5,
+  "item_kinds": 10,
+  "total_weight": 15150,
+  "items": [
+   {
+    "item_id": 3789,
+    "name": "Hải Xà Linh Quân",
+    "kind": "5",
+    "level": "0",
+    "weight": 3789
+   },
+   {
+    "item_id": 3788,
+    "name": "Kỳ Chi Cốt Cách",
+    "kind": "5",
+    "level": "0",
+    "weight": 3788
+   },
+   {
+    "item_id": 3787,
+    "name": "Nhẫn Vĩ Chi Diệp",
+    "kind": "5",
+    "level": "0",
+    "weight": 3787
+   },
+   {
+    "item_id": 3786,
+    "name": "Tinh Hóa Giáp Xác",
+    "kind": "5",
+    "level": "0",
+    "weight": 3786
+   },
+   {
+    "item_id": 5495,
+    "name": "Ma Tâm (Hải Tiếu Chỉ Hoàn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5493,
+    "name": "Ma Tâm (Sóng Thần)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5634,
+    "name": "Ma Tâm (Bào Mạch Nước Ngầm)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5533,
+    "name": "Ma Tâm (Dải Lụa Sắc Nhọn)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 5490,
+    "name": "Ma Tâm (Giáp Xác Linh Hoạt)",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "71": {
+  "name": "Thiên Đường Thần Thánh",
+  "creatures": 5,
+  "item_kinds": 25,
+  "total_weight": 80050,
+  "items": [
+   {
+    "item_id": 3779,
+    "name": "Thạch Hóa Độc Nha",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 3770,
+    "name": "Mảnh Võ Dị Thường",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 3778,
+    "name": "Sất Trá Chi Giác",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 3771,
+    "name": "Tấm Da Nóng Cực Độ",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 3777,
+    "name": "Sương Mù Ảo Sắc",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 3769,
+    "name": "Lưu Huỳnh Lấp Lánh",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 3776,
+    "name": "Cánh Truy Phong",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 3768,
+    "name": "Kỳ Đặc Ma Nhấp Giáp",
+    "kind": "5",
+    "level": "0",
+    "weight": 7000
+   },
+   {
+    "item_id": 718,
+    "name": "Ma Huyễn Bảo Rương",
+    "kind": "5",
+    "level": "0",
+    "weight": 5000
+   },
+   {
+    "item_id": 3784,
+    "name": "Thối Rửa Kịch Độc",
+    "kind": "5",
+    "level": "0",
+    "weight": 3789
+   },
+   {
+    "item_id": 3783,
+    "name": "Tua Rua Thất Sắc",
+    "kind": "5",
+    "level": "0",
+    "weight": 3788
+   },
+   {
+    "item_id": 3782,
+    "name": "Tinh Hoa Huyền Kỳ",
+    "kind": "5",
+    "level": "0",
+    "weight": 3787
+   },
+   {
+    "item_id": 3781,
+    "name": "Phá Phong Kết Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 3786
+   },
+   {
+    "item_id": 5496,
+    "name": "Ma Tâm (Thuấn Tư Cực Quang)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5635,
+    "name": "Ma Tâm (Răng Độc Hóa Đá)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5492,
+    "name": "Ma Tâm (Dật Thái Lưu Quang)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5491,
+    "name": "Ma Tâm (Phấn Độc Vong Linh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5489,
+    "name": "Ma Tâm (Mắt Kép Thủy Tinh)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 9,
+    "name": "Toái Liệt Mệnh Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 150
+   },
+   {
+    "item_id": 10,
+    "name": "Toái Liệt Trí Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 13,
+    "name": "Toái Liệt Xảo Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 12,
+    "name": "Toái Liệt Thần Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 11,
+    "name": "Toái Liệt Lực Thạch",
+    "kind": "5",
+    "level": "1",
+    "weight": 150
+   },
+   {
+    "item_id": 1360,
+    "name": "Kim Cương Cổ",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ },
+ "577": {
+  "name": "Tầng 2 Không Gian Đa Chiều",
+  "creatures": 5,
+  "item_kinds": 36,
+  "total_weight": 3650,
+  "items": [
+   {
+    "item_id": 5683,
+    "name": "Ma Tâm (Đinh Ốc Kỳ Quái)",
+    "kind": "5",
+    "level": "0",
+    "weight": 1000
+   },
+   {
+    "item_id": 5680,
+    "name": "Ma Tâm (Hải Dương Quang Huy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5682,
+    "name": "Ma Tâm (Tinh Thần Quang Huy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5679,
+    "name": "Ma Tâm (Thánh Dương Quang Huy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 5681,
+    "name": "Ma Tâm (Vạn Vật Quang Huy)",
+    "kind": "5",
+    "level": "0",
+    "weight": 500
+   },
+   {
+    "item_id": 298,
+    "name": "Sách Tăng 1.5 Lần EXP (1 Giờ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 5,
+    "name": "Thăng Tinh Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 16,
+    "name": "Kim Cương",
+    "kind": "6",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 1140,
+    "name": "Sách Tăng 3 Lần EXP (1 Giờ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 1857,
+    "name": "Sách Gặp Địch Tại Chỗ  (1 Giờ)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 724,
+    "name": "Tiên Hoa",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 327,
+    "name": "Sách Không Gặp Địch",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 328,
+    "name": "Sách Gặp Địch Điên Cuồng (15 phút)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 273,
+    "name": "Chìa Khóa May Mắn",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 783,
+    "name": "Trứng Gà",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 719,
+    "name": "Loa",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 1526,
+    "name": "Quy Nguyên Đơn (Thần Thú)",
+    "kind": "5",
+    "level": "0",
+    "weight": 50
+   },
+   {
+    "item_id": 275,
+    "name": "Tẩy Tủy Đan Sức Mạnh",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 276,
+    "name": "Tẩy Tủy Đan Nhanh Nhẹn",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 277,
+    "name": "Tẩy Tủy Đan Thể Chất",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 278,
+    "name": "Tẩy Tủy Đan Trí Lực",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 279,
+    "name": "Tẩy Tủy Đan Tinh Thần",
+    "kind": "5",
+    "level": "0",
+    "weight": 8
+   },
+   {
+    "item_id": 3628,
+    "name": "Linh Phiến Bạo Kích Phù",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2906,
+    "name": "Lông Vũ Thăng Tinh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2843,
+    "name": "Mảnh Ghép Cánh",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 3740,
+    "name": "Đá Tẩy Luyện",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 3228,
+    "name": "Tinh Hồn Thạch",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 3805,
+    "name": "Dược Thủy Tiến Hóa Thú Cưỡi",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 2002,
+    "name": "Long Diên Hương",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 4724,
+    "name": "Mảnh Vụn Tinh Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 4838,
+    "name": "Túi Quà Năng Lượng Tự Nhiên",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 4839,
+    "name": "Túi Quà Kinh Nghiệm Mệnh Hồn",
+    "kind": "5",
+    "level": "0",
+    "weight": 1
+   },
+   {
+    "item_id": 1879,
+    "name": "Đầu Quái Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 1880,
+    "name": "Tay Chân Quái Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 1881,
+    "name": "Nguồn Năng Lượng",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   },
+   {
+    "item_id": 1882,
+    "name": "Thân Quái Vật",
+    "kind": "5",
+    "level": "0",
+    "weight": 0
+   }
+  ]
+ }
+}

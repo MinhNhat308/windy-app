@@ -260,6 +260,145 @@ class _ThaiRunner:
 
 _thai = _ThaiRunner()
 
+
+class _VoHanRunner:
+    """Auto Vo Han worker: pin the client's auto-turn counter so it never runs
+    out. One trainer per running client, with a rolling log."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._trainer = None
+        self._lines: list[str] = []
+        self._status = "idle"       # idle | running | error
+        self._addr = None
+        self._value = None
+        self._rewrites = 0
+        self._error = ""
+
+    def log(self, msg: str) -> None:
+        text = str(msg).rstrip()
+        if not text:
+            return
+        with self._lock:
+            self._lines.append(text)
+            if len(self._lines) > 400:
+                del self._lines[:-400]
+
+    def snapshot(self) -> dict[str, Any]:
+        tr = self._trainer
+        with self._lock:
+            return {
+                "status": self._status,
+                "running": self._status == "running",
+                "addr": (f"0x{self._addr:08X}" if self._addr else None),
+                "value": self._value,
+                "rewrites": (tr.rewrites if tr is not None else self._rewrites),
+                "error": self._error,
+                "log": list(self._lines[-120:]),
+            }
+
+    def start(self, pid: int, hwnd: int, value: int = 150,
+              point: tuple[int, int] = (1028, 606)) -> None:
+        with self._lock:
+            if self._status == "running":
+                raise RuntimeError("Auto Vô Hạn đang chạy")
+            self._lines = []
+            self._status = "running"
+            self._addr = None
+            self._value = None
+            self._rewrites = 0
+            self._error = ""
+
+        import auto_vo_han as vh
+
+        trainer = vh.VoHanTrainer(on_log=self.log)
+        try:
+            trainer.attach(pid, hwnd, point)
+            addr = trainer.find(value=value)
+            if addr is None:
+                raise RuntimeError("Không tìm được bộ đếm — bật Auto trong game trước, "
+                                   "hoặc nhập đúng số lượt đang hiện")
+            trainer.start_freeze()
+        except Exception as e:                       # noqa: BLE001
+            try:
+                trainer.detach()
+            except Exception:
+                pass
+            with self._lock:
+                self._error = str(e)
+                self._status = "error"
+            self.log(f"ERROR: {e}")
+            raise
+
+        with self._lock:
+            self._trainer = trainer
+            self._addr = addr
+            self._value = trainer.freeze_value
+        self.log(f"giữ {trainer.freeze_value} lượt tại 0x{addr:08X}")
+
+    def stop(self) -> None:
+        with self._lock:
+            tr = self._trainer
+            if self._status != "running" or tr is None:
+                return
+            self._rewrites = tr.rewrites
+            self._trainer = None
+            self._status = "idle"
+        try:
+            tr.detach()
+        except Exception:
+            pass
+        self.log("đã dừng")
+
+
+_vo_han = _VoHanRunner()
+
+
+class _FarmRunner:
+    """Auto-farm worker: rotate maps, roam to trigger encounters, hold turns."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._farm = None
+        self._lines: list[str] = []
+
+    def log(self, msg: str) -> None:
+        text = str(msg).rstrip()
+        if not text:
+            return
+        with self._lock:
+            self._lines.append(text)
+            if len(self._lines) > 300:
+                del self._lines[:-300]
+
+    def snapshot(self) -> dict[str, Any]:
+        farm = self._farm
+        base = farm.snapshot() if farm is not None else {"running": False}
+        with self._lock:
+            base["log"] = list(self._lines[-80:])
+        return base
+
+    def start(self, title: str, maps=None, duration_min: float = 0.0,
+              forever: bool = False) -> None:
+        with self._lock:
+            if self._farm is not None and self._farm.snapshot().get("running"):
+                raise RuntimeError("Auto Farm đang chạy")
+            self._lines = []
+        import auto_farm
+        farm = auto_farm.AutoFarm(title, maps=maps, duration_min=duration_min,
+                                  forever=forever, on_log=self.log)
+        self._farm = farm
+        farm.start()
+
+    def stop(self) -> None:
+        farm = self._farm
+        if farm is not None:
+            farm.stop()
+        self._farm = None
+
+
+_farm = _FarmRunner()
+
 COL_TITLE, COL_LINK, COL_GROUP = 0, 1, 2
 
 
@@ -286,6 +425,36 @@ class TeleNpcReq(BaseModel):
 
 class ToolLaunchReq(BaseModel):
     tool: str
+
+
+class VoHanStartReq(BaseModel):
+    title: str = "windy"
+    value: int = 150
+
+
+class VoHanTeleportReq(BaseModel):
+    title: str = "windy"
+    x: float
+    y: float
+
+
+class VoHanFlyReq(BaseModel):
+    title: str = "windy"
+    fly: bool = True
+
+
+class FarmStartReq(BaseModel):
+    title: str = "windy"
+    maps: list[str] | None = None
+    duration_min: float = 0.0
+    forever: bool = False
+
+
+class UpdateApplyReq(BaseModel):
+    package_url: str
+    version: str = ""
+    entry_folder: str = "Windy - VPT App"
+    entry_exe: str = "Windy - VPT App.exe"
 
 
 class CuaStartReq(BaseModel):
@@ -375,6 +544,33 @@ def _find_tool(exe_name: str, py_name: str, bat_name: str, folder: str = "") -> 
 @app.get("/api/health")
 def health():
     return {"ok": True, "service": "windy-vpt"}
+
+
+@app.get("/api/update/check")
+def update_check():
+    import updater
+    return updater.check()
+
+
+@app.post("/api/update/apply")
+def update_apply(body: UpdateApplyReq):
+    import updater
+    try:
+        res = updater.apply(body.package_url, body.version,
+                            body.entry_folder, body.entry_exe)
+    except Exception as e:                              # noqa: BLE001
+        raise HTTPException(500, str(e)) from e
+    if res.get("ok") and res.get("restart"):
+        # Give the response time to reach the UI, then close so the .bat can
+        # replace the files.
+        import threading
+        import os
+
+        def _quit():
+            time.sleep(1.5)
+            os._exit(0)
+        threading.Thread(target=_quit, daemon=True).start()
+    return res
 
 
 @app.get("/api/windows")
@@ -674,6 +870,181 @@ def thai_start(body: CuaStartReq):
 def thai_stop():
     _thai.stop()
     return {"ok": True, "detail": "Đã gửi lệnh dừng"}
+
+
+@app.get("/api/vohan/status")
+def vohan_status():
+    return _vo_han.snapshot()
+
+
+@app.post("/api/vohan/start")
+def vohan_start(body: VoHanStartReq):
+    # Resolve to the game Flash window, not the app's own "Windy - VPT" webview
+    # window whose title also contains "windy".
+    import auto_vo_han as vh
+    hwnd, pid = vh.find_flash_window(body.title)
+    if not hwnd:
+        hwnd, pid = vh.find_flash_window(None)
+    if not hwnd:
+        raise HTTPException(404, "Không thấy cửa sổ game Flash nào đang mở")
+    try:
+        _vo_han.start(int(pid), int(hwnd), value=int(body.value))
+        return {"ok": True, "detail": f"Auto Vô Hạn đang giữ {body.value} lượt"}
+    except RuntimeError as e:
+        raise HTTPException(409, str(e)) from e
+    except Exception as e:                          # noqa: BLE001
+        raise HTTPException(500, str(e)) from e
+
+
+@app.post("/api/vohan/stop")
+def vohan_stop():
+    _vo_han.stop()
+    return {"ok": True, "detail": "Đã dừng Auto Vô Hạn"}
+
+
+@app.get("/api/farm/status")
+def farm_status():
+    return _farm.snapshot()
+
+
+@app.post("/api/farm/start")
+def farm_start(body: FarmStartReq):
+    try:
+        _farm.start(body.title, maps=body.maps, duration_min=body.duration_min,
+                    forever=body.forever)
+        return {"ok": True, "detail": "Auto Farm đã chạy"}
+    except RuntimeError as e:
+        raise HTTPException(409, str(e)) from e
+    except Exception as e:                          # noqa: BLE001
+        raise HTTPException(500, str(e)) from e
+
+
+@app.get("/api/farm/maps")
+def farm_maps():
+    """Farmable maps from game data (battle_rate>0, not safe). Provides flyable
+    and the real monster rate so the UI can group sky maps vs walk maps."""
+    import auto_farm as af
+    maps = []
+    for name in af.farmable_maps():
+        row = af._MAP_TABLE.get(name) or af._MAP_TABLE_FOLD.get(af._fold(name)) or {}
+        mid = af.cli_map_id(name)
+        sp = af._MAP_SPAWNS.get(mid, {})
+        maps.append({
+            "name": name,
+            "id": mid,
+            "fly": row.get("flyable", 0) == 1 and name in af.FLY_FARM_MAPS,
+            "flyable": row.get("flyable", 0) == 1,
+            "rate": row.get("battle_rate", 0),
+            "min": row.get("min", 0),
+            "max": row.get("max", 0),
+            "mon_avg_lv": sp.get("avg_lv"),
+            "mon_min_lv": sp.get("min_lv"),
+            "mon_max_lv": sp.get("max_lv"),
+            "spawns": sp.get("spawns"),
+        })
+    return {"maps": maps, "fly_maps": sorted(af.FLY_FARM_MAPS)}
+
+
+@app.get("/api/farm/suggest")
+def farm_suggest(title: str = "", level: int = 0):
+    """Maps whose monster level fits the character. Level is read from the live
+    client when title is given, else passed directly."""
+    import vpt_toolkit
+    import auto_farm as af
+    lv = level
+    if title:
+        try:
+            info = vpt_toolkit.client_info(title)
+            lv = int(info.get("level") or 0)
+        except Exception:
+            pass
+    if lv <= 0:
+        return {"level": lv, "maps": []}
+    return {"level": lv, "maps": af.suggest_maps(lv, limit=8)}
+
+
+@app.get("/api/farm/loot")
+def farm_loot(item: str = "", title: str = "", limit: int = 12):
+    """Rank maps by resource yield. `item` filters by item name (accent-insensitive);
+    empty ranks by total item variety. Character level (from title) deprioritises
+    maps whose monsters are far too strong."""
+    import vpt_toolkit
+    import auto_farm as af
+    lv = 0
+    if title:
+        try:
+            lv = int(vpt_toolkit.client_info(title).get("level") or 0)
+        except Exception:
+            pass
+    return {"item": item, "level": lv, "maps": af.suggest_by_loot(item, limit=limit, char_level=lv)}
+
+
+_FARM_MATAM = None
+
+
+@app.get("/api/farm/matam")
+def farm_matam(q: str = "", limit: int = 60):
+    """Which creature drops which Ma Tâm, and on which maps. Filters by creature
+    or map name (accent-insensitive)."""
+    global _FARM_MATAM
+    import json
+    import os
+    if _FARM_MATAM is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "resources", "matam_by_creature.json")
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                _FARM_MATAM = json.load(fh)
+        except (OSError, ValueError):
+            _FARM_MATAM = []
+
+    def fold(s: str) -> str:
+        import unicodedata
+        s = unicodedata.normalize("NFD", s or "")
+        s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+        return s.replace("đ", "d").replace("Đ", "D").lower()
+
+    qn = fold(q)
+    rows = []
+    for r in _FARM_MATAM:
+        if qn:
+            hay = [r["creature"]] + r.get("hearts", []) + r.get("maps", [])
+            if not any(qn in fold(x) for x in hay):
+                continue
+        rows.append(r)
+        if len(rows) >= limit:
+            break
+    return {"q": q, "total": len(_FARM_MATAM), "rows": rows}
+
+
+@app.post("/api/farm/stop")
+def farm_stop():
+    _farm.stop()
+    return {"ok": True, "detail": "Đã dừng Auto Farm"}
+
+
+@app.get("/api/client/info")
+def client_info_route(title: str = ""):
+    import vpt_toolkit
+    return vpt_toolkit.client_info(title)
+
+
+@app.post("/api/client/teleport")
+def client_teleport_route(body: VoHanTeleportReq):
+    import vpt_toolkit
+    return vpt_toolkit.teleport(body.title, body.x, body.y)
+
+
+@app.post("/api/client/fly")
+def client_fly_route(body: VoHanFlyReq):
+    import vpt_toolkit
+    return vpt_toolkit.set_flying(body.title, body.fly)
+
+
+@app.post("/api/client/bugfly")
+def client_bugfly_route(body: VoHanFlyReq):
+    import vpt_toolkit
+    return vpt_toolkit.set_bug_fly(body.title, body.fly)
 
 
 @app.post("/api/daily/run")

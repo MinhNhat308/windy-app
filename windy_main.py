@@ -105,7 +105,41 @@ def main() -> int:
         width=1280,
         height=820,
         min_size=(960, 640),
+        background_color="#0b110e",
     )
+
+    def _darken_titlebar() -> None:
+        """Paint the native title bar dark so it matches the app theme.
+
+        WebView2 keeps the OS light caption; setting DWMWA_USE_IMMERSIVE_DARK_MODE
+        (20 on Win10 2004+, 19 on older builds) is the only way to match it."""
+        import time
+        import win32gui
+        import ctypes
+
+        def _find(hwnd, _):
+            if win32gui.GetWindowText(hwnd) == "Windy - VPT":
+                _find.hwnd = hwnd
+            return True
+
+        for _ in range(40):
+            _find.hwnd = 0
+            win32gui.EnumWindows(_find, None)
+            if _find.hwnd:
+                break
+            time.sleep(0.1)
+        hwnd = _find.hwnd
+        if not hwnd:
+            return
+        value = ctypes.c_int(1)
+        for attr in (20, 19):
+            try:
+                ctypes.windll.dwmapi.DwmSetWindowAttribute(
+                    hwnd, attr, ctypes.byref(value), ctypes.sizeof(value))
+            except Exception:
+                pass
+
+    threading.Thread(target=_darken_titlebar, daemon=True).start()
     webview.start()
     return 0
 

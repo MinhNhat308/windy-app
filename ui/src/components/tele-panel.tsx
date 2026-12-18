@@ -97,7 +97,7 @@ export function TelePanel() {
   }
 
   return (
-    <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[1fr_380px]">
+    <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
       <section className="panel-shell flex min-h-0 flex-col overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 border-b border-border/40 p-4">
           <div className="min-w-0 flex-1">

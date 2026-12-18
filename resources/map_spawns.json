@@ -1,0 +1,749 @@
+{
+ "437": {
+  "name": "",
+  "spawns": 2,
+  "boss": 2,
+  "min_lv": 30,
+  "max_lv": 30,
+  "avg_lv": 30.0,
+  "exp": 0
+ },
+ "140105": {
+  "name": "Mật Đạo 2",
+  "spawns": 5,
+  "boss": 1,
+  "min_lv": 38,
+  "max_lv": 38,
+  "avg_lv": 38.0,
+  "exp": 0
+ },
+ "140106": {
+  "name": "Mật Đạo 1",
+  "spawns": 5,
+  "boss": 1,
+  "min_lv": 38,
+  "max_lv": 38,
+  "avg_lv": 38.0,
+  "exp": 0
+ },
+ "2001": {
+  "name": "Tầng 1 Mê Huyễn Động",
+  "spawns": 7,
+  "boss": 3,
+  "min_lv": 38,
+  "max_lv": 40,
+  "avg_lv": 38.3,
+  "exp": 22586
+ },
+ "7": {
+  "name": "Quân Cổ Đạo",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 81,
+  "max_lv": 85,
+  "avg_lv": 83.1,
+  "exp": 7268
+ },
+ "22": {
+  "name": "Tuyết Lâm",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 81,
+  "max_lv": 85,
+  "avg_lv": 83.1,
+  "exp": 7268
+ },
+ "18": {
+  "name": "Kỳ Thạch Địa",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 86,
+  "max_lv": 90,
+  "avg_lv": 88.1,
+  "exp": 7650
+ },
+ "19": {
+  "name": "Linh Lan",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 91,
+  "max_lv": 96,
+  "avg_lv": 93.1,
+  "exp": 8536
+ },
+ "21": {
+  "name": "Chỉ Phong Cốc",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 86,
+  "max_lv": 90,
+  "avg_lv": 88.1,
+  "exp": 8536
+ },
+ "2": {
+  "name": "Đông Xuất Vân",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 6,
+  "max_lv": 10,
+  "avg_lv": 8.5,
+  "exp": 850
+ },
+ "3": {
+  "name": "Vân Đài",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 3,
+  "max_lv": 5,
+  "avg_lv": 3.7,
+  "exp": 638
+ },
+ "4": {
+  "name": "Thiện Tĩnh Địa",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 11,
+  "max_lv": 15,
+  "avg_lv": 13.5,
+  "exp": 1138
+ },
+ "15": {
+  "name": "Lê Dương Bắc",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 16,
+  "max_lv": 20,
+  "avg_lv": 18.5,
+  "exp": 1366
+ },
+ "40": {
+  "name": "Thiên Lục Châu",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 16,
+  "max_lv": 22,
+  "avg_lv": 18.9,
+  "exp": 1366
+ },
+ "17": {
+  "name": "Lê Dương Đảo",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 21,
+  "max_lv": 30,
+  "avg_lv": 26.0,
+  "exp": 1913
+ },
+ "33": {
+  "name": "Lạp Tuyết Địa",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 21,
+  "max_lv": 26,
+  "avg_lv": 23.7,
+  "exp": 1673
+ },
+ "26": {
+  "name": "Quang Bình Nguyên",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 26,
+  "max_lv": 30,
+  "avg_lv": 28.5,
+  "exp": 1454
+ },
+ "41": {
+  "name": "Kỵ Bình Nguyên",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 31,
+  "max_lv": 35,
+  "avg_lv": 33.5,
+  "exp": 2231
+ },
+ "34": {
+  "name": "Anh Vũ Cảnh",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 36,
+  "max_lv": 40,
+  "avg_lv": 38.5,
+  "exp": 2479
+ },
+ "27": {
+  "name": "Trầm Thụy Lâm",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 41,
+  "max_lv": 45,
+  "avg_lv": 43.5,
+  "exp": 2805
+ },
+ "8": {
+  "name": "Tháp Khắc Nguyên",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 46,
+  "max_lv": 50,
+  "avg_lv": 48.5,
+  "exp": 3060
+ },
+ "5": {
+  "name": "Lê Dương Thôn",
+  "spawns": 26,
+  "boss": 1,
+  "min_lv": 51,
+  "max_lv": 55,
+  "avg_lv": 53.4,
+  "exp": 3729
+ },
+ "14": {
+  "name": "Hư Không Mạc",
+  "spawns": 26,
+  "boss": 1,
+  "min_lv": 56,
+  "max_lv": 60,
+  "avg_lv": 58.5,
+  "exp": 4016
+ },
+ "6": {
+  "name": "Lê Dương Nam",
+  "spawns": 26,
+  "boss": 1,
+  "min_lv": 61,
+  "max_lv": 65,
+  "avg_lv": 63.4,
+  "exp": 4781
+ },
+ "42": {
+  "name": "Cổ Đạo",
+  "spawns": 26,
+  "boss": 1,
+  "min_lv": 66,
+  "max_lv": 75,
+  "avg_lv": 69.5,
+  "exp": 5610
+ },
+ "16": {
+  "name": "Ngọc Phong Lâm",
+  "spawns": 26,
+  "boss": 1,
+  "min_lv": 71,
+  "max_lv": 75,
+  "avg_lv": 72.8,
+  "exp": 5961
+ },
+ "35": {
+  "name": "Băng Tuyết Nguyên",
+  "spawns": 26,
+  "boss": 1,
+  "min_lv": 71,
+  "max_lv": 75,
+  "avg_lv": 72.8,
+  "exp": 5961
+ },
+ "28": {
+  "name": "Vân Lộc Sơn",
+  "spawns": 27,
+  "boss": 2,
+  "min_lv": 76,
+  "max_lv": 85,
+  "avg_lv": 78.0,
+  "exp": 6311
+ },
+ "500": {
+  "name": "Tầng 1 Kho Báu Đại Mạc",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": 63,
+  "max_lv": 66,
+  "avg_lv": 64.5,
+  "exp": 1
+ },
+ "501": {
+  "name": "Tầng 2 Kho Báu Đại Mạc",
+  "spawns": 12,
+  "boss": 0,
+  "min_lv": 64,
+  "max_lv": 67,
+  "avg_lv": 65.5,
+  "exp": 1
+ },
+ "502": {
+  "name": "Tầng 3 Kho Báu Đại Mạc",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": 67,
+  "max_lv": 70,
+  "avg_lv": 68.5,
+  "exp": 1
+ },
+ "503": {
+  "name": "Tầng 4 Kho Báu Đại Mạc",
+  "spawns": 12,
+  "boss": 0,
+  "min_lv": 70,
+  "max_lv": 73,
+  "avg_lv": 71.5,
+  "exp": 1
+ },
+ "504": {
+  "name": "Tầng 5 Kho Báu Đại Mạc",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": 73,
+  "max_lv": 76,
+  "avg_lv": 74.5,
+  "exp": 1
+ },
+ "23": {
+  "name": "Phục Ma Cốc",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 96,
+  "max_lv": 102,
+  "avg_lv": 98.2,
+  "exp": 9996
+ },
+ "47": {
+  "name": "Không Gian Ma Chiến",
+  "spawns": 17,
+  "boss": 1,
+  "min_lv": 97,
+  "max_lv": 102,
+  "avg_lv": 98.7,
+  "exp": 10000
+ },
+ "29": {
+  "name": "Mê Quang Tự",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 101,
+  "max_lv": 106,
+  "avg_lv": 103.1,
+  "exp": 9996
+ },
+ "24": {
+  "name": "Hộ Chi Địa",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 106,
+  "max_lv": 111,
+  "avg_lv": 108.1,
+  "exp": 10026
+ },
+ "20": {
+  "name": "Thánh Ước Địa",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 116,
+  "max_lv": 120,
+  "avg_lv": 118.1,
+  "exp": 12000
+ },
+ "36": {
+  "name": "Thần Di Cảnh",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 111,
+  "max_lv": 115,
+  "avg_lv": 113.1,
+  "exp": 15000
+ },
+ "505": {
+  "name": "Tầng 1 Lục Tiên Cảnh",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": 83,
+  "max_lv": 86,
+  "avg_lv": 84.5,
+  "exp": 1
+ },
+ "506": {
+  "name": "Tầng 2 Lục Tiên Cảnh",
+  "spawns": 12,
+  "boss": 0,
+  "min_lv": 84,
+  "max_lv": 87,
+  "avg_lv": 85.5,
+  "exp": 1
+ },
+ "507": {
+  "name": "Tầng 3 Lục Tiên Cảnh",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": 87,
+  "max_lv": 90,
+  "avg_lv": 88.5,
+  "exp": 1
+ },
+ "508": {
+  "name": "Tầng 4 Lục Tiên Cảnh",
+  "spawns": 12,
+  "boss": 0,
+  "min_lv": 90,
+  "max_lv": 93,
+  "avg_lv": 91.5,
+  "exp": 1
+ },
+ "509": {
+  "name": "Tầng 5 Lục Tiên Cảnh",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": 93,
+  "max_lv": 96,
+  "avg_lv": 94.5,
+  "exp": 1
+ },
+ "620": {
+  "name": "",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": 45,
+  "max_lv": 45,
+  "avg_lv": 45.0,
+  "exp": 1
+ },
+ "48": {
+  "name": "Trấn Ma Tháp",
+  "spawns": 9,
+  "boss": 0,
+  "min_lv": 1,
+  "max_lv": 1,
+  "avg_lv": 1.0,
+  "exp": 1
+ },
+ "510": {
+  "name": "Tầng 1 Lang Huyệt Động",
+  "spawns": 5,
+  "boss": 0,
+  "min_lv": 100,
+  "max_lv": 100,
+  "avg_lv": 100.0,
+  "exp": 1
+ },
+ "511": {
+  "name": "Tầng 2 Lang Huyệt Động",
+  "spawns": 5,
+  "boss": 0,
+  "min_lv": 100,
+  "max_lv": 100,
+  "avg_lv": 100.0,
+  "exp": 1
+ },
+ "512": {
+  "name": "Tầng 3 Lang Huyệt Động",
+  "spawns": 6,
+  "boss": 0,
+  "min_lv": 100,
+  "max_lv": 100,
+  "avg_lv": 100.0,
+  "exp": 1
+ },
+ "513": {
+  "name": "Tầng 3 Lang Huyệt Động",
+  "spawns": 5,
+  "boss": 0,
+  "min_lv": 100,
+  "max_lv": 100,
+  "avg_lv": 100.0,
+  "exp": 1
+ },
+ "514": {
+  "name": "Tầng 4 Lang Huyệt Động",
+  "spawns": 5,
+  "boss": 0,
+  "min_lv": 100,
+  "max_lv": 100,
+  "avg_lv": 100.0,
+  "exp": 1
+ },
+ "100": {
+  "name": "",
+  "spawns": 2,
+  "boss": 2,
+  "min_lv": 100,
+  "max_lv": 100,
+  "avg_lv": 100.0,
+  "exp": 1
+ },
+ "140104": {
+  "name": "Mật Đạo 3",
+  "spawns": 5,
+  "boss": 1,
+  "min_lv": 80,
+  "max_lv": 80,
+  "avg_lv": 80.0,
+  "exp": 0
+ },
+ "43": {
+  "name": "Đoạn Cốc",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 122,
+  "max_lv": 130,
+  "avg_lv": 126.2,
+  "exp": 25000
+ },
+ "56": {
+  "name": "Mị Hoặc Lâm",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 136,
+  "max_lv": 140,
+  "avg_lv": 138.1,
+  "exp": 50000
+ },
+ "55": {
+  "name": "Điêu Linh Thôn",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 131,
+  "max_lv": 135,
+  "avg_lv": 133.1,
+  "exp": 35000
+ },
+ "516": {
+  "name": "Tầng 1 Không Gian Đa Chiều",
+  "spawns": 4,
+  "boss": 0,
+  "min_lv": 50,
+  "max_lv": 50,
+  "avg_lv": 50.0,
+  "exp": 0
+ },
+ "61": {
+  "name": "Tử Tức Đảo",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 101,
+  "max_lv": 112,
+  "avg_lv": 103.4,
+  "exp": 12000
+ },
+ "517": {
+  "name": "Tầng 1 Liệt Diễm Thâm Uyên",
+  "spawns": 3,
+  "boss": 0,
+  "min_lv": 92,
+  "max_lv": 94,
+  "avg_lv": 93.0,
+  "exp": 1
+ },
+ "518": {
+  "name": "Tầng 2 Liệt Diễm Thâm Uyên",
+  "spawns": 3,
+  "boss": 0,
+  "min_lv": 92,
+  "max_lv": 95,
+  "avg_lv": 94.0,
+  "exp": 1
+ },
+ "519": {
+  "name": "Tầng 3 Liệt Diễm Thâm Uyên",
+  "spawns": 3,
+  "boss": 0,
+  "min_lv": 93,
+  "max_lv": 94,
+  "avg_lv": 93.7,
+  "exp": 1
+ },
+ "520": {
+  "name": "Tầng 4 Liệt Diễm Thâm Uyên",
+  "spawns": 3,
+  "boss": 0,
+  "min_lv": 93,
+  "max_lv": 95,
+  "avg_lv": 94.0,
+  "exp": 1
+ },
+ "67": {
+  "name": "Vĩnh Dạ Cảng",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 106,
+  "max_lv": 117,
+  "avg_lv": 108.4,
+  "exp": 13000
+ },
+ "68": {
+  "name": "Phong Bạo Cốc",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 101,
+  "max_lv": 112,
+  "avg_lv": 103.4,
+  "exp": 12000
+ },
+ "69": {
+  "name": "Phụ Bản Quỷ Hút Máu",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 101,
+  "max_lv": 112,
+  "avg_lv": 103.4,
+  "exp": 12000
+ },
+ "70": {
+  "name": "Mã Thạch Tuyết",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 111,
+  "max_lv": 115,
+  "avg_lv": 113.1,
+  "exp": 12000
+ },
+ "2003": {
+  "name": "Tầng 3 Mê Huyễn Động",
+  "spawns": 3,
+  "boss": 0,
+  "min_lv": 51,
+  "max_lv": 51,
+  "avg_lv": 51.0,
+  "exp": 1
+ },
+ "2004": {
+  "name": "Tầng 4 Mê Huyễn Động",
+  "spawns": 3,
+  "boss": 0,
+  "min_lv": 55,
+  "max_lv": 55,
+  "avg_lv": 55.0,
+  "exp": 1
+ },
+ "37": {
+  "name": "Cổ Thành",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 141,
+  "max_lv": 146,
+  "avg_lv": 143.1,
+  "exp": 40000
+ },
+ "44": {
+  "name": "Đăng Vân Địa",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 146,
+  "max_lv": 151,
+  "avg_lv": 148.1,
+  "exp": 50000
+ },
+ "523": {
+  "name": "Tầng 3 Thế Giới Hải Dương",
+  "spawns": 1,
+  "boss": 0,
+  "min_lv": -1,
+  "max_lv": -1,
+  "avg_lv": -1.0,
+  "exp": 0
+ },
+ "524": {
+  "name": "Tầng 4 Thế Giới Hải Dương",
+  "spawns": 1,
+  "boss": 0,
+  "min_lv": -1,
+  "max_lv": -1,
+  "avg_lv": -1.0,
+  "exp": 0
+ },
+ "531": {
+  "name": "Tầng 5 Thế Giới Hải Dương",
+  "spawns": 1,
+  "boss": 0,
+  "min_lv": -1,
+  "max_lv": -1,
+  "avg_lv": -1.0,
+  "exp": 0
+ },
+ "525": {
+  "name": "Thành Phố Chìm",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 116,
+  "max_lv": 130,
+  "avg_lv": 118.6,
+  "exp": 35000
+ },
+ "71": {
+  "name": "Thiên Đường Thần Thánh",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 116,
+  "max_lv": 130,
+  "avg_lv": 118.6,
+  "exp": 35000
+ },
+ "2015": {
+  "name": "Chiến Trường Vĩnh Dạ",
+  "spawns": 2,
+  "boss": 0,
+  "min_lv": 0,
+  "max_lv": 0,
+  "avg_lv": 0.0,
+  "exp": 0
+ },
+ "577": {
+  "name": "Tầng 2 Không Gian Đa Chiều",
+  "spawns": 17,
+  "boss": 1,
+  "min_lv": 97,
+  "max_lv": 102,
+  "avg_lv": 98.7,
+  "exp": 10000
+ },
+ "88": {
+  "name": "Thiên Không Thành",
+  "spawns": 21,
+  "boss": 1,
+  "min_lv": 150,
+  "max_lv": 158,
+  "avg_lv": 152.0,
+  "exp": 100000
+ },
+ "604": {
+  "name": "Tầng 5 Sự kiện Kho Báu Đại Mạc",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": -1,
+  "max_lv": -1,
+  "avg_lv": -1.0,
+  "exp": 1
+ },
+ "603": {
+  "name": "Tầng 4 Sự kiện Kho Báu Đại Mạc",
+  "spawns": 12,
+  "boss": 0,
+  "min_lv": -1,
+  "max_lv": -1,
+  "avg_lv": -1.0,
+  "exp": 1
+ },
+ "602": {
+  "name": "Tầng 3 Sự kiện Kho Báu Đại Mạc",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": -1,
+  "max_lv": -1,
+  "avg_lv": -1.0,
+  "exp": 1
+ },
+ "601": {
+  "name": "Tầng 2 Sự kiện Kho Báu Đại Mạc",
+  "spawns": 12,
+  "boss": 0,
+  "min_lv": -1,
+  "max_lv": -1,
+  "avg_lv": -1.0,
+  "exp": 1
+ },
+ "600": {
+  "name": "Tầng 1 Sự kiện Kho Báu Đại Mạc",
+  "spawns": 8,
+  "boss": 0,
+  "min_lv": -1,
+  "max_lv": -1,
+  "avg_lv": -1.0,
+  "exp": 1
+ }
+}
