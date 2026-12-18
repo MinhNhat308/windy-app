@@ -1,11 +1,11 @@
 """In-app updater for the packaged app.
 
 One click: read update_config.json -> fetch the manifest -> compare versions ->
-download the release zip -> extract -> run a background .bat that copies the new
-files over the running folder and relaunches the exe after the app exits.
+download the release zip -> extract -> run a background .bat that replaces the
+files and relaunches the exe after the app exits.
 
-Mirrors the proven PyQt updater in mainFile.py, exposed as plain functions so the
-FastAPI layer can call them and the web UI can drive a single "Cập nhật" button.
+Progress is reported through a module-level state dict so the web UI can poll it
+and show a live progress bar.
 """
 from __future__ import annotations
 
@@ -15,16 +15,32 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import time
+import threading
 import urllib.request
 import zipfile
 
+# Live update state, polled by GET /api/update/progress.
+_state: dict = {
+    "phase": "idle",       # idle|checking|downloading|extracting|applying|done|error
+    "message": "",
+    "percent": 0,
+    "error": "",
+}
+_lock = threading.Lock()
+
+
+def _set(phase: str, message: str, percent: int = 0, error: str = "") -> None:
+    with _lock:
+        _state.update(phase=phase, message=message, percent=max(0, min(100, percent)), error=error)
+
+
+def progress() -> dict:
+    with _lock:
+        return dict(_state)
+
 
 def _root() -> str:
-    """Folder holding bundled data (app_version.json, update_config.json).
-
-    PyInstaller onedir puts these under _MEIPASS (_internal); the exe lives one
-    level up, so read from _MEIPASS to find them."""
+    """Folder holding bundled data (app_version.json, update_config.json)."""
     if getattr(sys, "frozen", False):
         meipass = getattr(sys, "_MEIPASS", "")
         if meipass and os.path.isdir(meipass):
@@ -34,7 +50,7 @@ def _root() -> str:
 
 
 def _exe_dir() -> str:
-    """Folder the exe runs from — the update .bat must replace files here."""
+    """Folder the exe runs from — the update replaces files here."""
     if getattr(sys, "frozen", False):
         return os.path.dirname(os.path.abspath(sys.executable))
     return os.path.dirname(os.path.abspath(__file__))
@@ -42,7 +58,6 @@ def _exe_dir() -> str:
 
 def _read_json(path: str, default: dict) -> dict:
     try:
-        # utf-8-sig tolerates a BOM written by editors/PowerShell.
         with open(path, "r", encoding="utf-8-sig") as fh:
             return json.load(fh)
     except (OSError, ValueError):
@@ -69,7 +84,6 @@ def manifest_url() -> str:
 
 
 def check() -> dict:
-    """Fetch the manifest and report whether a newer build exists."""
     url = manifest_url()
     if not url:
         return {"ok": False, "error": "Chưa cấu hình manifest_url (update_config.json)"}
@@ -94,58 +108,83 @@ def check() -> dict:
     }
 
 
-def apply(package_url: str, version: str, entry_folder: str, entry_exe: str) -> dict:
-    """Download + extract the release, then hand off to a .bat that replaces the
-    files and relaunches after this process exits. The caller then quits the app.
-    """
-    root = _root()          # data folder (_internal when frozen) — read-only
-    target = _exe_dir()     # folder the exe runs from — files get replaced here
+def _download(url: str, dest: str) -> None:
+    req = urllib.request.Request(url, headers={"User-Agent": "Windy-VPT-App-Updater/1.0"})
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        total = int(resp.headers.get("Content-Length") or 0)
+        done = 0
+        with open(dest, "wb") as out:
+            while True:
+                chunk = resp.read(1024 * 256)
+                if not chunk:
+                    break
+                out.write(chunk)
+                done += len(chunk)
+                if total:
+                    pct = 5 + int(done * 80 / total)   # 5..85 for download
+                    _set("downloading", f"Đang tải… {done // (1024*1024)}/{total // (1024*1024)} MB", pct)
+
+
+def _apply_worker(package_url: str, version: str, entry_folder: str, entry_exe: str) -> None:
+    target = _exe_dir()
     temp = tempfile.mkdtemp(prefix="windy_update_")
     zip_path = os.path.join(temp, "update.zip")
     extract_dir = os.path.join(temp, "extracted")
     try:
-        req = urllib.request.Request(package_url, headers={"User-Agent": "Windy-VPT-App-Updater/1.0"})
-        with urllib.request.urlopen(req, timeout=120) as resp, open(zip_path, "wb") as out:
-            shutil.copyfileobj(resp, out)
+        _set("downloading", "Bắt đầu tải bản mới…", 3)
+        _download(package_url, zip_path)
+
+        _set("extracting", "Đang giải nén…", 88)
         with zipfile.ZipFile(zip_path, "r") as zf:
             zf.extractall(extract_dir)
-    except Exception as e:                              # noqa: BLE001
-        return {"ok": False, "error": f"Tải/giải nén lỗi: {e}"}
 
-    source = os.path.join(extract_dir, entry_folder)
-    if not os.path.isdir(source):
-        source = extract_dir
+        # The zip has a top folder "Windy - VPT App". Its CONTENTS must be copied
+        # into the exe folder — NOT the folder itself (that nests it one level
+        # deep and the old exe keeps running).
+        source = os.path.join(extract_dir, entry_folder)
+        if not os.path.isdir(source):
+            source = extract_dir
 
-    # Source run: just stage the extracted files, don't clobber the live tree.
-    if not getattr(sys, "frozen", False):
-        preview = os.path.join(root, "_update_preview")
-        shutil.rmtree(preview, ignore_errors=True)
-        try:
+        if not getattr(sys, "frozen", False):
+            preview = os.path.join(target, "_update_preview")
+            shutil.rmtree(preview, ignore_errors=True)
             shutil.copytree(source, preview)
-        except Exception as e:                          # noqa: BLE001
-            return {"ok": False, "error": f"Không tạo được bản xem trước: {e}"}
-        return {"ok": True, "staged": preview, "restart": False,
-                "detail": "Chạy dạng source — đã giải nén vào _update_preview"}
+            _set("done", "Chạy dạng source — đã giải nén vào _update_preview", 100)
+            return
 
-    entry_exe_path = os.path.join(target, entry_exe)
-    relaunch = entry_exe_path if os.path.exists(entry_exe_path) else sys.executable
+        _set("applying", "Đang cài đặt, app sẽ tự khởi động lại…", 94)
+        bat = os.path.join(temp, "apply_update.bat")
+        relaunch = os.path.join(target, entry_exe)
+        if not os.path.exists(relaunch):
+            relaunch = sys.executable
+        with open(bat, "w", encoding="utf-8") as fh:
+            fh.write("@echo off\n")
+            fh.write("setlocal\n")
+            # wait until this process exits (loop up to 30s) so files unlock
+            fh.write(f"set \"PID={os.getpid()}\"\n")
+            fh.write(":wait\n")
+            fh.write("tasklist /FI \"PID eq %PID%\" 2>nul | find \"%PID%\" >nul\n")
+            fh.write("if not errorlevel 1 (timeout /t 1 /nobreak >nul & goto wait)\n")
+            # copy CONTENTS of the new build into the exe folder
+            fh.write(f'xcopy /e /i /y /q "{source}\\*" "{target}\\" >nul\n')
+            fh.write(f'start "" "{relaunch}"\n')
+            fh.write('del "%~f0"\n')
 
-    bat = os.path.join(temp, "apply_update.bat")
-    with open(bat, "w", encoding="utf-8") as fh:
-        fh.write("@echo off\n")
-        fh.write("setlocal\n")
-        # wait for this app to close so the files aren't locked
-        for _ in range(20):
-            fh.write("timeout /t 1 /nobreak >nul\n")
-        fh.write(f'xcopy /e /i /y /q "{source}" "{target}\\"\n')
-        fh.write(f'start "" "{relaunch}"\n')
-        fh.write("del \"%~f0\"\n")
-
-    try:
         subprocess.Popen(["cmd", "/c", bat], cwd=target,
                          creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+        _set("done", f"Đã cài bản {version}. App sẽ tự mở lại bản mới.", 100)
     except Exception as e:                              # noqa: BLE001
-        return {"ok": False, "error": f"Không chạy được trình cập nhật: {e}"}
+        _set("error", "Cập nhật lỗi", 0, str(e))
 
-    return {"ok": True, "restart": True,
-            "detail": f"Đã tải bản {version}. App sẽ đóng và tự mở lại."}
+
+def apply(package_url: str, version: str, entry_folder: str, entry_exe: str) -> dict:
+    """Start the update on a background thread; poll progress() for status.
+    When phase reaches 'done' with restart, the caller should quit the app."""
+    _set("downloading", "Bắt đầu…", 1)
+    th = threading.Thread(
+        target=_apply_worker,
+        args=(package_url, version, entry_folder, entry_exe),
+        daemon=True,
+    )
+    th.start()
+    return {"ok": True, "started": True, "detail": f"Đang cập nhật lên {version}…"}

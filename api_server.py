@@ -569,17 +569,49 @@ def update_apply(body: UpdateApplyReq):
                             body.entry_folder, body.entry_exe)
     except Exception as e:                              # noqa: BLE001
         raise HTTPException(500, str(e)) from e
-    if res.get("ok") and res.get("restart"):
-        # Give the response time to reach the UI, then close so the .bat can
-        # replace the files.
-        import threading
-        import os
-
-        def _quit():
-            time.sleep(1.5)
-            os._exit(0)
-        threading.Thread(target=_quit, daemon=True).start()
     return res
+
+
+@app.get("/api/update/progress")
+def update_progress():
+    import updater
+    p = updater.progress()
+    # Once the .bat is about to take over (done), let the UI tell the app to quit.
+    return p
+
+
+@app.post("/api/update/quit")
+def update_quit():
+    """Quit the app so the background .bat can replace files and relaunch.
+
+    Destroy the pywebview window from the main thread, then hard-exit as a
+    backstop so the process always dies and the .bat can swap the files."""
+    import threading
+    import os
+    import ctypes
+
+    def _quit():
+        import time
+        time.sleep(0.3)
+        try:
+            import webview
+            for w in list(getattr(webview, "windows", [])):
+                try:
+                    w.destroy()
+                except Exception:
+                    pass
+        except Exception:
+            pass
+        # Terminate this process hard so file locks release for the .bat.
+        try:
+            kernel32 = ctypes.windll.kernel32
+            kernel32.TerminateProcess(kernel32.GetCurrentProcess(), 0)
+        except Exception:
+            pass
+        os._exit(0)
+
+    threading.Thread(target=_quit, daemon=True).start()
+    return {"ok": True}
 
 
 @app.get("/api/windows")

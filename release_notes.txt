@@ -1,2 +1,4 @@
-Windy - VPT App v1.2.3
-- Sua loi Auto quet khong thay cua so game: liet ke theo class ShockwaveFlash, khong phu thuoc title
+Windy - VPT App v1.2.4
+- Cap nhat 1 nut chay dung: tai -> giai nen -> app tu dong -> thay file -> tu mo lai ban moi
+- Hien thanh tien trinh % khi cap nhat
+- Sua loi cap nhat lap lai ma van ban cu (xcopy long thu muc)
