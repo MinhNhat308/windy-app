@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, CalendarCheck, Crosshair, Gamepad2, LayoutDashboard, Wind } from "lucide-react";
 
@@ -25,6 +26,13 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [version, setVersion] = useState("");
+  useEffect(() => {
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((d) => setVersion(String(d.version || "")))
+      .catch(() => {});
+  }, []);
   // A sub-page is any route below the four top-level tabs (e.g. /auto/farm).
   const isSubPage = pathname.split("/").filter(Boolean).length > 1;
 
@@ -56,7 +64,12 @@ export function AppShell({
             </div>
             <div className="hidden leading-none sm:block">
               <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">Windy</div>
-              <div className="mt-0.5 text-base font-semibold tracking-tight">VPT Ops</div>
+              <div className="mt-0.5 flex items-center gap-1.5 text-base font-semibold tracking-tight">
+                VPT Ops
+                <span className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+                  v{version}
+                </span>
+              </div>
             </div>
           </Link>
 

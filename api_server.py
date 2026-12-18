@@ -552,7 +552,8 @@ def _find_tool(exe_name: str, py_name: str, bat_name: str, folder: str = "") -> 
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "service": "windy-vpt"}
+    import updater
+    return {"ok": True, "service": "windy-vpt", "version": updater.local_version()}
 
 
 @app.get("/api/update/check")

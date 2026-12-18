@@ -1,4 +1,3 @@
-Windy - VPT App v1.2.4
-- Cap nhat 1 nut chay dung: tai -> giai nen -> app tu dong -> thay file -> tu mo lai ban moi
-- Hien thanh tien trinh % khi cap nhat
-- Sua loi cap nhat lap lai ma van ban cu (xcopy long thu muc)
+Windy - VPT App v1.2.5
+- Hien thi phien ban (v1.2.5) ngay tren header de biet dang chay ban nao
+- /api/health tra version
