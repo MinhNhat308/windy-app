@@ -31,8 +31,12 @@ export function ClientPanel() {
   const loadWindows = useCallback(async () => {
     try {
       const res = await api.windows();
-      // Only the Flash game windows; the app itself also shows up here.
-      const flash = res.windows.filter((w) => w.title && !w.title.includes("Windy - VPT"));
+      // Keep Flash game windows; the app's own webview is titled "Windy - VPT".
+      const flash = res.windows.filter(
+        (w) =>
+          (w as { cls?: string }).cls === "ShockwaveFlash" ||
+          (w.title && !w.title.includes("Windy - VPT"))
+      );
       setWindows(flash);
       if (!title && flash.length) setTitle(flash[0].title);
     } catch (e) {

@@ -1,3 +1,2 @@
-Windy - VPT App v1.2.2
-- Sua loi ban build khong mo duoc cua so game khi bam .bat (Flash20 nam trong _internal, code tim sai thu muc)
-- Tu cap nhat cung sua duong dan _internal
+Windy - VPT App v1.2.3
+- Sua loi Auto quet khong thay cua so game: liet ke theo class ShockwaveFlash, khong phu thuoc title

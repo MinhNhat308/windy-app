@@ -470,18 +470,27 @@ class DailyRunReq(BaseModel):
 
 def _list_windows() -> list[dict]:
     out = []
+    seen = set()
 
     def _cb(hwnd, _):
         if not win32gui.IsWindowVisible(hwnd):
             return
         title = (win32gui.GetWindowText(hwnd) or "").strip()
-        if not title:
+        cls = win32gui.GetClassName(hwnd)
+        # Always include Flash game windows, even before the title is set or
+        # while it is the generic "Adobe Flash Player 20".
+        is_flash = cls == "ShockwaveFlash"
+        if not is_flash:
+            if not title:
+                return
+            low = title.lower()
+            keep = any(k in low for k in ("windy", "flash", "vua", "pháp", "minh", "s12", "gom")) or title == "Cloudy s48"
+            if not keep:
+                return
+        if int(hwnd) in seen:
             return
-        low = title.lower()
-        if any(k in low for k in ("windy", "flash", "vua", "pháp", "minh", "s12", "gom")) or len(
-            title
-        ) >= 3:
-            out.append({"hwnd": int(hwnd), "title": title})
+        seen.add(int(hwnd))
+        out.append({"hwnd": int(hwnd), "title": title or "(Flash)", "cls": cls})
 
     win32gui.EnumWindows(_cb, None)
     out.sort(key=lambda r: (0 if "windy" in r["title"].lower() else 1, r["title"].lower()))
