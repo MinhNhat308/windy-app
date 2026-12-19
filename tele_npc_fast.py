@@ -293,38 +293,7 @@ def _current_map_name(hwnd) -> str:
         close_handle(handle)
 
 
-def _wait_stable(hwnd, *, stable_s: float = 1.2, timeout_s: float = 8.0) -> tuple:
-    """Đợi toạ độ đứng yên hẳn.
-
-    Ngay sau khi map nạp xong, server còn đang đặt nhân vật về điểm spawn; click
-    phát ra trong khoảng đó bị bỏ qua và vị trí bị kéo ngược, nên phải chờ tới
-    khi đứng yên thật rồi mới đi.
-    """
-    _, pid = win32process.GetWindowThreadProcessId(hwnd)
-    handle = open_process_rw(pid)
-    try:
-        base = resolve_base_pointer(handle, MY_POINTER, "module")
-        xa = resolve_target_addr(handle, base, OFFSET_TOADO_X)
-        ya = resolve_target_addr(handle, base, OFFSET_TOADO_Y)
-        last = (read_f64(handle, xa) / 10.0, read_f64(handle, ya) / 10.0)
-        held = 0.0
-        deadline = time.time() + timeout_s
-        while time.time() < deadline:
-            time.sleep(0.25)
-            now = (read_f64(handle, xa) / 10.0, read_f64(handle, ya) / 10.0)
-            if abs(now[0] - last[0]) < 0.15 and abs(now[1] - last[1]) < 0.15:
-                held += 0.25
-                if held >= stable_s:
-                    return now
-            else:
-                held = 0.0
-            last = now
-        return last
-    finally:
-        close_handle(handle)
-
-
-def _walk_to_npc(hwnd, target, *, tol: float = 2.5) -> dict:
+def _walk_to_npc(hwnd, target, *, tol: float = 1.5) -> dict:
     """Đi bộ tới chân NPC.
 
     Đường duy nhất server chấp nhận, và cũng là đường dễ hỏng nhất: một cú
@@ -389,26 +358,23 @@ def _fly(hwnd, want_flying: bool) -> bool:
     return bool(_toggle_fly(hwnd, want_flying)["state"])
 
 
-def _walk_verified(hwnd, target, *, tol: float = 2.5, attempts: int = 3) -> dict:
-    """Đi bộ tới đích rồi xác nhận lại vị trí sau khi đứng yên.
+def _walk_verified(hwnd, target, *, tol: float = 1.5, attempts: int = 2) -> dict:
+    """Đi bộ tới đích, rồi xác nhận lại vị trí sau khi đứng yên.
 
-    Server đặt nhân vật về điểm spawn vài giây sau khi vào map, nên kết quả
-    của vòng lặp click chưa đủ để nói đã tới nơi; phải đọc lại sau khi toạ độ
-    ổn định.
+    Server đặt nhân vật về điểm spawn ngay sau khi vào map, nên kết quả của
+    vòng click chưa đủ để nói đã tới nơi; phải đọc lại sau khi toạ độ ổn định.
+    Mỗi lần lặp ở đây là một lần đi lại thật, nên số lần giữ nhỏ.
     """
     walk: dict = {"ok": False}
     for attempt in range(attempts):
-        if attempt:
-            _wait_stable(hwnd)
         walk = _walk_to_npc(hwnd, target, tol=tol)
         # Map đã đổi giữa đường thì toạ độ đích không còn nghĩa trên map mới;
         # bấm tiếp chỉ đẩy nhân vật đi xa hơn.
         if walk.get("map_changed"):
             walk["ok"] = False
-            break
+            return walk
         if not walk["ok"]:
             continue
-        _wait_stable(hwnd)
         x, y = _current_xy(hwnd)
         if math.hypot(x - target[0], y - target[1]) <= tol:
             return walk
@@ -418,52 +384,44 @@ def _walk_verified(hwnd, target, *, tol: float = 2.5, attempts: int = 3) -> dict
 
 
 def _approach_npc(
-    hwnd, target, *, tol: float = 3.0, rounds: int = 3, via=None
+    hwnd, target, *, tol: float = 1.5, via=None
 ) -> dict:
-    """Tới sát NPC: bay trước, hạ cánh ở bước cuối, chỉ đi đất khi còn lệch.
+    """Tới sát NPC: bay tới đích, hạ cánh, đi nốt quãng ngắn còn lệch.
 
-    Bay bỏ qua va chạm nên tới đích trong hai cú click; đi đất thì đá, cây và
+    Bay bỏ qua va chạm nên tới đích trong vài cú click; đi đất thì đá, cây và
     mép nước chặn giữa đường và client bỏ cú click — đo được 26 s rồi chết so
     với 11 s khi bay trên cùng quãng. Hạ cánh đúng trên vật cản thì client đẩy
-    nhân vật ra chỗ đi được, nên sau khi xuống đất phải đo lại và đi nốt quãng
-    ngắn còn lại.
+    nhân vật ra chỗ đi được, nên sau khi xuống đất phải đo lại.
 
-    `via` là điểm trung gian: bay cũng bỏ qua ranh giới map, nên đường thẳng
-    có thể cắt qua cổng và cất nhân vật sang map bên cạnh.
+    Trả về ngay khi tới nơi: mỗi vòng thừa ở đây là mấy chục giây chờ vô ích.
     """
-    route = [tuple(p) for p in (via or [])] + [tuple(target)]
+    if not _fly(hwnd, True):
+        return {"ok": False, "remaining": None, "error": "không cất cánh được"}
+
     walk: dict = {"ok": False}
-    for _ in range(rounds):
-        _fly(hwnd, True)
-        steps = 0
-        for pt in route:
-            leg = _walk_verified(hwnd, pt, tol=tol, attempts=1)
-            steps += leg.get("steps", 0)
-            if leg.get("map_changed"):
-                walk = {"ok": False, "map_changed": True, "steps": steps,
-                        "remaining": leg.get("remaining")}
-                break
-            if not leg["ok"]:
-                walk = {"ok": False, "steps": steps,
-                        "remaining": leg.get("remaining")}
-                break
-        else:
-            walk = {"ok": True, "steps": steps}
-        _fly(hwnd, False)
-        _wait_stable(hwnd)
-        x, y = _current_xy(hwnd)
-        remaining = math.hypot(x - target[0], y - target[1])
-        if remaining <= tol:
-            return {"ok": True, "x": x, "y": y, "remaining": remaining,
-                    "steps": walk.get("steps", 0)}
-        if walk.get("map_changed"):
-            return walk
-        walk = _walk_verified(hwnd, target, tol=tol, attempts=1)
-        if walk["ok"]:
-            return walk
-        if walk.get("map_changed"):
-            return walk
-    return walk
+    for pt in [tuple(p) for p in (via or [])] + [tuple(target)]:
+        leg = _walk_verified(hwnd, pt, tol=tol)
+        walk = leg
+        if leg.get("map_changed"):
+            return leg
+        if not leg["ok"]:
+            break
+
+    _fly(hwnd, False)
+    x, y = _current_xy(hwnd)
+    remaining = math.hypot(x - target[0], y - target[1])
+    if remaining <= tol:
+        return {"ok": True, "x": x, "y": y, "remaining": remaining,
+                "steps": walk.get("steps", 0)}
+
+    # Quãng còn lại ngắn và đã đứng đất: đi nốt, đây là chặng rẻ nhất.
+    walk = _walk_verified(hwnd, target, tol=tol, attempts=1)
+    if walk.get("map_changed"):
+        return walk
+    x, y = _current_xy(hwnd)
+    remaining = math.hypot(x - target[0], y - target[1])
+    return {"ok": remaining <= tol, "x": x, "y": y, "remaining": remaining,
+            "steps": walk.get("steps", 0)}
 
 
 def _detour_point(start, target, side: float, offset: float = 35.0):
@@ -535,28 +493,27 @@ def tele_npc_and_click(
         target = info.get("target") or (0, 0)
 
     _press(hwnd, "ESC")
-    _wait_stable(hwnd)
 
     want_mid = _map_id_by_name(map_name) if map_name else -1
     walk: dict = {"ok": False}
+    # Một lần thử, và chỉ thử lại khi chặng trước đã đi lạc map — mỗi lần thử
+    # là một quãng bay thật, không phải phép tính lại.
     for attempt in range(attempts):
-        start = _current_xy(hwnd)
         via = None
         if attempt:
-            # Lần trước map đổi giữa đường: về lại map đích rồi đi vòng.
             _, pid = win32process.GetWindowThreadProcessId(hwnd)
             handle = open_process_rw(pid)
             try:
                 off_map = want_mid >= 0 and read_map_id(handle) != want_mid
             finally:
                 close_handle(handle)
-            if off_map:
-                _fly(hwnd, True)
-                tele_npc(hwnd, npc_name, map_name=map_name, force_leave=False)
-                _press(hwnd, "ESC")
-                _wait_stable(hwnd)
-                start = _current_xy(hwnd)
-            via = [_detour_point(start, target, 1.0 if attempt % 2 else -1.0)]
+            if not off_map:
+                break
+            _fly(hwnd, True)
+            tele_npc(hwnd, npc_name, map_name=map_name, force_leave=False)
+            _press(hwnd, "ESC")
+            via = [_detour_point(_current_xy(hwnd), target,
+                                 1.0 if attempt % 2 else -1.0)]
         walk = _approach_npc(hwnd, target, via=via)
         info["attempts"] = attempt + 1
         if walk["ok"]:
