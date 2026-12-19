@@ -1,24 +1,31 @@
 """
-Fast NPC tele: 1.txt lookup + calibrated map click + BMx sticky + CheckLoadMap.
+Fast NPC tele: 1.txt lookup + calibrated map click + CheckLoadMap, then a
+PostMessage walk to the NPC.
 
-No OCR. No fixed 4–6s sleeps. Leave-map only when already on target map.
-Mirrors BMx PhuToiMap2 timing (memory load %, tight coord writes).
+Coordinates are never written to memory: the client only sends `udcr`/`udcp` for
+real mouse input, so a memory-poked position is dropped by the server and the
+character snaps back to the map spawn. The walk in tele_walk.py is the movement
+path the server accepts; the fly flag is read here to know whether obstacles are
+ignored.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import time
 from typing import Optional, Tuple
 
 import autoUtils
+import auto_unlimited
 import imgProcess
 import win32api
 import win32con
 import win32gui
 import win32process
 from npc_data import find_npc, load_npc_data
+import tele_walk
 from tele_bmx_exact import (
     MY_POINTER,
     OFFSET_TOADO_X,
@@ -28,7 +35,6 @@ from tele_bmx_exact import (
     read_f64,
     resolve_base_pointer,
     resolve_target_addr,
-    write_f64,
 )
 from tele_chat_link import pm_click
 from tele_vpt import _press, bmx_xy
@@ -38,6 +44,9 @@ MAP_CLICKS_PATH = os.path.join(HERE, "resources", "map_clicks.json")
 MAP_DATA_PATH = os.path.join(HERE, "resources", "map_data.txt")
 TELE_DIR = os.path.join(HERE, "img", "teleport")
 MAP2 = os.path.join(TELE_DIR, "map2.png")
+
+# Cờ Bay nằm trong object người chơi, cách toạ độ X 276 byte: 0 = đất, 1 = bay.
+_FLY_FLAG_OFF = -276
 
 # BMx TienIch.PhuToiMap2 — toggle world-map page 1↔2
 PAGE_SWITCH_XY = (917, 562)
@@ -55,12 +64,9 @@ PAGE2_RAW_NAMES = (
     "Điêu Linh Thôn",
 )
 
-# BMx TienIch.cs — map id / load progress
+# BMx TienIch.cs — map id
 MY_POINTER_MAP_ID = 11180660
 OFFSET_MAP_ID = [272, 156, 2268, 156, 464]
-MY_POINTER_MAP_LOAD = 11170512
-OFFSET_MAP_LOAD = [216, 12, 84, 1036, 704]
-OFFSET_MAP_DATA = [216, 12, 84, 1036, 728]
 
 
 def _norm(s: str) -> str:
@@ -202,61 +208,49 @@ def _fly_ui_points(hwnd, *, screen=None):
     return p_bay, p_xuong
 
 
-def ensure_flying(hwnd, retries: int = 6) -> dict:
+def _toggle_fly(hwnd, want_flying: bool, retries: int = 6) -> dict:
+    """Bật/tắt Bay và xác nhận bằng cờ trong RAM.
+
+    Nút Bay/Xuống chỉ dùng để tìm chỗ bấm; trạng thái đọc từ cờ người chơi,
+    vì dò ảnh trượt khi panel bị che hoặc ảnh nút đổi theo skin — chính cái đó
+    từng làm tele báo "không xác nhận được trạng thái Bay".
     """
-    Tele while 'xuống' (ground) lands on map spawn.
-    Must be flying first. BMx: Bay.png → press F; Xuong.png → already flying.
-    The fly toggle button needs the PostMessage hover+click that autoUtils.click
-    sends (a bare pm_click without WM_MOUSEMOVE often does nothing), so use
-    autoUtils.click (still PostMessage-only, no real mouse).
-    """
-    info = {"was_ground": False, "flying": False, "pressed_f": 0}
+    info = {"want": want_flying, "state": _is_flying(hwnd), "clicks": 0}
+    if info["state"] == want_flying:
+        return info
 
     for _ in range(retries):
         p_bay, p_xuong = _fly_ui_points(hwnd)
-        if p_xuong != (0, 0):
-            info["flying"] = True
-            return info
-        if p_bay != (0, 0):
-            info["was_ground"] = True
-            autoUtils.click(hwnd, p_bay)
-            time.sleep(0.5)
-            continue
-        _press(hwnd, "F")
-        info["pressed_f"] += 1
-        time.sleep(0.4)
-
-    _, p_xuong = _fly_ui_points(hwnd)
-    info["flying"] = p_xuong != (0, 0)
+        # Nút đang hiện là hành động sẽ thực hiện: "Bay" khi đứng đất, "Xuống"
+        # khi đang bay.
+        button = p_bay if want_flying else p_xuong
+        if button != (0, 0):
+            autoUtils.click(hwnd, button)
+            info["clicks"] += 1
+        else:
+            _press(hwnd, "F")
+            info["clicks"] += 1
+        time.sleep(0.5)
+        info["state"] = _is_flying(hwnd)
+        if info["state"] == want_flying:
+            break
     return info
+
+
+def ensure_flying(hwnd, retries: int = 6) -> dict:
+    """Bay trước khi tele: cất cánh thì tele mới không rơi về điểm spawn."""
+    was = _is_flying(hwnd)
+    info = _toggle_fly(hwnd, True, retries)
+    return {"was_ground": not was, "flying": info["state"],
+            "pressed_f": info["clicks"]}
 
 
 def ensure_grounded(hwnd, retries: int = 6) -> dict:
-    """
-    Cannot interact with NPC while flying ("Không thể nhấn khi đang trên không").
-    Xuong.png visible → click it to land; Bay.png → already on ground.
-    Use autoUtils.click (PostMessage hover+click) — a bare pm_click on the fly
-    toggle frequently does nothing.
-    """
-    info = {"was_flying": False, "grounded": False, "pressed_f": 0}
-
-    for _ in range(retries):
-        p_bay, p_xuong = _fly_ui_points(hwnd)
-        if p_bay != (0, 0) and p_xuong == (0, 0):
-            info["grounded"] = True
-            return info
-        if p_xuong != (0, 0):
-            info["was_flying"] = True
-            autoUtils.click(hwnd, p_xuong)
-            time.sleep(0.5)
-            continue
-        _press(hwnd, "F")
-        info["pressed_f"] += 1
-        time.sleep(0.4)
-
-    p_bay, p_xuong = _fly_ui_points(hwnd)
-    info["grounded"] = p_bay != (0, 0) and p_xuong == (0, 0)
-    return info
+    """Hạ cánh: đang bay thì không mở được hội thoại NPC."""
+    was = _is_flying(hwnd)
+    info = _toggle_fly(hwnd, False, retries)
+    return {"was_flying": was, "grounded": not info["state"],
+            "pressed_f": info["clicks"]}
 
 
 def _pm_click_npc(hwnd, pt: Tuple[int, int]) -> None:
@@ -272,19 +266,225 @@ def _pm_click_npc(hwnd, pt: Tuple[int, int]) -> None:
         time.sleep(0.08)
 
 
-def _sticky_hold_xy(hwnd, x: float, y: float, seconds: float = 1.5) -> None:
-    """Keep writing dest XY so game does not snap back to spawn."""
+def _close_popup(hwnd) -> bool:
+    """Đóng dialog đang chặn sân (shop, hội thoại, bảng nhiệm vụ).
+
+    Một dialog mở thì nuốt mọi cú click trên sân, nên nhân vật đứng im dù toạ
+    độ đích đúng. ESC là đường đóng dialog của client; map id được kiểm lại để
+    chắc ESC không đẩy client ra ngoài.
+    """
+    _, pid = win32process.GetWindowThreadProcessId(hwnd)
+    handle = open_process_rw(pid)
+    try:
+        before = read_map_id(handle)
+        _press(hwnd, "ESC")
+        time.sleep(0.35)
+        return read_map_id(handle) == before
+    finally:
+        close_handle(handle)
+
+
+def _current_map_name(hwnd) -> str:
+    _, pid = win32process.GetWindowThreadProcessId(hwnd)
+    handle = open_process_rw(pid)
+    try:
+        return map_name_by_id(read_map_id(handle))
+    finally:
+        close_handle(handle)
+
+
+def _wait_stable(hwnd, *, stable_s: float = 1.2, timeout_s: float = 8.0) -> tuple:
+    """Đợi toạ độ đứng yên hẳn.
+
+    Ngay sau khi map nạp xong, server còn đang đặt nhân vật về điểm spawn; click
+    phát ra trong khoảng đó bị bỏ qua và vị trí bị kéo ngược, nên phải chờ tới
+    khi đứng yên thật rồi mới đi.
+    """
     _, pid = win32process.GetWindowThreadProcessId(hwnd)
     handle = open_process_rw(pid)
     try:
         base = resolve_base_pointer(handle, MY_POINTER, "module")
         xa = resolve_target_addr(handle, base, OFFSET_TOADO_X)
         ya = resolve_target_addr(handle, base, OFFSET_TOADO_Y)
-        t0 = time.time()
-        while time.time() - t0 < seconds:
-            _write_xy(handle, xa, ya, x, y)
+        last = (read_f64(handle, xa) / 10.0, read_f64(handle, ya) / 10.0)
+        held = 0.0
+        deadline = time.time() + timeout_s
+        while time.time() < deadline:
+            time.sleep(0.25)
+            now = (read_f64(handle, xa) / 10.0, read_f64(handle, ya) / 10.0)
+            if abs(now[0] - last[0]) < 0.15 and abs(now[1] - last[1]) < 0.15:
+                held += 0.25
+                if held >= stable_s:
+                    return now
+            else:
+                held = 0.0
+            last = now
+        return last
     finally:
         close_handle(handle)
+
+
+def _walk_to_npc(hwnd, target, *, tol: float = 2.5) -> dict:
+    """Đi bộ tới chân NPC.
+
+    Đường duy nhất server chấp nhận, và cũng là đường dễ hỏng nhất: một cú
+    click rơi vào nút UI sẽ mở bảng hoặc đổi map thay vì đi. Vì vậy map được
+    kiểm lại sau mỗi lần đi, và vòng lặp dừng ngay khi map đổi.
+    """
+    _, pid = win32process.GetWindowThreadProcessId(hwnd)
+    handle = open_process_rw(pid)
+    try:
+        base = resolve_base_pointer(handle, MY_POINTER, "module")
+        xa = resolve_target_addr(handle, base, OFFSET_TOADO_X)
+        ya = resolve_target_addr(handle, base, OFFSET_TOADO_Y)
+        start_map = read_map_id(handle)
+        walk = tele_walk.walk_to(
+            hwnd, handle, xa, ya, read_f64,
+            float(target[0]), float(target[1]), tol=tol,
+            abort=lambda: read_map_id(handle),
+            unblock=lambda: _close_popup(hwnd),
+        )
+        walk["map_changed"] = read_map_id(handle) != start_map
+        return walk
+    finally:
+        close_handle(handle)
+
+
+def _current_xy(hwnd, proc=None) -> tuple[float, float]:
+    """Đọc toạ độ hiện tại; mở process nếu chưa có handle."""
+    own = proc is None
+    if own:
+        _, pid = win32process.GetWindowThreadProcessId(hwnd)
+        proc = open_process_rw(pid)
+    try:
+        base = resolve_base_pointer(proc, MY_POINTER, "module")
+        xa = resolve_target_addr(proc, base, OFFSET_TOADO_X)
+        ya = resolve_target_addr(proc, base, OFFSET_TOADO_Y)
+        return read_f64(proc, xa) / 10.0, read_f64(proc, ya) / 10.0
+    finally:
+        if own:
+            close_handle(proc)
+
+
+def _is_flying(hwnd) -> bool:
+    """Trạng thái Bay đọc thẳng từ cờ trong RAM.
+
+    Cờ là int32 cách toạ độ X 276 byte về phía trước trong object người chơi:
+    0 khi đứng đất, 1 khi đang bay. Dò ảnh nút Bay/Xuống dễ trượt khi panel bị
+    che, nên cờ là nguồn chính.
+    """
+    _, pid = win32process.GetWindowThreadProcessId(hwnd)
+    handle = open_process_rw(pid)
+    try:
+        base = resolve_base_pointer(handle, MY_POINTER, "module")
+        xa = resolve_target_addr(handle, base, OFFSET_TOADO_X)
+        raw = auto_unlimited.read_bytes(handle, xa + _FLY_FLAG_OFF, 4)
+        return bool(auto_unlimited.unpack_value(raw, "i32"))
+    finally:
+        close_handle(handle)
+
+
+def _fly(hwnd, want_flying: bool) -> bool:
+    """Bật/tắt Bay, trả về trạng thái thật sau thao tác."""
+    return bool(_toggle_fly(hwnd, want_flying)["state"])
+
+
+def _walk_verified(hwnd, target, *, tol: float = 2.5, attempts: int = 3) -> dict:
+    """Đi bộ tới đích rồi xác nhận lại vị trí sau khi đứng yên.
+
+    Server đặt nhân vật về điểm spawn vài giây sau khi vào map, nên kết quả
+    của vòng lặp click chưa đủ để nói đã tới nơi; phải đọc lại sau khi toạ độ
+    ổn định.
+    """
+    walk: dict = {"ok": False}
+    for attempt in range(attempts):
+        if attempt:
+            _wait_stable(hwnd)
+        walk = _walk_to_npc(hwnd, target, tol=tol)
+        # Map đã đổi giữa đường thì toạ độ đích không còn nghĩa trên map mới;
+        # bấm tiếp chỉ đẩy nhân vật đi xa hơn.
+        if walk.get("map_changed"):
+            walk["ok"] = False
+            break
+        if not walk["ok"]:
+            continue
+        _wait_stable(hwnd)
+        x, y = _current_xy(hwnd)
+        if math.hypot(x - target[0], y - target[1]) <= tol:
+            return walk
+        walk["ok"] = False
+        walk["drifted_to"] = (round(x, 2), round(y, 2))
+    return walk
+
+
+def _approach_npc(
+    hwnd, target, *, tol: float = 3.0, rounds: int = 3, via=None
+) -> dict:
+    """Tới sát NPC: bay trước, hạ cánh ở bước cuối, chỉ đi đất khi còn lệch.
+
+    Bay bỏ qua va chạm nên tới đích trong hai cú click; đi đất thì đá, cây và
+    mép nước chặn giữa đường và client bỏ cú click — đo được 26 s rồi chết so
+    với 11 s khi bay trên cùng quãng. Hạ cánh đúng trên vật cản thì client đẩy
+    nhân vật ra chỗ đi được, nên sau khi xuống đất phải đo lại và đi nốt quãng
+    ngắn còn lại.
+
+    `via` là điểm trung gian: bay cũng bỏ qua ranh giới map, nên đường thẳng
+    có thể cắt qua cổng và cất nhân vật sang map bên cạnh.
+    """
+    route = [tuple(p) for p in (via or [])] + [tuple(target)]
+    walk: dict = {"ok": False}
+    for _ in range(rounds):
+        _fly(hwnd, True)
+        steps = 0
+        for pt in route:
+            leg = _walk_verified(hwnd, pt, tol=tol, attempts=1)
+            steps += leg.get("steps", 0)
+            if leg.get("map_changed"):
+                walk = {"ok": False, "map_changed": True, "steps": steps,
+                        "remaining": leg.get("remaining")}
+                break
+            if not leg["ok"]:
+                walk = {"ok": False, "steps": steps,
+                        "remaining": leg.get("remaining")}
+                break
+        else:
+            walk = {"ok": True, "steps": steps}
+        _fly(hwnd, False)
+        _wait_stable(hwnd)
+        x, y = _current_xy(hwnd)
+        remaining = math.hypot(x - target[0], y - target[1])
+        if remaining <= tol:
+            return {"ok": True, "x": x, "y": y, "remaining": remaining,
+                    "steps": walk.get("steps", 0)}
+        if walk.get("map_changed"):
+            return walk
+        walk = _walk_verified(hwnd, target, tol=tol, attempts=1)
+        if walk["ok"]:
+            return walk
+        if walk.get("map_changed"):
+            return walk
+    return walk
+
+
+def _detour_point(start, target, side: float, offset: float = 35.0):
+    """Điểm vòng sang một bên đường thẳng, để tránh cắt qua cổng map.
+
+    Bay bỏ qua va chạm nên đường thẳng tới đích có thể chạy xuyên qua cổng và
+    cất nhân vật sang map bên cạnh. Đi qua một điểm lệch phía trước rồi mới rẽ
+    vào đích thì đường đi không còn cắt cổng nữa.
+    """
+    sx, sy = float(start[0]), float(start[1])
+    dx, dy = float(target[0]) - sx, float(target[1]) - sy
+    norm = math.hypot(dx, dy)
+    if norm < 1e-6:
+        return (sx, sy)
+    # Pháp tuyến của hướng đi, nhân `side` để chọn bên.
+    px, py = -dy / norm * side, dx / norm * side
+    mx, my = sx + dx * 0.5 + px * offset, sy + dy * 0.5 + py * offset
+    # Bỏ dấu âm: toạ độ thế giới không âm, còn cận trên mỗi map mỗi khác nên
+    # không đoán — điểm vòng ra ngoài map thì chặng đi tự hỏng và vòng thử sau
+    # đổi sang bên kia.
+    return (max(0.0, mx), max(0.0, my))
 
 
 def tele_npc_and_click(
@@ -293,73 +493,90 @@ def tele_npc_and_click(
     *,
     map_name: str = "",
     template_path: str = "",
-    click_fallback: Tuple[int, int] = (640, 240),
     force_leave: bool = False,
-    click_npc: bool = True,
+    click_npc: bool = False,
+    attempts: int = 3,
 ) -> dict:
+    """Nhảy map tới NPC (nếu cần) -> đi tới sát đích -> hạ cánh -> dừng.
+
+    Chỉ di chuyển, không bấm vào NPC: cú bấm lên sprite khi nhân vật đứng ngay
+    trên nó bị client hiểu thành click mặt đất, mở dialog shop hoặc kéo nhân
+    vật đi xa, và dialog đó nuốt mọi cú click sau. Chỗ nào thật sự cần mở hội
+    thoại thì truyền `click_npc=True`.
+
+    Đường bay thẳng có thể cắt qua cổng map; khi đó map đổi giữa chừng, nên
+    nhân vật được đưa lại vào map đích rồi đi vòng qua một điểm lệch bên.
+
+    Chỉ PostMessage, không chiếm chuột.
     """
-    Fly → tele to NPC (leave-then-enter if same map) → sticky-hold → optional click.
-    PostMessage only — does not occupy the system mouse.
-    Never left-clicks the world if NPC sprite is not found (avoids run-around).
-    """
-    ensure_flying(hwnd)
+    target = (0, 0)
+    info: dict = {}
+    here = _current_map_name(hwnd)
+    same_map = bool(map_name) and _norm(here) == _norm(map_name) and not force_leave
+    if same_map:
+        # Da dung map dich thi nhay map chi lam mat vi tri: leave-return dat lai
+        # nhan vat ve diem spawn, roi phai di bo lai tu dau.
+        from npc_data import find_npc, load_npc_data
+        rows, _ = load_npc_data("")
+        hit = find_npc(rows, map_name, npc_name, same_map_only=True)
+        # find_npc rơi về map khác khi tên NPC không có trên map đang đứng; đi
+        # theo kết quả đó là đi bộ tới toạ độ trống và báo hỏng sau vài phút.
+        if not hit or _norm(hit.map_name) != _norm(map_name):
+            raise SystemExit(f"NPC {npc_name!r} không có trên map {map_name!r}")
+        target = (hit.x, hit.y)
+        info = {"npc": hit.npc_name, "map": hit.map_name,
+                "target": target, "skipped": True}
 
-    p0 = find_npc_click_point(hwnd, template_path)
-    tele_info: dict = {"skipped_tele": False, "npc_found": False, "ok": False}
-    target = (194.0, 52.0)
+    # Bấm F lúc đã ở đúng map chỉ làm nhân vật kẹt animation cất cánh, và mọi
+    # cú click sau đó bị bỏ qua — nên chỉ cần Bay khi thực sự phải nhảy map.
+    if not same_map:
+        ensure_flying(hwnd)
+        info = tele_npc(hwnd, npc_name, map_name=map_name, force_leave=force_leave)
+        target = info.get("target") or (0, 0)
 
-    if p0 != (0, 0) and not force_leave:
-        tele_info["skipped_tele"] = True
-        tele_info["before_click"] = p0
-    else:
-        tele_info.update(
-            tele_npc(
-                hwnd, npc_name, map_name=map_name, force_leave=force_leave
-            )
-        )
-        tgt = tele_info.get("target") or target
-        try:
-            target = (float(tgt[0]), float(tgt[1]))
-        except Exception:
-            pass
-        _press(hwnd, "ESC")
-        # Hold NPC tile hard — weak hold lands on spawn (e.g. 66,147).
-        p0 = (0, 0)
-        t_find = time.time()
-        while time.time() - t_find < 4.0:
-            _sticky_hold_xy(hwnd, target[0], target[1], seconds=0.35)
-            p0 = find_npc_click_point(hwnd, template_path)
-            if p0 != (0, 0):
-                break
+    _press(hwnd, "ESC")
+    _wait_stable(hwnd)
 
-    # Land while holding NPC tile — xuống without sticky snaps to spawn.
-    _sticky_hold_xy(hwnd, target[0], target[1], seconds=0.6)
-    tele_info["land"] = ensure_grounded(hwnd)
-    t_land = time.time()
-    while time.time() - t_land < 2.0:
-        _sticky_hold_xy(hwnd, target[0], target[1], seconds=0.25)
-        p0 = find_npc_click_point(hwnd, template_path)
-        if p0 != (0, 0):
+    want_mid = _map_id_by_name(map_name) if map_name else -1
+    walk: dict = {"ok": False}
+    for attempt in range(attempts):
+        start = _current_xy(hwnd)
+        via = None
+        if attempt:
+            # Lần trước map đổi giữa đường: về lại map đích rồi đi vòng.
+            _, pid = win32process.GetWindowThreadProcessId(hwnd)
+            handle = open_process_rw(pid)
+            try:
+                off_map = want_mid >= 0 and read_map_id(handle) != want_mid
+            finally:
+                close_handle(handle)
+            if off_map:
+                _fly(hwnd, True)
+                tele_npc(hwnd, npc_name, map_name=map_name, force_leave=False)
+                _press(hwnd, "ESC")
+                _wait_stable(hwnd)
+                start = _current_xy(hwnd)
+            via = [_detour_point(start, target, 1.0 if attempt % 2 else -1.0)]
+        walk = _approach_npc(hwnd, target, via=via)
+        info["attempts"] = attempt + 1
+        if walk["ok"]:
             break
 
-    tele_info["npc_found"] = p0 != (0, 0)
-    tele_info["target"] = target
-    if p0 == (0, 0):
-        # Do NOT fallback-click map center — that makes the character walk.
-        tele_info["clicked"] = (0, 0)
-        tele_info["used_fallback_click"] = False
-        tele_info["ok"] = False
-        tele_info["mouse_occupied"] = False
-        return tele_info
+    info["walk"] = {k: walk.get(k) for k in ("ok", "x", "y", "remaining", "steps")}
+    info["landed"] = not _is_flying(hwnd)
 
-    if click_npc:
-        _sticky_hold_xy(hwnd, target[0], target[1], seconds=0.3)
-        _pm_click_npc(hwnd, p0)
-        _sticky_hold_xy(hwnd, target[0], target[1], seconds=0.4)
-    tele_info["clicked"] = p0
-    tele_info["ok"] = True
-    tele_info["mouse_occupied"] = False
-    return tele_info
+    # Việc dò template sprite chỉ để quyết định có click mở hội thoại NPC hay
+    # không; nó không nói lên việc đã tới đúng toạ độ hay chưa.
+    p_click = find_npc_click_point(hwnd, template_path) if click_npc else (0, 0)
+    info["npc_found"] = p_click != (0, 0)
+    if p_click != (0, 0):
+        _pm_click_npc(hwnd, p_click)
+        info["clicked"] = p_click
+    else:
+        info["clicked"] = (0, 0)
+    info["ok"] = bool(walk["ok"])
+    info["mouse_occupied"] = False
+    return info
 
 
 def current_worldmap_page(handle) -> int:
@@ -439,27 +656,6 @@ def read_map_id(handle) -> int:
         return -1
 
 
-def snapshot_map_data(handle) -> float:
-    try:
-        return _read_chain_f64(handle, MY_POINTER_MAP_LOAD, OFFSET_MAP_DATA)
-    except Exception:
-        return -1.0
-
-
-def check_load_pct(handle, data_old: float) -> float:
-    """BMx CheckLoadMap: 0 = not loading / same; else load/data*100."""
-    try:
-        data = _read_chain_f64(handle, MY_POINTER_MAP_LOAD, OFFSET_MAP_DATA)
-        load = _read_chain_f64(handle, MY_POINTER_MAP_LOAD, OFFSET_MAP_LOAD)
-    except Exception:
-        return 0.0
-    if data == 100.0 or data == data_old:
-        return 0.0
-    if data <= 0:
-        return 0.0
-    return load / data * 100.0
-
-
 def _find_template(hwnd, path: str, tol: float = 0.8) -> Optional[Tuple[int, int]]:
     if not path or not os.path.isfile(path):
         return None
@@ -486,89 +682,29 @@ def open_world_map(hwnd, timeout_s: float = 3.5) -> bool:
     return _find_template(hwnd, MAP2, 0.78) is not None
 
 
-def _write_xy(handle, xa, ya, x: float, y: float) -> None:
-    write_f64(handle, xa, float(x) * 10.0)
-    write_f64(handle, ya, float(y) * 10.0)
+def wait_map_id(handle, want_mid: int, *, max_s: float = 9.0) -> bool:
+    """Chờ map_id thật sự bằng map đích.
 
-
-def sticky_until_loaded_hwnd(
-    hwnd,
-    handle,
-    xa,
-    ya,
-    x: float,
-    y: float,
-    data_old: float,
-    *,
-    max_s: float = 6.0,
-    settle_s: float = 0.45,
-    cap_every_s: float = 0.06,
-) -> bool:
+    Chỉ tiến trình nạp không đủ để nói đã sang map: client đứng yên ở 99% thì
+    mọi phép so sánh tiến trình đều báo "xong" ngay cả khi cú click trượt. Map
+    id là thứ duy nhất nói đúng đang ở map nào.
     """
-    Background spam-writes (proven) while main thread watches fade.
-    Capture must NOT block writes — that caused spawn defaults (100,100 / 200,100).
-    """
-    import threading
-
-    stop = threading.Event()
-
-    def _spam():
-        while not stop.is_set():
-            try:
-                _write_xy(handle, xa, ya, x, y)
-            except Exception:
-                pass
-
-    th = threading.Thread(target=_spam, daemon=True)
-    th.start()
     t0 = time.time()
-    saw_pct = False
-    saw_dark = False
-    ok = False
-    # Abort only when NO load at all (same-map soft click). Once load starts,
-    # hold sticky through settle — stopping early drops you on map spawn.
-    no_load_abort_s = min(1.35, max_s)
-    try:
-        while time.time() - t0 < max_s:
-            per = check_load_pct(handle, data_old)
-            if per > 5:
-                saw_pct = True
-            if per >= 99.0:
-                # Keep spam thread alive during settle (spawn vs NPC hinge)
-                time.sleep(max(settle_s, 1.2))
-                ok = True
-                break
-            screen = imgProcess.captureWindow(hwnd)
-            if screen is not None:
-                dark = float(screen[120:500, 100:900].mean())
-                if dark < 42:
-                    saw_dark = True
-                elif saw_dark and dark > 58:
-                    time.sleep(max(settle_s, 1.2))
-                    ok = True
-                    break
-            elapsed = time.time() - t0
-            if elapsed >= no_load_abort_s and not saw_pct and not saw_dark:
-                time.sleep(min(0.25, settle_s))
-                ok = False
-                break
-            time.sleep(cap_every_s)
-        else:
-            ok = saw_pct or saw_dark
-            if ok:
-                time.sleep(max(settle_s, 1.0))
-    finally:
-        stop.set()
-        th.join()
-        t1 = time.time()
-        # After a real load, keep writing or game snaps to spawn (60,120 / 100,100)
-        burst_s = 1.15 if (saw_pct or saw_dark or ok) else 0.1
-        while time.time() - t1 < burst_s:
-            try:
-                _write_xy(handle, xa, ya, x, y)
-            except Exception:
-                break
-    return ok
+    while time.time() - t0 < max_s:
+        if read_map_id(handle) == want_mid:
+            return True
+        time.sleep(0.2)
+    return read_map_id(handle) == want_mid
+
+
+def wait_map_id_away(handle, from_mid: int, *, max_s: float = 6.0) -> bool:
+    """Chờ map_id rời khỏi map hiện tại (chặng rời map khi tele trùng map)."""
+    t0 = time.time()
+    while time.time() - t0 < max_s:
+        if read_map_id(handle) != from_mid:
+            return True
+        time.sleep(0.2)
+    return read_map_id(handle) != from_mid
 
 
 def map_name_by_id(map_id: int) -> str:
@@ -629,7 +765,9 @@ def tele_npc(
 ) -> dict:
     rows, src = load_npc_data(data_path)
     hit = find_npc(rows, map_name, npc_name, same_map_only=bool(map_name.strip()))
-    if not hit:
+    # find_npc rơi về map khác khi tên NPC không có trên map được lọc; dùng kết
+    # quả đó sẽ nhảy tới map không ai yêu cầu.
+    if not hit or (map_name.strip() and _norm(hit.map_name) != _norm(map_name)):
         raise SystemExit(f"NPC not found: {npc_name!r} map={map_name!r}")
     return _tele_destination(hwnd, hit.map_name, (hit.x, hit.y), npc_name=hit.npc_name,
                              src=src, clicks_path=clicks_path, force_leave=force_leave,
@@ -697,7 +835,6 @@ def _tele_destination(hwnd, map_name, target, *, npc_name=None, src=None,
             leave = pick_leave_click(clicks, hit.map_name)
             if leave is None:
                 raise SystemExit("Need leave-map but no other calibrated click")
-            data_old = snapshot_map_data(handle)
             t = time.time()
             if not open_world_map(hwnd):
                 raise SystemExit("Cannot open world map (leave)")
@@ -707,9 +844,9 @@ def _tele_destination(hwnd, map_name, target, *, npc_name=None, src=None,
             t = time.time()
             for _ in range(3):
                 pm_click(hwnd, leave)
-            transit_loaded = sticky_until_loaded_hwnd(
-                hwnd, handle, xa, ya, 100, 100, data_old, max_s=5.0, settle_s=0.2
-            )
+            # Click trượt vẫn quay lại đúng map cũ, nên chặng rời map phải xác
+            # nhận bằng map id chứ không bằng cờ nạp.
+            transit_loaded = wait_map_id_away(handle, cur_mid, max_s=6.0)
             _press(hwnd, "ESC")
             steps["leave_load_ms"] = int((time.time() - t) * 1000)
             transit_mid = read_map_id(handle)
@@ -721,52 +858,50 @@ def _tele_destination(hwnd, map_name, target, *, npc_name=None, src=None,
             xa = resolve_target_addr(handle, base, OFFSET_TOADO_X)
             ya = resolve_target_addr(handle, base, OFFSET_TOADO_Y)
             left = True
-            # After leave-load, brief hold at transit coords is enough;
-            # dest XY is written only when clicking the target map node.
 
-        data_old = snapshot_map_data(handle)
-        t = time.time()
-        if not open_world_map(hwnd):
-            raise SystemExit("Cannot open world map")
         map_cx, map_cy, page = click
-        ensure_worldmap_page(hwnd, handle, page)
-        steps["open_map_ms"] = int((time.time() - t) * 1000)
+        steps["open_map_ms"] = 0
+        steps["click_node_ms"] = 0
+        steps["load_ms"] = 0
+        ok = False
+        # Cú click lên node có thể trượt khi world map chưa hiện xong hoặc
+        # trang đang chuyển: bấm lại cả cụm chứ không báo hỏng ngay.
+        for attempt in range(1, 4):
+            t = time.time()
+            if not open_world_map(hwnd):
+                raise SystemExit("Cannot open world map")
+            ensure_worldmap_page(hwnd, handle, page)
+            steps["open_map_ms"] += int((time.time() - t) * 1000)
 
-        t = time.time()
-        # Set the destination just before selecting its node, not before
-        # opening the map or during the transit leg.
-        if single_node_click:
-            lp = win32api.MAKELONG(map_cx, map_cy)
-            win32gui.PostMessage(hwnd, win32con.WM_MOUSEMOVE, 0, lp)
-            time.sleep(.07)
-        _write_xy(handle, xa, ya, hit.x, hit.y)
-        time.sleep(.12)
-        for _ in range(1 if single_node_click else 4):
-            pm_click(hwnd, (map_cx, map_cy))
-            _write_xy(handle, xa, ya, hit.x, hit.y)
-        steps["click_node_ms"] = int((time.time() - t) * 1000)
+            t = time.time()
+            if single_node_click:
+                lp = win32api.MAKELONG(map_cx, map_cy)
+                win32gui.PostMessage(hwnd, win32con.WM_MOUSEMOVE, 0, lp)
+                time.sleep(.07)
+            for _ in range(1 if single_node_click else 2):
+                pm_click(hwnd, (map_cx, map_cy))
+                time.sleep(.08)
+            steps["click_node_ms"] += int((time.time() - t) * 1000)
 
-        t = time.time()
-        ok = sticky_until_loaded_hwnd(
-            hwnd, handle, xa, ya, hit.x, hit.y, data_old, max_s=8.0, settle_s=1.5
-        )
-        steps["load_sticky_ms"] = int((time.time() - t) * 1000)
+            t = time.time()
+            ok = wait_map_id(handle, hit_mid, max_s=9.0)
+            steps["load_ms"] += int((time.time() - t) * 1000)
+            steps["dest_attempts"] = attempt
+            if ok:
+                break
 
-        t = time.time()
-        # Short hold after ESC — long sticky = speed warn + fake XY vs HUD
-        post_hold = 0.55 if ok else 0.1
-        t1 = time.time()
-        while time.time() - t1 < post_hold:
-            _write_xy(handle, xa, ya, hit.x, hit.y)
         _press(hwnd, "ESC")
-        t2 = time.time()
-        while time.time() - t2 < (0.3 if ok else 0.05):
-            _write_xy(handle, xa, ya, hit.x, hit.y)
-        steps["post_ms"] = int((time.time() - t) * 1000)
+        time.sleep(0.3)
 
-        # Stop writing — memory echo of sticky is NOT real position.
-        # Truth = NPC sprite mid-screen (and optional HUD OCR).
-        time.sleep(0.25)
+        if not ok:
+            got = read_map_id(handle)
+            raise RuntimeError(
+                f"Không vào được map {hit.map_name!r} "
+                f"(đang ở {map_name_by_id(got)!r}, id {got})."
+            )
+
+        # Vi tri that sau khi nap la diem spawn cua ban do, khong phai toa do da
+        # ghi vao bo nho, nen phai doc lai thay vi dung gia tri cu.
         xy1 = bmx_xy(handle)[:2]
         try:
             dist = ((float(xy1[0]) - float(hit.x)) ** 2 + (float(xy1[1]) - float(hit.y)) ** 2) ** 0.5
@@ -777,25 +912,6 @@ def _tele_destination(hwnd, map_name, target, *, npc_name=None, src=None,
 
         sprite = find_npc_click_point(hwnd) if check_world_sprite else None
         steps["sprite"] = sprite
-        if sprite == (0, 0):
-            # Real land missed NPC — short fly sticky rescue, then re-check sprite.
-            ensure_flying(hwnd)
-            t3 = time.time()
-            while time.time() - t3 < 1.6:
-                _write_xy(handle, xa, ya, hit.x, hit.y)
-            time.sleep(0.25)
-            sprite = find_npc_click_point(hwnd)
-            steps["sprite"] = sprite
-            xy1 = bmx_xy(handle)[:2]
-            try:
-                dist = (
-                    (float(xy1[0]) - float(hit.x)) ** 2
-                    + (float(xy1[1]) - float(hit.y)) ** 2
-                ) ** 0.5
-            except Exception:
-                dist = 999.0
-            steps["dist_after_rescue"] = round(dist, 2)
-            steps["settle_xy"] = (round(float(xy1[0]), 1), round(float(xy1[1]), 1))
 
         return {
             "npc": hit.npc_name,
@@ -811,6 +927,7 @@ def _tele_destination(hwnd, map_name, target, *, npc_name=None, src=None,
             "data": src,
             "click": (map_cx, map_cy),
         }
+
     finally:
         close_handle(handle)
 

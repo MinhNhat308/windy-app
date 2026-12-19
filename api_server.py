@@ -37,6 +37,7 @@ from tele_npc_fast import (
     open_process_rw,
     read_map_id,
     tele_npc,
+    tele_npc_and_click,
 )
 from tele_vpt import bmx_xy
 
@@ -755,7 +756,7 @@ def tele_npc_api(body: TeleNpcReq):
                     break
         if not hwnd:
             raise HTTPException(404, f"Không thấy cửa sổ: {body.title}")
-        info = tele_npc(
+        info = tele_npc_and_click(
             hwnd,
             body.npc,
             map_name=body.map,
@@ -763,7 +764,16 @@ def tele_npc_api(body: TeleNpcReq):
         )
         _last.clear()
         _last.update(info)
+        if not info.get("ok"):
+            walk = info.get("walk") or {}
+            raise HTTPException(
+                409,
+                "Chưa tới được NPC: "
+                f"còn {walk.get('remaining')} đơn vị tới {info.get('target')}",
+            )
         return {"ok": True, "result": info}
+    except HTTPException:
+        raise
     except SystemExit as e:
         raise HTTPException(400, str(e)) from e
     except Exception as e:

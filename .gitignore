@@ -40,3 +40,8 @@ decompiled_refs/
 design-system/
 ui/next-env.d.ts
 ui/tsconfig.tsbuildinfo
+# Real account data (logins/hashes) stays local only — never commit to the public repo
+account/link_account.xlsx
+account/account.json
+account/autoAccount.xlsx
+backup/launch_config.json

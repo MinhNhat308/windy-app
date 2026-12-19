@@ -1531,14 +1531,13 @@ class autoThaiCo:
         return False
 
     def clickNpcForNhan(self, hwnd):
-        """Open the Thái Cổ Ma Thần dialog the way the Tele tab does.
+        """Open the Thái Cổ Ma Thần dialog.
 
-        Clicking the boss sprite while the character is standing *on* it is a
-        ground click: measured live, one such click walked the character 111
-        map units and, once, walked it through the map gate onto map 30. The
-        teleport stack already solves this — `tele_npc_and_click` keeps
-        writing the destination XY (sticky hold) while it lands and clicks, so
-        the sprite click registers instead of turning into a walk.
+        `tele_npc_and_click` walks the character next to the boss and only then
+        clicks the sprite (`click_npc=True`), because a click on the boss while
+        the character stands on it is a ground click — measured live, one such
+        click walked the character 111 map units and once carried it through the
+        map gate onto map 30.
 
         Returns True when the "Rời khỏi" dialog chrome is on screen.
         """
