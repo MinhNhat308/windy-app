@@ -28,6 +28,7 @@ from daily_nang_no import claim_activity_rewards
 from daily_tinh_linh import feed_spirit
 from daily_thoi_trang import run as run_thoi_trang
 from daily_tu_hanh import run as run_tu_hanh
+from daily_tiem_thuoc import run as run_tiem_thuoc
 from htpb_run import run as run_htpb
 from npc_data import load_npc_data
 from tele_npc_fast import (
@@ -400,6 +401,54 @@ class _FarmRunner:
 
 _farm = _FarmRunner()
 
+
+class _BossRunner:
+    """Auto boss tộc worker: quét sáu tộc, đánh quái sự kiện khi thấy."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._bot = None
+        self._lines: list[str] = []
+
+    def log(self, msg: str) -> None:
+        text = str(msg).rstrip()
+        if not text:
+            return
+        with self._lock:
+            self._lines.append(text)
+            if len(self._lines) > 300:
+                del self._lines[:-300]
+
+    def snapshot(self) -> dict[str, Any]:
+        bot = self._bot
+        base = bot.snapshot() if bot is not None else {"running": False}
+        with self._lock:
+            base["log"] = list(self._lines[-80:])
+        return base
+
+    def start(self, title: str, maps=None, channel: int = 0,
+              forever: bool = True, hold_turns: bool = True) -> None:
+        with self._lock:
+            if self._bot is not None and self._bot.snapshot().get("running"):
+                raise RuntimeError("Auto Boss Tộc đang chạy")
+            self._lines = []
+        import auto_boss_toc
+        bot = auto_boss_toc.AutoBossToc(
+            title, maps=maps, channel=channel, forever=forever,
+            hold_turns=hold_turns, on_log=self.log,
+        )
+        self._bot = bot
+        bot.start()
+
+    def stop(self) -> None:
+        bot = self._bot
+        if bot is not None:
+            bot.stop()
+        self._bot = None
+
+
+_boss = _BossRunner()
+
 COL_TITLE, COL_LINK, COL_GROUP = 0, 1, 2
 
 
@@ -449,6 +498,15 @@ class FarmStartReq(BaseModel):
     maps: list[str] | None = None
     duration_min: float = 0.0
     forever: bool = False
+
+
+class BossStartReq(BaseModel):
+    title: str = "windy"
+    maps: list[str] | None = None
+    # 0 = giữ nguyên kênh hiện tại; 1..8 = đổi sang kênh đó trước khi quét.
+    channel: int = Field(default=0, ge=0, le=8)
+    forever: bool = True
+    hold_turns: bool = True
 
 
 class UpdateApplyReq(BaseModel):
@@ -1075,6 +1133,37 @@ def farm_stop():
     return {"ok": True, "detail": "Đã dừng Auto Farm"}
 
 
+@app.get("/api/boss/maps")
+def boss_maps():
+    """Sáu map tộc và id của chúng, để UI hiện danh sách chọn."""
+    import auto_boss_toc as bt
+    import map_hop
+    return {"maps": [{"name": n, "id": map_hop.map_id(n)} for n in bt.CLAN_MAPS]}
+
+
+@app.get("/api/boss/status")
+def boss_status():
+    return _boss.snapshot()
+
+
+@app.post("/api/boss/start")
+def boss_start(body: BossStartReq):
+    try:
+        _boss.start(body.title, maps=body.maps, channel=body.channel,
+                    forever=body.forever, hold_turns=body.hold_turns)
+        return {"ok": True, "detail": "Auto Boss Tộc đã chạy"}
+    except RuntimeError as e:
+        raise HTTPException(409, str(e)) from e
+    except Exception as e:                          # noqa: BLE001
+        raise HTTPException(500, str(e)) from e
+
+
+@app.post("/api/boss/stop")
+def boss_stop():
+    _boss.stop()
+    return {"ok": True, "detail": "Đã dừng Auto Boss Tộc"}
+
+
 @app.get("/api/client/info")
 def client_info_route(title: str = ""):
     import vpt_toolkit
@@ -1108,10 +1197,11 @@ def daily_run(body: DailyRunReq):
         "htpb": lambda hwnd: run_htpb(hwnd)["summary"],
         "thoi_trang": lambda hwnd: run_thoi_trang(hwnd)["summary"],
         "tu_hanh": lambda hwnd: run_tu_hanh(hwnd, dry_run=body.dry_run)["summary"],
+        "tiem_thuoc": lambda hwnd: run_tiem_thuoc(hwnd, dry_run=body.dry_run)["summary"],
     }
     selected = list(dict.fromkeys(body.selected))
     if not any(quest in handlers for quest in selected):
-        raise HTTPException(400, "Chưa có nhiệm vụ đã chọn nào chạy được. Hãy chọn Trị An, Nhận quà, Nuôi tinh linh, Tự động hoàn thành phụ bản, Rút thưởng thời trang hoặc Tự động tu hành.")
+        raise HTTPException(400, "Chưa có nhiệm vụ đã chọn nào chạy được. Hãy chọn Trị An, Nhận quà, Nuôi tinh linh, Tự động hoàn thành phụ bản, Rút thưởng thời trang, Tự động tu hành hoặc Tiệm Thuốc.")
     if not _lock.acquire(blocking=False):
         raise HTTPException(409, "Windy đang thao tác trong game — đợi xong rồi thử lại.")
     try:

@@ -14,6 +14,7 @@ const groups = [
     ["daily_rewards", "Nhận / Rút quà hằng ngày"],
     ["htpb", "Auto Tự động hoàn thành phụ bản"],
     ["tu_hanh", "Auto Hoàn thành Nhiệm vụ Tu hành"],
+    ["tiem_thuoc", "Auto Nhiệm vụ Tiệm Thuốc"],
     ["tru_ma", "Auto Trừ Ma"], ["tri_an", "Auto Trị An"],
     ["than_tu", "Auto Thần Tu"], ["guild_quest", "Auto Q Bang"],
     ["rounds_200", "Nhiệm vụ 200 vòng"], ["handbook", "Auto Sổ Tay"],
@@ -30,13 +31,13 @@ const groups = [
 ];
 const questNames = new Map(groups.flatMap(({ quests }) => quests.map(([id, name]) => [id, name] as const)));
 const ids = [
-  "daily_rewards", "htpb", "tu_hanh", "tru_ma", "tri_an", "than_tu", "guild_quest",
+  "daily_rewards", "htpb", "tu_hanh", "tiem_thuoc", "tru_ma", "tri_an", "than_tu", "guild_quest",
   "nuoi_tinh_linh", "pet_rounds", "pet_battle", "rounds_200", "tower", "pet_tower",
   "handbook", "thoi_trang", "exchange_activity", "exchange_voucher",
 ];
 const materialIds = groups[2].quests.map(([id]) => id).filter((id) => id !== "thoi_trang");
 // Quests with a real backend handler wired in api_server.daily_run.
-const IMPLEMENTED = new Set(["tri_an", "daily_rewards", "nuoi_tinh_linh", "htpb", "thoi_trang", "tu_hanh"]);
+const IMPLEMENTED = new Set(["tri_an", "daily_rewards", "nuoi_tinh_linh", "htpb", "thoi_trang", "tu_hanh", "tiem_thuoc"]);
 const ADMIN_NOTE: Record<string, string> = {
   tri_an: "Đến bước chọn [Vòng]",
   daily_rewards: "Mở Z · nhận 5 mốc",
@@ -44,6 +45,7 @@ const ADMIN_NOTE: Record<string, string> = {
   htpb: "Icon HUD · bỏ qua nếu thiếu VIP Lam",
   thoi_trang: "Phím C · Tủ đồ · chỉ lượt free",
   tu_hanh: "NPC Vô Ưu Tộc · tiêu 200.000 bạc",
+  tiem_thuoc: "OCR đích · hái 5 Hóa Kinh Cúc · trả Bác Sĩ Vương (2 vòng/ngày)",
 };
 const storageKey = "windy.daily-quests.v1";
 
@@ -92,9 +94,9 @@ export function DailyQuestPanel() {
 
   async function run(dryRun = false) {
     setRunning(true);
-    setStatus(dryRun ? "Đang kiểm tra trạng thái Tu hành (không tiêu bạc)…" : "Đang chạy Q Ngày…");
+    setStatus(dryRun ? "Đang kiểm tra trạng thái Tu hành / Tiệm Thuốc (không tốn gì)…" : "Đang chạy Q Ngày…");
     try {
-      const { results } = await api.runDaily(title.trim(), dryRun ? ["tu_hanh"] : queue, dryRun);
+      const { results } = await api.runDaily(title.trim(), dryRun ? ["tu_hanh", "tiem_thuoc"] : queue, dryRun);
       const last = results.find((item) => item.status !== "skipped");
       const skipped = results.filter((item) => item.status === "skipped").length;
       setStatus([last?.detail, skipped ? `Bỏ qua ${skipped} mục chưa triển khai.` : ""].filter(Boolean).join(" "));
@@ -112,7 +114,7 @@ export function DailyQuestPanel() {
           <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
             <CalendarCheck className="size-6 text-primary" /> Auto Q Ngày
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">Trị An: dịch chuyển tới Trưởng Cận Vệ Đông Huyền, mở hội thoại và chọn nhiệm vụ [Vòng] bằng click nền.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Trị An: dịch chuyển tới Trưởng Cận Vệ Đông Huyền, mở hội thoại và chọn nhiệm vụ [Vòng] bằng click nền. Tiệm Thuốc: OCR dòng đích để biết Kỵ Bình Nguyên / Lê Dương Đảo, hái 5 Hóa Kinh Cúc rồi trả tại Bác Sĩ Vương.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="secondary">Đã chọn {selected.length}/{ids.length}</Badge>
@@ -130,7 +132,7 @@ export function DailyQuestPanel() {
             {running ? "Đang chạy…" : "Chạy Q Ngày"}
           </Button>
           <Button variant="outline" disabled={!ready || running || !title.trim()} onClick={() => void run(true)}>
-            Kiểm tra Tu hành
+            Kiểm tra Tu hành / Tiệm Thuốc
           </Button>
         </div>
         <p role="status" className="w-full text-sm text-muted-foreground" hidden={!status}>{status}</p>
