@@ -1,3 +1,4 @@
-Windy - VPT App v1.2.5
-- Hien thi phien ban (v1.2.5) ngay tren header de biet dang chay ban nao
-- /api/health tra version
+Windy - VPT App v1.2.7
+- Auto Q Ngay: them Nhiem vu Tiem Thuoc (2 vong/ngay)
+- OCR dong dich de biet Ky Binh Nguyen hay Le Duong Dao
+- Hai 5 Hoa Kinh Cuc, tra tai Tiem Thuoc Bac Si Vuong
