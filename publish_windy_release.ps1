@@ -120,16 +120,20 @@ $entryExe = [string]$config.entry_exe
 if ([string]::IsNullOrWhiteSpace($entryExe)) { $entryExe = 'Windy - VPT App.exe' }
 
 $packageUrl = "https://github.com/$targetRepo/releases/download/$tag/$($zip.Name)"
+$notesPath = Join-Path $PSScriptRoot 'release_notes.txt'
+$notesText = if (Test-Path $notesPath) { [System.IO.File]::ReadAllText($notesPath) } else { "Windy - VPT App $version" }
+$tempManifestPath = Join-Path $env:TEMP 'update_manifest.json'
 $manifest = @{
     version = $version
     package_url = $packageUrl
     entry_folder = $entryFolder
     entry_exe = $entryExe
-    notes = (Get-Content (Join-Path $PSScriptRoot 'release_notes.txt') -Raw)
+    notes = $notesText
 }
 
-$tempManifestPath = Join-Path $env:TEMP 'update_manifest.json'
-$manifest | ConvertTo-Json -Depth 5 | Set-Content -Path $tempManifestPath -Encoding UTF8
+# Write UTF-8 without BOM so the updater's JSON parser accepts it.
+$manifestJson = $manifest | ConvertTo-Json -Depth 5
+[System.IO.File]::WriteAllText($tempManifestPath, $manifestJson, (New-Object System.Text.UTF8Encoding($false)))
 
 Ensure-GhAuth
 
