@@ -69,6 +69,11 @@ function Find-LatestZip {
         Sort-Object LastWriteTime -Descending |
         Select-Object -First 1
     if ($null -eq $zip) {
+        $zip = Get-ChildItem -Path $PSScriptRoot -Filter 'Windy-VPT-Release.zip' |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+    }
+    if ($null -eq $zip) {
         throw "No release zip found."
     }
     return $zip
@@ -101,6 +106,13 @@ $version = Get-AppVersion
 $tag = "v$version"
 $releaseName = "Windy - VPT App $version"
 $zip = Find-LatestZip
+# Keep the exact filename that build_windy_release.bat produced, but tag it
+# with the version so multiple releases don't overwrite the same asset name.
+$zipAssetName = "Windy-VPT-Release-$tag.zip"
+if ($zip.Name -ne $zipAssetName) {
+    Move-Item -Path $zip.FullName -Destination (Join-Path $PSScriptRoot $zipAssetName) -Force
+    $zip = Get-Item (Join-Path $PSScriptRoot $zipAssetName)
+}
 
 $entryFolder = [string]$config.entry_folder
 if ([string]::IsNullOrWhiteSpace($entryFolder)) { $entryFolder = 'Windy - VPT App' }
