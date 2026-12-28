@@ -202,6 +202,58 @@ def health():
     return out
 
 
+_REL_CACHE: dict[str, Any] = {"ts": 0, "data": None}
+GITHUB_REPO = os.environ.get("WINDY_GITHUB_REPO", "MinhNhat308/windy-app")
+
+
+@app.get("/api/release/latest")
+def latest_release():
+    """Lấy thông tin bản tải mới nhất real-time từ GitHub Releases (cache 60s)."""
+    now = _now()
+    if _REL_CACHE["data"] and (now - _REL_CACHE["ts"]) < 60:
+        return _REL_CACHE["data"]
+    import urllib.request
+
+    fallback = {
+        "ok": True,
+        "version": "latest",
+        "name": "Windy VPT App",
+        "download_url": f"https://github.com/{GITHUB_REPO}/releases/latest",
+        "release_page": f"https://github.com/{GITHUB_REPO}/releases/latest",
+        "size_mb": 0,
+        "published_at": "",
+    }
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest",
+            headers={"Accept": "application/vnd.github+json", "User-Agent": "windy-vpt-server"},
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            rel = json.loads(resp.read().decode("utf-8"))
+        dl_url = rel.get("html_url") or fallback["download_url"]
+        size_mb = 0.0
+        for a in rel.get("assets") or []:
+            nm = str(a.get("name") or "").lower()
+            if nm.endswith(".zip") or nm.endswith(".exe"):
+                dl_url = a.get("browser_download_url") or dl_url
+                size_mb = round(float(a.get("size") or 0) / (1024 * 1024), 1)
+                break
+        data = {
+            "ok": True,
+            "version": str(rel.get("tag_name") or "latest"),
+            "name": str(rel.get("name") or "Windy VPT App"),
+            "download_url": dl_url,
+            "release_page": str(rel.get("html_url") or fallback["release_page"]),
+            "size_mb": size_mb,
+            "published_at": str(rel.get("published_at") or ""),
+        }
+        _REL_CACHE["ts"] = now
+        _REL_CACHE["data"] = data
+        return data
+    except Exception:
+        return fallback
+
+
 @app.get("/api/plans")
 def get_plans():
     return {
@@ -616,6 +668,163 @@ loadAll();
 </body>
 </html>
 """
+
+
+LANDING_HTML = """<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Windy VPT — Auto Vua Pháp Thuật Thông Minh & Chạy Nền</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: radial-gradient(circle at top, #172554 0%, #090d1a 55%, #050811 100%); color:#f1f5f9; min-height:100vh; }
+  .wrap { max-width:1060px; margin:0 auto; padding:28px 18px 64px; }
+  nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:44px; }
+  .brand { font-weight:800; font-size:20px; letter-spacing:-0.02em; color:#38bdf8; display:flex; align-items:center; gap:8px; }
+  .pill { font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); }
+  .hero { text-align:center; padding:26px 12px 42px; }
+  .hero h1 { font-size:clamp(30px,5vw,48px); margin:14px 0 12px; line-height:1.12; background:linear-gradient(90deg,#fff,#7dd3fc,#38bdf8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color:#94a3b8; font-size:16px; max-width:650px; margin:0 auto 28px; line-height:1.6; }
+  .dl-box { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .btn-dl { display:inline-flex; align-items:center; gap:10px; padding:16px 34px; border-radius:16px; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; font-weight:700; font-size:17px; text-decoration:none; box-shadow:0 12px 35px rgba(37,99,235,0.45); transition:transform .15s, box-shadow .15s; }
+  .btn-dl:hover { transform:translateY(-2px); box-shadow:0 16px 42px rgba(56,189,248,0.55); }
+  .meta { font-size:13px; color:#94a3b8; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:34px 0 46px; }
+  .feat { background:rgba(30,41,59,0.55); border:1px solid rgba(148,163,184,0.16); border-radius:16px; padding:18px; backdrop-filter:blur(8px); }
+  .feat h3 { margin:0 0 6px; font-size:15px; color:#e2e8f0; }
+  .feat p { margin:0; font-size:13px; color:#94a3b8; line-height:1.5; }
+  .sec-title { text-align:center; font-size:24px; margin:0 0 8px; }
+  .sec-sub { text-align:center; color:#94a3b8; font-size:14px; margin:0 0 24px; }
+  .prices { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .pcard { background:rgba(15,23,42,0.8); border:1px solid rgba(148,163,184,0.2); border-radius:18px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+  .pcard.hot { border-color:#38bdf8; box-shadow:0 0 30px rgba(56,189,248,0.18); }
+  .pcard .price { font-size:28px; font-weight:800; color:#38bdf8; margin:10px 0 6px; }
+  .pcard ul { padding-left:18px; margin:10px 0 18px; color:#cbd5e1; font-size:13px; line-height:1.7; }
+  .btn-buy { width:100%; padding:11px; border-radius:12px; border:none; background:#0ea5e9; color:#fff; font-weight:700; font-size:14px; cursor:pointer; }
+  .btn-buy:hover { background:#0284c7; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.72); display:none; align-items:center; justify-content:center; padding:16px; z-index:99; backdrop-filter:blur(4px); }
+  .modal { background:#0f172a; border:1px solid #334155; border-radius:18px; max-width:420px; width:100%; padding:22px; text-align:center; }
+  .modal img { width:220px; height:220px; background:#fff; padding:6px; border-radius:14px; margin:12px 0; }
+  code { background:#1e293b; padding:3px 8px; border-radius:6px; color:#fbbf24; font-weight:700; }
+  footer { text-align:center; margin-top:52px; font-size:12px; color:#64748b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">⚡ Windy VPT <span class="pill" id="ver_pill">Auto Update</span></div>
+    <a href="#pricing" style="color:#7dd3fc;text-decoration:none;font-size:14px;font-weight:600">Bảng giá & Mua Key</a>
+  </nav>
+
+  <section class="hero">
+    <span class="pill">Chạy nền không chiếm chuột · Tự động cập nhật</span>
+    <h1>Auto Vua Pháp Thuật<br/>Mượt, Chuẩn & Nhanh Nhất</h1>
+    <p>Hỗ trợ đầy đủ Auto Thái Cổ, Sinh Vật Hải Dương (Đảo Key tổ đội), Bắt Pet & Dung Hợp Pet, Auto Q Ngày, Tối ưu giảm lag. Mở nhiều tab game chơi thoải mái, cấp Key tự động qua VietQR trong 10 giây.</p>
+    <div class="dl-box">
+      <a id="dl_btn" class="btn-dl" href="https://github.com/MinhNhat308/windy-app/releases/latest" target="_blank">
+        ⬇ Tải Windy VPT mới nhất
+      </a>
+      <div class="meta" id="dl_meta">Đang kiểm tra phiên bản mới nhất từ GitHub Releases...</div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="feat"><h3>⚡ Chạy nền 100% (PostMessage)</h3><p>Không chiếm chuột, không cướp tiêu điểm — bạn vừa xem phim làm việc vừa treo auto thoải mái.</p></div>
+    <div class="feat"><h3>🎯 Tele chuẩn 0.0 & Đọc RAM</h3><p>Nhận diện trạng thái trận qua RAM tức thì, bỏ thời gian chờ thừa, tự bấm Auto ngay khi vào trận.</p></div>
+    <div class="feat"><h3>🐾 Bắt Pet & Dung Hợp chuẩn xác</h3><p>Tự phân loại phẩm chất Trắng/Lục/Lam, ghép đúng 5 con cùng loài, chỉ dùng đồ bắt khi tỷ lệ thấp.</p></div>
+    <div class="feat"><h3>🔄 Tự động cập nhật (Auto-Update)</h3><p>Mỗi khi có bản vá lỗi hoặc sự kiện mới, App tự báo cập nhật — không cần tải lại thủ công.</p></div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="sec-title">Bảng giá License Key</h2>
+    <p class="sec-sub">Thanh toán VietQR Techcombank tự động 24/7 — cấp Key ngay sau 5–15 giây</p>
+    <div class="prices" id="price_grid"></div>
+  </section>
+
+  <footer>Windy VPT Ops · Hỗ trợ thanh toán VietQR tự động 24/7</footer>
+</div>
+
+<div class="modal-bg" id="qr_modal">
+  <div class="modal">
+    <h3 id="m_title" style="margin:0 0 4px;color:#38bdf8">Thanh toán VietQR</h3>
+    <div id="m_sub" style="font-size:13px;color:#94a3b8"></div>
+    <img id="m_img" src="" alt="VietQR" />
+    <div style="font-size:13px;line-height:1.7">
+      <div>Ngân hàng: <b id="m_bank"></b> · STK: <code id="m_acc"></code></div>
+      <div>Số tiền: <b id="m_amt" style="color:#4ade80"></b></div>
+      <div>Nội dung CK: <code id="m_code"></code></div>
+    </div>
+    <div id="m_status" style="margin-top:12px;font-size:13px;color:#fbbf24">⏳ Đang tự động chờ giao dịch...</div>
+    <button onclick="closeModal()" style="margin-top:14px;padding:8px 18px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;cursor:pointer">Đóng</button>
+  </div>
+</div>
+
+<script>
+let pollId = null;
+fetch("/api/release/latest").then(r => r.json()).then(d => {
+  if (d.download_url) document.getElementById("dl_btn").href = d.download_url;
+  document.getElementById("ver_pill").textContent = d.version || "Latest";
+  document.getElementById("dl_btn").textContent = `⬇ Tải Windy VPT (${d.version || "mới nhất"})`;
+  document.getElementById("dl_meta").textContent = d.size_mb
+    ? `Windows 10/11 · ${d.size_mb} MB · Giải nén là chạy ngay (đã kèm Flash & OCR)`
+    : `Windows 10/11 · Giải nén là chạy ngay (đã kèm Flash & OCR)`;
+}).catch(() => {});
+
+fetch("/api/plans").then(r => r.json()).then(d => {
+  const grid = document.getElementById("price_grid");
+  grid.innerHTML = (d.plans || []).map((p, idx) => `
+    <div class="pcard ${p.id === 'team3_30' ? 'hot' : ''}">
+      <div>
+        <div style="font-weight:700;font-size:16px">${p.name}</div>
+        <div class="price">${Number(p.amount_vnd).toLocaleString('vi-VN')}đ</div>
+        <div style="font-size:12px;color:#94a3b8">${p.days} ngày · ${p.max_windows >= 99 ? 'Không giới hạn cửa sổ' : p.max_windows + ' cửa sổ auto cùng lúc'}</div>
+        <ul>
+          <li>${p.desc}</li>
+          <li>Vẫn mở nhiều tab game chơi tay tự do</li>
+          <li>Cấp Key tự động trong 10 giây</li>
+        </ul>
+      </div>
+      <button class="btn-buy" onclick="buyPlan('${p.id}')">Mua ngay bằng QR</button>
+    </div>`).join("");
+});
+
+async function buyPlan(planId) {
+  const r = await fetch("/api/order/create", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ plan_id: planId }) });
+  const d = await r.json();
+  if (!d.ok) return alert(d.detail || "Lỗi tạo đơn");
+  document.getElementById("m_title").textContent = d.plan.name;
+  document.getElementById("m_sub").textContent = "Quét mã QR bằng app ngân hàng để nhận Key tự động";
+  document.getElementById("m_img").src = d.qr_url;
+  document.getElementById("m_bank").textContent = d.bank_name;
+  document.getElementById("m_acc").textContent = d.bank_account;
+  document.getElementById("m_amt").textContent = Number(d.amount_vnd).toLocaleString("vi-VN") + "đ";
+  document.getElementById("m_code").textContent = d.order_code;
+  document.getElementById("m_status").innerHTML = "⏳ Đang tự động chờ giao dịch...";
+  document.getElementById("qr_modal").style.display = "flex";
+  if (pollId) clearInterval(pollId);
+  pollId = setInterval(async () => {
+    const s = await fetch("/api/order/status/" + d.order_code).then(x => x.json()).catch(() => null);
+    if (s && s.status === "paid" && s.issued_key) {
+      clearInterval(pollId);
+      document.getElementById("m_status").innerHTML =
+        `<div style="color:#4ade80;font-weight:700">✅ Thanh toán thành công! Key của bạn:<br/><code style="font-size:16px">${s.issued_key}</code><br/><span style="font-size:12px;color:#cbd5e1">Copy Key này dán vào mục Bản quyền trong App nhé!</span></div>`;
+    }
+  }, 3000);
+}
+function closeModal() {
+  if (pollId) clearInterval(pollId);
+  document.getElementById("qr_modal").style.display = "none";
+}
+</script>
+</body>
+</html>
+"""
+
+
+@app.get("/", response_class=HTMLResponse)
+def landing_page():
+    return LANDING_HTML
 
 
 @app.get("/admin", response_class=HTMLResponse)
