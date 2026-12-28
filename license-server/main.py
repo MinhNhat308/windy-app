@@ -195,7 +195,11 @@ class AdminExtendReq(BaseModel):
 # --- Public / Client Endpoints ---
 @app.get("/api/health")
 def health():
-    return {"ok": True, "ts": _now(), "db": store.kind}
+    out: dict[str, Any] = {"ok": True, "ts": _now(), "db": store.kind}
+    err = getattr(store, "fallback_error", "")
+    if err:
+        out["mongo_error"] = err
+    return out
 
 
 @app.get("/api/plans")

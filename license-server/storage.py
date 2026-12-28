@@ -236,5 +236,11 @@ class _SQLStore:
 
 def create_store():
     if MONGODB_URI:
-        return _MongoStore(MONGODB_URI, MONGODB_DB)
+        try:
+            return _MongoStore(MONGODB_URI, MONGODB_DB)
+        except Exception as ex:
+            print(f"[storage] WARNING: MongoDB failed ({ex}); falling back to SQLite", flush=True)
+            s = _SQLStore()
+            s.fallback_error = str(ex)
+            return s
     return _SQLStore()
