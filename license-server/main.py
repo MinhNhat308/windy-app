@@ -560,12 +560,14 @@ ADMIN_HTML = """<!doctype html>
 <body>
 <div class="wrap">
   <h1>Windy VPT — Quản trị License Key & Thanh toán QR</h1>
-  <div class="card row">
-    <input id="tok" type="password" placeholder="Admin Token" style="min-width:240px" />
-    <button onclick="loadAll()">Đăng nhập / Tải lại</button>
-    <span id="msg" style="color:#fbbf24;font-size:13px"></span>
+  <div class="card row" id="login_box">
+    <input id="tok" type="password" placeholder="Nhập mật khẩu Admin Token..." autocomplete="current-password" style="min-width:260px" onkeydown="if(event.key==='Enter')loadAll()" />
+    <button onclick="loadAll()">Đăng nhập</button>
+    <button id="btn_logout" class="danger" style="display:none" onclick="logout()">Đăng xuất</button>
+    <span id="msg" style="color:#fbbf24;font-size:13px">Vui lòng nhập Admin Token để truy cập.</span>
   </div>
 
+  <div id="admin_panel" style="display:none">
   <div class="card">
     <h3 style="margin:0 0 10px">Tạo Key mới (Tặng bạn bè toàn quyền / Cấp khách)</h3>
     <div class="row" style="margin-bottom:8px">
@@ -608,20 +610,46 @@ ADMIN_HTML = """<!doctype html>
       <tbody id="tb_ord"></tbody>
     </table>
   </div>
+  </div>
 </div>
 <script>
 const $ = id => document.getElementById(id);
-$("tok").value = localStorage.getItem("wnd_adm_tok") || "windy-admin-2026";
+const savedTok = sessionStorage.getItem("wnd_adm_tok") || "";
+$("tok").value = savedTok;
 const hdr = () => ({ "Content-Type": "application/json", "X-Admin-Token": $("tok").value.trim() });
 const fmtDate = ts => new Date(ts * 1000).toLocaleString("vi-VN");
 
+function logout() {
+  sessionStorage.removeItem("wnd_adm_tok");
+  $("tok").value = "";
+  $("admin_panel").style.display = "none";
+  $("btn_logout").style.display = "none";
+  $("tb_lic").innerHTML = "";
+  $("tb_ord").innerHTML = "";
+  $("msg").textContent = "Đã đăng xuất.";
+}
+
 async function loadAll() {
-  localStorage.setItem("wnd_adm_tok", $("tok").value.trim());
-  $("msg").textContent = "Đang tải...";
+  const tok = $("tok").value.trim();
+  if (!tok) {
+    $("admin_panel").style.display = "none";
+    $("msg").textContent = "Vui lòng nhập Admin Token!";
+    return;
+  }
+  $("msg").textContent = "Đang xác thực...";
   const r = await fetch("/api/admin/overview", { headers: hdr() });
-  if (!r.ok) { $("msg").textContent = "Sai Admin Token!"; return; }
+  if (!r.ok) {
+    sessionStorage.removeItem("wnd_adm_tok");
+    $("admin_panel").style.display = "none";
+    $("btn_logout").style.display = "none";
+    $("msg").textContent = "Sai Admin Token!";
+    return;
+  }
+  sessionStorage.setItem("wnd_adm_tok", tok);
+  $("admin_panel").style.display = "block";
+  $("btn_logout").style.display = "inline-block";
   const d = await r.json();
-  $("msg").textContent = `DB: ${d.db} · ${d.licenses.length} key, ${d.orders.length} đơn.`;
+  $("msg").textContent = `Đã đăng nhập · DB: ${d.db} · ${d.licenses.length} key, ${d.orders.length} đơn.`;
   $("tb_lic").innerHTML = d.licenses.map(l => `
     <tr>
       <td><code>${l.key}</code></td>
@@ -677,7 +705,7 @@ async function resetHwid(k) { await fetch(`/api/admin/keys/${k}/reset-hwid`, { m
 async function extendKey(k) { await fetch(`/api/admin/keys/${k}/extend`, { method:"POST", headers:hdr(), body: JSON.stringify({ days: 30 }) }); loadAll(); }
 async function revokeKey(k) { if (confirm("Thu hồi key " + k + "?")) { await fetch(`/api/admin/keys/${k}/revoke`, { method:"POST", headers:hdr() }); loadAll(); } }
 async function approveOrder(c) { await fetch(`/api/admin/orders/${c}/approve`, { method:"POST", headers:hdr() }); loadAll(); }
-loadAll();
+if (savedTok) loadAll();
 </script>
 </body>
 </html>
