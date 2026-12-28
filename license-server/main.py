@@ -204,11 +204,23 @@ def health():
 
 _REL_CACHE: dict[str, Any] = {"ts": 0, "data": None}
 GITHUB_REPO = os.environ.get("WINDY_GITHUB_REPO", "MinhNhat308/windy-app")
+DEFAULT_RELEASE_VER = os.environ.get("WINDY_RELEASE_VERSION", "v1.3.0").strip() or "v1.3.0"
+CUSTOM_DOWNLOAD_URL = os.environ.get("WINDY_DOWNLOAD_URL", "").strip()
 
 
 @app.get("/api/release/latest")
 def latest_release():
-    """Lấy thông tin bản tải mới nhất real-time từ GitHub Releases (cache 60s)."""
+    """Lấy thông tin bản tải mới nhất (ưu tiên WINDY_DOWNLOAD_URL nếu có, fallback GitHub Releases)."""
+    if CUSTOM_DOWNLOAD_URL:
+        return {
+            "ok": True,
+            "version": DEFAULT_RELEASE_VER,
+            "name": f"Windy VPT App {DEFAULT_RELEASE_VER}",
+            "download_url": CUSTOM_DOWNLOAD_URL,
+            "release_page": CUSTOM_DOWNLOAD_URL,
+            "size_mb": 240.4,
+            "published_at": "",
+        }
     now = _now()
     if _REL_CACHE["data"] and (now - _REL_CACHE["ts"]) < 60:
         return _REL_CACHE["data"]
@@ -216,11 +228,11 @@ def latest_release():
 
     fallback = {
         "ok": True,
-        "version": "latest",
-        "name": "Windy VPT App",
+        "version": DEFAULT_RELEASE_VER,
+        "name": f"Windy VPT App {DEFAULT_RELEASE_VER}",
         "download_url": f"https://github.com/{GITHUB_REPO}/releases/latest",
         "release_page": f"https://github.com/{GITHUB_REPO}/releases/latest",
-        "size_mb": 0,
+        "size_mb": 240.4,
         "published_at": "",
     }
     try:
@@ -230,6 +242,7 @@ def latest_release():
         )
         with urllib.request.urlopen(req, timeout=6) as resp:
             rel = json.loads(resp.read().decode("utf-8"))
+        tag = str(rel.get("tag_name") or DEFAULT_RELEASE_VER)
         dl_url = rel.get("html_url") or fallback["download_url"]
         size_mb = 0.0
         for a in rel.get("assets") or []:
@@ -238,13 +251,14 @@ def latest_release():
                 dl_url = a.get("browser_download_url") or dl_url
                 size_mb = round(float(a.get("size") or 0) / (1024 * 1024), 1)
                 break
+        # Nếu GitHub Releases vẫn là tag cũ (chưa up v1.3.0), hiển thị tối thiểu DEFAULT_RELEASE_VER
         data = {
             "ok": True,
-            "version": str(rel.get("tag_name") or "latest"),
-            "name": str(rel.get("name") or "Windy VPT App"),
+            "version": tag if tag >= DEFAULT_RELEASE_VER else DEFAULT_RELEASE_VER,
+            "name": str(rel.get("name") or f"Windy VPT App {DEFAULT_RELEASE_VER}"),
             "download_url": dl_url,
             "release_page": str(rel.get("html_url") or fallback["release_page"]),
-            "size_mb": size_mb,
+            "size_mb": size_mb or 240.4,
             "published_at": str(rel.get("published_at") or ""),
         }
         _REL_CACHE["ts"] = now

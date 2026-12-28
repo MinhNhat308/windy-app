@@ -1,4 +1,5 @@
-Windy - VPT App v1.2.7
-- Auto Q Ngay: them Nhiem vu Tiem Thuoc (2 vong/ngay)
-- OCR dong dich de biet Ky Binh Nguyen hay Le Duong Dao
-- Hai 5 Hoa Kinh Cuc, tra tai Tiem Thuoc Bac Si Vuong
+Windy - VPT App v1.3.0
+- Hệ thống Bản quyền License Key theo HWID + giới hạn số cửa sổ chạy Auto + thanh toán VietQR tự động
+- Tối ưu Auto Thái Cổ & Auto Sinh Vật Hải Dương / Cua (tele 0.0u không lỗi bay, đọc RAM in_battle tức thì, bỏ khóa chờ 8s)
+- Nâng cấp toàn diện Auto Bắt Pet & Dung Hợp Pet (lọc phẩm chất Trắng/Lục/Lam, ghép đúng 5 con cùng loài, tự dùng đồ khi tỷ lệ thấp)
+- Thêm nút Tối ưu giảm lag trong Thiết lập game & sửa Auto Tinh Cung / PB Chọn Lọc
