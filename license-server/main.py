@@ -1,21 +1,22 @@
-"""Windy VPT License & VietQR Payment Server (FastAPI + SQLite).
+"""Windy VPT License & VietQR Payment Server (FastAPI + MongoDB / PostgreSQL / SQLite).
 
 Tính năng:
+  - Lưu trữ tự động theo biến môi trường: MONGODB_URI (MongoDB Atlas) -> DATABASE_URL (PostgreSQL) -> SQLite.
   - Quản lý Key theo HWID (số máy), max_windows (1 / 3 / 99), hạn sử dụng, 1 phiên online/key.
   - Tạo đơn thanh toán VietQR tự động cho Techcombank 9528677537.
-  - Webhook nhận tiền tự động tương thích SePay & Casso (/api/webhook/sepay).
-  - Trang quản trị Admin tích hợp (/admin) để tạo key người quen, reset HWID, gia hạn, duyệt đơn tay.
+  - Webhook nhận tiền tự động tương thích SePay (HMAC-SHA256 & Apikey) & Casso.
+  - Trang quản trị Admin tích hợp (/admin) với nút tạo nhanh Key Free Tặng Bạn Bè (Toàn quyền).
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import hmac
+import json
 import os
 import re
 import secrets
-import sqlite3
 import time
-from datetime import datetime, timedelta, timezone
 from typing import Any
 from urllib.parse import quote
 
@@ -24,13 +25,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-# --- Cấu hình (có thể ghi đè qua biến môi trường khi deploy VPS/Render/Railway) ---
-DB_PATH = os.environ.get(
-    "WINDY_LICENSE_DB",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "licenses.db"),
-)
-DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
-USE_PG = DATABASE_URL.startswith("postgres://") or DATABASE_URL.startswith("postgresql://")
+import storage
+
 ADMIN_TOKEN = os.environ.get("WINDY_ADMIN_TOKEN", "windy-admin-2026")
 WEBHOOK_SECRET = os.environ.get("WINDY_WEBHOOK_SECRET", "windy-sepay-secret-2026")
 SIGNING_SECRET = os.environ.get("WINDY_SIGNING_SECRET", "windy-hmac-secret-2026")
@@ -79,7 +75,7 @@ PLANS: dict[str, dict[str, Any]] = {
     },
 }
 
-app = FastAPI(title="Windy VPT License & VietQR Server", version="1.0.0")
+app = FastAPI(title="Windy VPT License & VietQR Server", version="1.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -88,84 +84,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-class _DBWrapper:
-    """Thin wrapper unifying SQLite (local) and PostgreSQL (DATABASE_URL on Render/Neon/Supabase)."""
-
-    def __init__(self) -> None:
-        self.is_pg = USE_PG
-        if self.is_pg:
-            import psycopg2
-            import psycopg2.extras
-
-            dsn = DATABASE_URL.replace("postgres://", "postgresql://", 1)
-            self._conn = psycopg2.connect(dsn, cursor_factory=psycopg2.extras.RealDictCursor)
-        else:
-            self._conn = sqlite3.connect(DB_PATH, check_same_thread=False)
-            self._conn.row_factory = sqlite3.Row
-
-    def execute(self, sql: str, params: tuple[Any, ...] = ()):
-        if self.is_pg:
-            cur = self._conn.cursor()
-            cur.execute(sql.replace("?", "%s"), params)
-            return cur
-        return self._conn.execute(sql, params)
-
-    def commit(self) -> None:
-        self._conn.commit()
-
-    def close(self) -> None:
-        self._conn.close()
-
-
-def _db() -> _DBWrapper:
-    return _DBWrapper()
-
-
-def _init_db() -> None:
-    conn = _db()
-    try:
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS licenses (
-                key TEXT PRIMARY KEY,
-                plan TEXT NOT NULL,
-                max_windows INTEGER NOT NULL DEFAULT 1,
-                hwid TEXT DEFAULT '',
-                hwid_resets INTEGER NOT NULL DEFAULT 0,
-                expires_at BIGINT NOT NULL,
-                active_session TEXT DEFAULT '',
-                last_seen BIGINT DEFAULT 0,
-                note TEXT DEFAULT '',
-                revoked INTEGER NOT NULL DEFAULT 0,
-                created_at BIGINT NOT NULL
-            )
-            """
-        )
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS orders (
-                order_code TEXT PRIMARY KEY,
-                plan_id TEXT NOT NULL,
-                max_windows INTEGER NOT NULL,
-                days INTEGER NOT NULL,
-                amount_vnd INTEGER NOT NULL,
-                hwid TEXT DEFAULT '',
-                existing_key TEXT DEFAULT '',
-                status TEXT NOT NULL DEFAULT 'pending',
-                issued_key TEXT DEFAULT '',
-                tx_id TEXT DEFAULT '',
-                created_at BIGINT NOT NULL,
-                paid_at BIGINT DEFAULT 0
-            )
-            """
-        )
-        conn.commit()
-    finally:
-        conn.close()
-
-
-_init_db()
+store = storage.create_store()
 
 
 def _now() -> int:
@@ -199,45 +118,45 @@ def _require_admin(token: str | None) -> None:
         raise HTTPException(status_code=401, detail="Sai Admin Token")
 
 
-def _issue_or_extend_for_order(conn: _DBWrapper, order: Any, tx_id: str) -> str:
+def _issue_or_extend_for_order(order: dict[str, Any], tx_id: str) -> str:
     now = _now()
     add_sec = int(order["days"]) * 86400
-    existing_key = (order["existing_key"] or "").strip().upper()
+    existing_key = (order.get("existing_key") or "").strip().upper()
     if existing_key:
-        row = conn.execute("SELECT * FROM licenses WHERE key = ?", (existing_key,)).fetchone()
+        row = store.get_license(existing_key)
         if row is not None:
             base_exp = max(int(row["expires_at"]), now)
             new_exp = base_exp + add_sec
             new_max = max(int(row["max_windows"]), int(order["max_windows"]))
-            conn.execute(
-                "UPDATE licenses SET expires_at = ?, max_windows = ?, plan = ?, revoked = 0 WHERE key = ?",
-                (new_exp, new_max, order["plan_id"], existing_key),
+            store.update_license(
+                existing_key,
+                {"expires_at": new_exp, "max_windows": new_max, "plan": order["plan_id"], "revoked": 0},
             )
-            conn.execute(
-                "UPDATE orders SET status = 'paid', issued_key = ?, tx_id = ?, paid_at = ? WHERE order_code = ?",
-                (existing_key, tx_id, now, order["order_code"]),
+            store.update_order(
+                order["order_code"],
+                {"status": "paid", "issued_key": existing_key, "tx_id": tx_id, "paid_at": now},
             )
             return existing_key
 
     new_key = _gen_key("WND")
-    conn.execute(
-        """
-        INSERT INTO licenses (key, plan, max_windows, hwid, expires_at, note, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-        """,
-        (
-            new_key,
-            order["plan_id"],
-            int(order["max_windows"]),
-            (order["hwid"] or "").strip(),
-            now + add_sec,
-            f"QR Order {order['order_code']}",
-            now,
-        ),
+    store.insert_license(
+        {
+            "key": new_key,
+            "plan": order["plan_id"],
+            "max_windows": int(order["max_windows"]),
+            "hwid": (order.get("hwid") or "").strip(),
+            "hwid_resets": 0,
+            "expires_at": now + add_sec,
+            "active_session": "",
+            "last_seen": 0,
+            "note": f"QR Order {order['order_code']}",
+            "revoked": 0,
+            "created_at": now,
+        }
     )
-    conn.execute(
-        "UPDATE orders SET status = 'paid', issued_key = ?, tx_id = ?, paid_at = ? WHERE order_code = ?",
-        (new_key, tx_id, now, order["order_code"]),
+    store.update_order(
+        order["order_code"],
+        {"status": "paid", "issued_key": new_key, "tx_id": tx_id, "paid_at": now},
     )
     return new_key
 
@@ -262,7 +181,7 @@ class CreateOrderReq(BaseModel):
 
 class AdminCreateKeyReq(BaseModel):
     plan: str = "friend"
-    max_windows: int = 1
+    max_windows: int = 99
     days: int = 30
     note: str = ""
     hwid: str = ""
@@ -276,19 +195,14 @@ class AdminExtendReq(BaseModel):
 # --- Public / Client Endpoints ---
 @app.get("/api/health")
 def health():
-    return {"ok": True, "ts": _now(), "db": "postgres" if USE_PG else "sqlite"}
+    return {"ok": True, "ts": _now(), "db": store.kind}
 
 
 @app.get("/api/plans")
 def get_plans():
     return {
         "ok": True,
-        "bank": {
-            "bin": BANK_BIN,
-            "name": BANK_NAME,
-            "account": BANK_ACCOUNT,
-            "owner": BANK_OWNER,
-        },
+        "bank": {"bin": BANK_BIN, "name": BANK_NAME, "account": BANK_ACCOUNT, "owner": BANK_OWNER},
         "plans": list(PLANS.values()),
     }
 
@@ -300,45 +214,37 @@ def activate_license(body: ActivateReq):
     if not key or not hwid:
         raise HTTPException(status_code=400, detail="Thiếu Key hoặc Mã máy (HWID)")
 
-    conn = _db()
-    try:
-        row = conn.execute("SELECT * FROM licenses WHERE key = ?", (key,)).fetchone()
-        if row is None:
-            raise HTTPException(status_code=404, detail="Key không tồn tại")
-        if int(row["revoked"]):
-            raise HTTPException(status_code=403, detail="Key đã bị thu hồi")
-        now = _now()
-        if int(row["expires_at"]) <= now:
-            raise HTTPException(status_code=403, detail="Key đã hết hạn — vui lòng gia hạn qua QR")
+    row = store.get_license(key)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Key không tồn tại")
+    if int(row.get("revoked") or 0):
+        raise HTTPException(status_code=403, detail="Key đã bị thu hồi")
+    now = _now()
+    if int(row["expires_at"]) <= now:
+        raise HTTPException(status_code=403, detail="Key đã hết hạn — vui lòng gia hạn qua QR")
 
-        bound_hwid = (row["hwid"] or "").strip().upper()
-        if bound_hwid and bound_hwid != hwid:
-            raise HTTPException(
-                status_code=403,
-                detail=f"Key này đã gắn với máy khác ({bound_hwid[:12]}...). Liên hệ Admin để reset HWID.",
-            )
-
-        session_token = secrets.token_hex(24)
-        conn.execute(
-            "UPDATE licenses SET hwid = ?, active_session = ?, last_seen = ? WHERE key = ?",
-            (hwid, session_token, now, key),
+    bound_hwid = (row.get("hwid") or "").strip().upper()
+    if bound_hwid and bound_hwid != hwid:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Key này đã gắn với máy khác ({bound_hwid[:12]}...). Liên hệ Admin để reset HWID.",
         )
-        conn.commit()
-        max_w = int(row["max_windows"])
-        exp = int(row["expires_at"])
-        return {
-            "ok": True,
-            "key": key,
-            "plan": row["plan"],
-            "max_windows": max_w,
-            "hwid": hwid,
-            "expires_at": exp,
-            "days_left": max(0, round((exp - now) / 86400, 1)),
-            "session_token": session_token,
-            "signature": _sign_license(key, hwid, max_w, exp, session_token),
-        }
-    finally:
-        conn.close()
+
+    session_token = secrets.token_hex(24)
+    store.update_license(key, {"hwid": hwid, "active_session": session_token, "last_seen": now})
+    max_w = int(row["max_windows"])
+    exp = int(row["expires_at"])
+    return {
+        "ok": True,
+        "key": key,
+        "plan": row["plan"],
+        "max_windows": max_w,
+        "hwid": hwid,
+        "expires_at": exp,
+        "days_left": max(0, round((exp - now) / 86400, 1)),
+        "session_token": session_token,
+        "signature": _sign_license(key, hwid, max_w, exp, session_token),
+    }
 
 
 @app.post("/api/license/heartbeat")
@@ -346,29 +252,24 @@ def heartbeat(body: HeartbeatReq):
     key = body.key.strip().upper()
     hwid = body.hwid.strip().upper()
     tok = body.session_token.strip()
-    conn = _db()
-    try:
-        row = conn.execute("SELECT * FROM licenses WHERE key = ?", (key,)).fetchone()
-        if row is None or int(row["revoked"]):
-            return {"ok": False, "reason": "Key không hợp lệ hoặc đã bị thu hồi"}
-        now = _now()
-        if int(row["expires_at"]) <= now:
-            return {"ok": False, "reason": "Key đã hết hạn"}
-        if (row["hwid"] or "").strip().upper() != hwid:
-            return {"ok": False, "reason": "Sai mã máy (HWID)"}
-        if (row["active_session"] or "") != tok:
-            return {"ok": False, "reason": "Key đang được mở ở phiên khác"}
-        conn.execute("UPDATE licenses SET last_seen = ? WHERE key = ?", (now, key))
-        conn.commit()
-        return {
-            "ok": True,
-            "plan": row["plan"],
-            "max_windows": int(row["max_windows"]),
-            "expires_at": int(row["expires_at"]),
-            "days_left": max(0, round((int(row["expires_at"]) - now) / 86400, 1)),
-        }
-    finally:
-        conn.close()
+    row = store.get_license(key)
+    if row is None or int(row.get("revoked") or 0):
+        return {"ok": False, "reason": "Key không hợp lệ hoặc đã bị thu hồi"}
+    now = _now()
+    if int(row["expires_at"]) <= now:
+        return {"ok": False, "reason": "Key đã hết hạn"}
+    if (row.get("hwid") or "").strip().upper() != hwid:
+        return {"ok": False, "reason": "Sai mã máy (HWID)"}
+    if (row.get("active_session") or "") != tok:
+        return {"ok": False, "reason": "Key đang được mở ở phiên khác"}
+    store.update_license(key, {"last_seen": now})
+    return {
+        "ok": True,
+        "plan": row["plan"],
+        "max_windows": int(row["max_windows"]),
+        "expires_at": int(row["expires_at"]),
+        "days_left": max(0, round((int(row["expires_at"]) - now) / 86400, 1)),
+    }
 
 
 @app.post("/api/order/create")
@@ -378,27 +279,22 @@ def create_order(body: CreateOrderReq):
         raise HTTPException(status_code=400, detail="Gói không hợp lệ")
     order_code = _gen_order_code()
     now = _now()
-    conn = _db()
-    try:
-        conn.execute(
-            """
-            INSERT INTO orders (order_code, plan_id, max_windows, days, amount_vnd, hwid, existing_key, status, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)
-            """,
-            (
-                order_code,
-                plan["id"],
-                int(plan["max_windows"]),
-                int(plan["days"]),
-                int(plan["amount_vnd"]),
-                body.hwid.strip().upper(),
-                body.existing_key.strip().upper(),
-                now,
-            ),
-        )
-        conn.commit()
-    finally:
-        conn.close()
+    store.insert_order(
+        {
+            "order_code": order_code,
+            "plan_id": plan["id"],
+            "max_windows": int(plan["max_windows"]),
+            "days": int(plan["days"]),
+            "amount_vnd": int(plan["amount_vnd"]),
+            "hwid": body.hwid.strip().upper(),
+            "existing_key": body.existing_key.strip().upper(),
+            "status": "pending",
+            "issued_key": "",
+            "tx_id": "",
+            "created_at": now,
+            "paid_at": 0,
+        }
+    )
     return {
         "ok": True,
         "order_code": order_code,
@@ -414,38 +310,30 @@ def create_order(body: CreateOrderReq):
 
 @app.get("/api/order/status/{order_code}")
 def order_status(order_code: str):
-    code = order_code.strip().upper()
-    conn = _db()
-    try:
-        row = conn.execute("SELECT * FROM orders WHERE order_code = ?", (code,)).fetchone()
-        if row is None:
-            raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng")
-        return {
-            "ok": True,
-            "order_code": row["order_code"],
-            "status": row["status"],
-            "plan_id": row["plan_id"],
-            "max_windows": int(row["max_windows"]),
-            "amount_vnd": int(row["amount_vnd"]),
-            "issued_key": row["issued_key"] or "",
-            "paid_at": int(row["paid_at"] or 0),
-        }
-    finally:
-        conn.close()
+    row = store.get_order(order_code.strip().upper())
+    if row is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng")
+    return {
+        "ok": True,
+        "order_code": row["order_code"],
+        "status": row["status"],
+        "plan_id": row["plan_id"],
+        "max_windows": int(row["max_windows"]),
+        "amount_vnd": int(row["amount_vnd"]),
+        "issued_key": row.get("issued_key") or "",
+        "paid_at": int(row.get("paid_at") or 0),
+    }
 
 
 # --- SePay / Casso Auto Payment Webhook ---
 def _verify_sepay_auth(raw_body: bytes, authorization: str | None, sig_header: str | None) -> bool:
     if not WEBHOOK_SECRET:
         return True
-    # Mode 1: Authorization: Apikey <SECRET> or Bearer <SECRET>
     if authorization:
         provided = authorization.replace("Apikey ", "").replace("Bearer ", "").strip()
         if hmac.compare_digest(provided, WEBHOOK_SECRET):
             return True
-    # Mode 2: HMAC-SHA256 signature header (hex or base64, optional "sha256=" prefix)
     if sig_header:
-        import base64
         sig = sig_header.strip()
         if "=" in sig and sig.lower().startswith("sha256="):
             sig = sig.split("=", 1)[1].strip()
@@ -466,42 +354,34 @@ async def sepay_webhook(
     x_signature: str | None = Header(default=None),
     x_webhook_signature: str | None = Header(default=None),
 ):
-    """Nhận webhook biến động số dư từ SePay (hoặc Casso) cho Techcombank 9528677537."""
     raw_body = await request.body()
     sig_header = x_sepay_signature or x_signature or x_webhook_signature
     if not _verify_sepay_auth(raw_body, authorization, sig_header):
         raise HTTPException(status_code=401, detail="Invalid webhook signature or secret")
 
-    import json as _json
-    payload = _json.loads(raw_body.decode("utf-8"))
-    # Hỗ trợ cả format SePay (object đơn) và Casso ({ "data": [...] })
+    payload = json.loads(raw_body.decode("utf-8"))
     txs = payload.get("data") if isinstance(payload, dict) and isinstance(payload.get("data"), list) else [payload]
 
     processed = []
-    conn = _db()
-    try:
-        for tx in txs:
-            if not isinstance(tx, dict):
-                continue
-            if tx.get("transferType") and str(tx.get("transferType")).lower() != "in":
-                continue
-            amount = int(float(tx.get("transferAmount") or tx.get("amount") or 0))
-            content = str(tx.get("content") or tx.get("description") or "")
-            tx_id = str(tx.get("id") or tx.get("referenceCode") or f"tx-{_now()}")
-            m = re.search(r"WND\s*(\d{6})", content.upper())
-            if not m:
-                continue
-            code = f"WND{m.group(1)}"
-            order = conn.execute("SELECT * FROM orders WHERE order_code = ?", (code,)).fetchone()
-            if order is None or order["status"] == "paid":
-                continue
-            if amount < int(order["amount_vnd"]):
-                continue
-            issued_key = _issue_or_extend_for_order(conn, order, tx_id)
-            processed.append({"order_code": code, "key": issued_key, "amount": amount})
-        conn.commit()
-    finally:
-        conn.close()
+    for tx in txs:
+        if not isinstance(tx, dict):
+            continue
+        if tx.get("transferType") and str(tx.get("transferType")).lower() != "in":
+            continue
+        amount = int(float(tx.get("transferAmount") or tx.get("amount") or 0))
+        content = str(tx.get("content") or tx.get("description") or "")
+        tx_id = str(tx.get("id") or tx.get("referenceCode") or f"tx-{_now()}")
+        m = re.search(r"WND\s*(\d{6})", content.upper())
+        if not m:
+            continue
+        code = f"WND{m.group(1)}"
+        order = store.get_order(code)
+        if order is None or order["status"] == "paid":
+            continue
+        if amount < int(order["amount_vnd"]):
+            continue
+        issued_key = _issue_or_extend_for_order(order, tx_id)
+        processed.append({"order_code": code, "key": issued_key, "amount": amount})
     return {"ok": True, "success": True, "processed": processed}
 
 
@@ -509,17 +389,13 @@ async def sepay_webhook(
 @app.get("/api/admin/overview")
 def admin_overview(x_admin_token: str | None = Header(default=None), token: str | None = Query(default=None)):
     _require_admin(x_admin_token or token)
-    conn = _db()
-    try:
-        now = _now()
-        lics = [dict(r) for r in conn.execute("SELECT * FROM licenses ORDER BY created_at DESC").fetchall()]
-        for l in lics:
-            l["online"] = bool(l["last_seen"] and (now - int(l["last_seen"])) < 120)
-            l["expired"] = int(l["expires_at"]) <= now
-        ords = [dict(r) for r in conn.execute("SELECT * FROM orders ORDER BY created_at DESC LIMIT 100").fetchall()]
-        return {"ok": True, "licenses": lics, "orders": ords}
-    finally:
-        conn.close()
+    now = _now()
+    lics = store.list_licenses()
+    for l in lics:
+        l["online"] = bool(l.get("last_seen") and (now - int(l["last_seen"])) < 120)
+        l["expired"] = int(l["expires_at"]) <= now
+    ords = store.list_orders(100)
+    return {"ok": True, "db": store.kind, "licenses": lics, "orders": ords}
 
 
 @app.post("/api/admin/keys")
@@ -528,33 +404,29 @@ def admin_create_key(body: AdminCreateKeyReq, x_admin_token: str | None = Header
     now = _now()
     key = _gen_key("VIP" if body.plan == "friend" else "WND")
     exp = now + max(1, int(body.days)) * 86400
-    conn = _db()
-    try:
-        conn.execute(
-            """
-            INSERT INTO licenses (key, plan, max_windows, hwid, expires_at, note, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (key, body.plan, max(1, int(body.max_windows)), body.hwid.strip().upper(), exp, body.note.strip(), now),
-        )
-        conn.commit()
-    finally:
-        conn.close()
-    return {"ok": True, "key": key, "expires_at": exp, "max_windows": max(1, int(body.max_windows))}
+    max_w = max(1, int(body.max_windows))
+    store.insert_license(
+        {
+            "key": key,
+            "plan": body.plan,
+            "max_windows": max_w,
+            "hwid": body.hwid.strip().upper(),
+            "hwid_resets": 0,
+            "expires_at": exp,
+            "active_session": "",
+            "last_seen": 0,
+            "note": body.note.strip(),
+            "revoked": 0,
+            "created_at": now,
+        }
+    )
+    return {"ok": True, "key": key, "expires_at": exp, "max_windows": max_w}
 
 
 @app.post("/api/admin/keys/{key}/reset-hwid")
 def admin_reset_hwid(key: str, x_admin_token: str | None = Header(default=None)):
     _require_admin(x_admin_token)
-    conn = _db()
-    try:
-        conn.execute(
-            "UPDATE licenses SET hwid = '', active_session = '', hwid_resets = hwid_resets + 1 WHERE key = ?",
-            (key.strip().upper(),),
-        )
-        conn.commit()
-    finally:
-        conn.close()
+    store.update_license(key.strip().upper(), {"hwid": "", "active_session": ""}, inc={"hwid_resets": 1})
     return {"ok": True}
 
 
@@ -562,48 +434,33 @@ def admin_reset_hwid(key: str, x_admin_token: str | None = Header(default=None))
 def admin_extend_key(key: str, body: AdminExtendReq, x_admin_token: str | None = Header(default=None)):
     _require_admin(x_admin_token)
     k = key.strip().upper()
-    conn = _db()
-    try:
-        row = conn.execute("SELECT * FROM licenses WHERE key = ?", (k,)).fetchone()
-        if row is None:
-            raise HTTPException(status_code=404, detail="Key không tồn tại")
-        base_exp = max(int(row["expires_at"]), _now())
-        new_exp = base_exp + int(body.days) * 86400
-        new_max = int(body.max_windows) if body.max_windows is not None else int(row["max_windows"])
-        conn.execute("UPDATE licenses SET expires_at = ?, max_windows = ?, revoked = 0 WHERE key = ?", (new_exp, new_max, k))
-        conn.commit()
-    finally:
-        conn.close()
+    row = store.get_license(k)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Key không tồn tại")
+    base_exp = max(int(row["expires_at"]), _now())
+    new_exp = base_exp + int(body.days) * 86400
+    new_max = int(body.max_windows) if body.max_windows is not None else int(row["max_windows"])
+    store.update_license(k, {"expires_at": new_exp, "max_windows": new_max, "revoked": 0})
     return {"ok": True, "expires_at": new_exp, "max_windows": new_max}
 
 
 @app.post("/api/admin/keys/{key}/revoke")
 def admin_revoke_key(key: str, x_admin_token: str | None = Header(default=None)):
     _require_admin(x_admin_token)
-    conn = _db()
-    try:
-        conn.execute("UPDATE licenses SET revoked = 1, active_session = '' WHERE key = ?", (key.strip().upper(),))
-        conn.commit()
-    finally:
-        conn.close()
+    store.update_license(key.strip().upper(), {"revoked": 1, "active_session": ""})
     return {"ok": True}
 
 
 @app.post("/api/admin/orders/{order_code}/approve")
 def admin_approve_order(order_code: str, x_admin_token: str | None = Header(default=None)):
     _require_admin(x_admin_token)
-    conn = _db()
-    try:
-        order = conn.execute("SELECT * FROM orders WHERE order_code = ?", (order_code.strip().upper(),)).fetchone()
-        if order is None:
-            raise HTTPException(status_code=404, detail="Không thấy đơn")
-        if order["status"] == "paid":
-            return {"ok": True, "key": order["issued_key"], "already_paid": True}
-        key = _issue_or_extend_for_order(conn, order, f"manual-{_now()}")
-        conn.commit()
-        return {"ok": True, "key": key}
-    finally:
-        conn.close()
+    order = store.get_order(order_code.strip().upper())
+    if order is None:
+        raise HTTPException(status_code=404, detail="Không thấy đơn")
+    if order["status"] == "paid":
+        return {"ok": True, "key": order["issued_key"], "already_paid": True}
+    key = _issue_or_extend_for_order(order, f"manual-{_now()}")
+    return {"ok": True, "key": key}
 
 
 # --- Built-in Admin Web UI (/admin) ---
@@ -694,7 +551,7 @@ async function loadAll() {
   const r = await fetch("/api/admin/overview", { headers: hdr() });
   if (!r.ok) { $("msg").textContent = "Sai Admin Token!"; return; }
   const d = await r.json();
-  $("msg").textContent = `Đã tải ${d.licenses.length} key, ${d.orders.length} đơn.`;
+  $("msg").textContent = `DB: ${d.db} · ${d.licenses.length} key, ${d.orders.length} đơn.`;
   $("tb_lic").innerHTML = d.licenses.map(l => `
     <tr>
       <td><code>${l.key}</code></td>
