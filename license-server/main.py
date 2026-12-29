@@ -204,13 +204,13 @@ def health():
 
 _REL_CACHE: dict[str, Any] = {"ts": 0, "data": None}
 GITHUB_REPO = os.environ.get("WINDY_GITHUB_REPO", "MinhNhat308/windy-app")
-DEFAULT_RELEASE_VER = os.environ.get("WINDY_RELEASE_VERSION", "v1.3.0").strip() or "v1.3.0"
+DEFAULT_RELEASE_VER = os.environ.get("WINDY_RELEASE_VERSION", "v1.3.5").strip() or "v1.3.5"
 CUSTOM_DOWNLOAD_URL = os.environ.get("WINDY_DOWNLOAD_URL", "").strip()
 
 
 @app.get("/api/release/latest")
 def latest_release():
-    """Lấy thông tin bản tải mới nhất (ưu tiên WINDY_DOWNLOAD_URL nếu có, fallback GitHub Releases)."""
+    """Lấy link tải trực tiếp .zip mới nhất qua update_manifest.json (không bị giới hạn rate-limit GitHub API)."""
     if CUSTOM_DOWNLOAD_URL:
         return {
             "ok": True,
@@ -218,7 +218,7 @@ def latest_release():
             "name": f"Windy VPT App {DEFAULT_RELEASE_VER}",
             "download_url": CUSTOM_DOWNLOAD_URL,
             "release_page": CUSTOM_DOWNLOAD_URL,
-            "size_mb": 240.4,
+            "size_mb": 240.7,
             "published_at": "",
         }
     now = _now()
@@ -230,11 +230,38 @@ def latest_release():
         "ok": True,
         "version": DEFAULT_RELEASE_VER,
         "name": f"Windy VPT App {DEFAULT_RELEASE_VER}",
-        "download_url": f"https://github.com/{GITHUB_REPO}/releases/latest",
+        "download_url": f"https://github.com/{GITHUB_REPO}/releases/download/{DEFAULT_RELEASE_VER}/Windy-VPT-Release-{DEFAULT_RELEASE_VER}.zip",
         "release_page": f"https://github.com/{GITHUB_REPO}/releases/latest",
-        "size_mb": 240.4,
+        "size_mb": 240.7,
         "published_at": "",
     }
+    # Ưu tiên 1: đọc update_manifest.json (không bị GitHub API rate-limit 60 req/h)
+    try:
+        m_req = urllib.request.Request(
+            f"https://github.com/{GITHUB_REPO}/releases/latest/download/update_manifest.json",
+            headers={"User-Agent": "windy-vpt-server"},
+        )
+        with urllib.request.urlopen(m_req, timeout=8) as resp:
+            m = json.loads(resp.read().decode("utf-8-sig"))
+        ver_raw = str(m.get("version") or "").strip()
+        tag = f"v{ver_raw}" if ver_raw and not ver_raw.startswith("v") else (ver_raw or DEFAULT_RELEASE_VER)
+        dl_url = str(m.get("package_url") or fallback["download_url"]).strip()
+        data = {
+            "ok": True,
+            "version": tag,
+            "name": f"Windy VPT App {tag}",
+            "download_url": dl_url,
+            "release_page": f"https://github.com/{GITHUB_REPO}/releases/tag/{tag}",
+            "size_mb": 240.7,
+            "notes": str(m.get("notes") or "").strip(),
+            "published_at": "",
+        }
+        _REL_CACHE["ts"] = now
+        _REL_CACHE["data"] = data
+        return data
+    except Exception:
+        pass
+    # Ưu tiên 2: fallback GitHub Releases API
     try:
         req = urllib.request.Request(
             f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest",
@@ -243,22 +270,21 @@ def latest_release():
         with urllib.request.urlopen(req, timeout=6) as resp:
             rel = json.loads(resp.read().decode("utf-8"))
         tag = str(rel.get("tag_name") or DEFAULT_RELEASE_VER)
-        dl_url = rel.get("html_url") or fallback["download_url"]
-        size_mb = 0.0
+        dl_url = fallback["download_url"]
+        size_mb = 240.7
         for a in rel.get("assets") or []:
             nm = str(a.get("name") or "").lower()
             if nm.endswith(".zip") or nm.endswith(".exe"):
                 dl_url = a.get("browser_download_url") or dl_url
                 size_mb = round(float(a.get("size") or 0) / (1024 * 1024), 1)
                 break
-        # Nếu GitHub Releases vẫn là tag cũ (chưa up v1.3.0), hiển thị tối thiểu DEFAULT_RELEASE_VER
         data = {
             "ok": True,
-            "version": tag if tag >= DEFAULT_RELEASE_VER else DEFAULT_RELEASE_VER,
-            "name": str(rel.get("name") or f"Windy VPT App {DEFAULT_RELEASE_VER}"),
+            "version": tag,
+            "name": str(rel.get("name") or f"Windy VPT App {tag}"),
             "download_url": dl_url,
             "release_page": str(rel.get("html_url") or fallback["release_page"]),
-            "size_mb": size_mb or 240.4,
+            "size_mb": size_mb or 240.7,
             "published_at": str(rel.get("published_at") or ""),
         }
         _REL_CACHE["ts"] = now
@@ -266,6 +292,14 @@ def latest_release():
         return data
     except Exception:
         return fallback
+
+
+@app.get("/download")
+def direct_download():
+    """Tải thẳng file .zip bản mới nhất — không nhảy sang trang GitHub."""
+    from fastapi.responses import RedirectResponse
+    info = latest_release()
+    return RedirectResponse(url=info["download_url"], status_code=302)
 
 
 @app.get("/api/plans")
@@ -764,10 +798,10 @@ LANDING_HTML = """<!doctype html>
     <h1>Auto Vua Pháp Thuật<br/>Mượt, Chuẩn & Nhanh Nhất</h1>
     <p>Hỗ trợ đầy đủ Auto Thái Cổ, Sinh Vật Hải Dương (Đảo Key tổ đội), Bắt Pet & Dung Hợp Pet, Auto Q Ngày, Tối ưu giảm lag. Mở nhiều tab game chơi thoải mái, cấp Key tự động qua VietQR trong 10 giây.</p>
     <div class="dl-box">
-      <a id="dl_btn" class="btn-dl" href="https://github.com/MinhNhat308/windy-app/releases/latest" target="_blank">
+      <a id="dl_btn" class="btn-dl" href="/download">
         ⬇ Tải Windy VPT mới nhất
       </a>
-      <div class="meta" id="dl_meta">Đang kiểm tra phiên bản mới nhất từ GitHub Releases...</div>
+      <div class="meta" id="dl_meta">Đang kiểm tra phiên bản mới nhất...</div>
     </div>
   </section>
 
@@ -805,12 +839,13 @@ LANDING_HTML = """<!doctype html>
 <script>
 let pollId = null;
 fetch("/api/release/latest").then(r => r.json()).then(d => {
-  if (d.download_url) document.getElementById("dl_btn").href = d.download_url;
+  const btn = document.getElementById("dl_btn");
+  btn.href = "/download";
   document.getElementById("ver_pill").textContent = d.version || "Latest";
-  document.getElementById("dl_btn").textContent = `⬇ Tải Windy VPT (${d.version || "mới nhất"})`;
+  btn.textContent = `⬇ Tải ngay Windy VPT (${d.version || "mới nhất"})`;
   document.getElementById("dl_meta").textContent = d.size_mb
-    ? `Windows 10/11 · ${d.size_mb} MB · Giải nén là chạy ngay (đã kèm Flash & OCR)`
-    : `Windows 10/11 · Giải nén là chạy ngay (đã kèm Flash & OCR)`;
+    ? `Windows 10/11 · ${d.size_mb} MB · Tải thẳng file .zip (không nhảy trang · giải nén chạy ngay)`
+    : `Windows 10/11 · Tải thẳng file .zip (không nhảy trang · giải nén chạy ngay)`;
 }).catch(() => {});
 
 fetch("/api/plans").then(r => r.json()).then(d => {
