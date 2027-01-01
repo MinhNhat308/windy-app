@@ -36,44 +36,143 @@ BANK_NAME = os.environ.get("WINDY_BANK_NAME", "Techcombank")
 BANK_ACCOUNT = os.environ.get("WINDY_BANK_ACCOUNT", "9528677537")
 BANK_OWNER = os.environ.get("WINDY_BANK_OWNER", "WINDY VPT")
 
-PLANS: dict[str, dict[str, Any]] = {
-    "solo_7": {
-        "id": "solo_7",
-        "name": "Solo 7 ngày (1 cửa sổ)",
-        "tier": "solo",
-        "max_windows": 1,
-        "days": 7,
-        "amount_vnd": 20000,
-        "desc": "Chạy auto 1 cửa sổ cùng lúc (vẫn mở nhiều tab game chơi bình thường).",
+ALL_FEATURES = ("daily_pack", "train_oc", "train_svhd", "train_thai_co", "tbd", "skip_anim")
+
+FEATURE_META: dict[str, dict[str, str]] = {
+    "daily_pack": {
+        "name": "Q Ngày + Bắt Pet & Dung Hợp + KNS",
+        "desc": "Trọn bộ Auto Q Ngày, Bắt Pet + Tự Động Dung Hợp và Kỹ Năng Sống (không giới hạn cửa sổ / 1 máy).",
     },
-    "solo_30": {
-        "id": "solo_30",
-        "name": "Solo 30 ngày (1 cửa sổ)",
-        "tier": "solo",
-        "max_windows": 1,
-        "days": 30,
-        "amount_vnd": 50000,
-        "desc": "Chạy auto 1 cửa sổ cùng lúc, đổi cửa sổ bất cứ lúc nào.",
+    "train_oc": {
+        "name": "Train Ốc",
+        "desc": "Auto Train Ốc tự động không giới hạn cửa sổ trên 1 máy.",
     },
-    "team3_30": {
-        "id": "team3_30",
-        "name": "Team 30 ngày (3 cửa sổ)",
-        "tier": "team3",
-        "max_windows": 3,
-        "days": 30,
-        "amount_vnd": 120000,
-        "desc": "Chạy auto tối đa 3 cửa sổ cùng lúc — chuẩn kéo tổ đội SVHD & sự kiện.",
+    "train_svhd": {
+        "name": "Train SVHD",
+        "desc": "Auto Train SVHD (gộp Cua TPC) không giới hạn cửa sổ trên 1 máy.",
     },
-    "multi_30": {
-        "id": "multi_30",
-        "name": "Multi 30 ngày (Không giới hạn)",
-        "tier": "multi",
-        "max_windows": 99,
-        "days": 30,
-        "amount_vnd": 200000,
-        "desc": "Chạy auto không giới hạn số cửa sổ trên cùng 1 máy.",
+    "train_thai_co": {
+        "name": "Train Thái Cổ",
+        "desc": "Auto Train Thái Cổ không giới hạn cửa sổ trên 1 máy.",
+    },
+    "tbd": {
+        "name": "Tàng Bảo Đồ",
+        "desc": "Auto Tàng Bảo Đồ không giới hạn cửa sổ trên 1 máy.",
+    },
+    "skip_anim": {
+        "name": "Skip Animation",
+        "desc": "Bỏ qua hoạt ảnh chiến đấu siêu tốc — tính theo số cửa sổ bật đồng thời (5 / +5 cửa sổ).",
     },
 }
+
+
+def _build_plans() -> dict[str, dict[str, Any]]:
+    plans: dict[str, dict[str, Any]] = {}
+    # 1) Daily + Bắt Pet & Dung Hợp + KNS (gốc 5k/ngày)
+    for tag, label, days, price in (
+        ("7d", "1 tuần", 7, 35_000),
+        ("30d", "1 tháng", 30, 140_000),
+        ("90d", "3 tháng", 90, 390_000),
+        ("180d", "6 tháng", 180, 740_000),
+        ("365d", "1 năm", 365, 1_350_000),
+    ):
+        pid = f"daily_pack_{tag}"
+        plans[pid] = {
+            "id": pid,
+            "name": f"Q Ngày + Pet + KNS · {label}",
+            "feature": "daily_pack",
+            "tier": "daily_pack",
+            "max_windows": 99,
+            "skip_windows": 0,
+            "add_windows": 0,
+            "days": days,
+            "amount_vnd": price,
+            "desc": FEATURE_META["daily_pack"]["desc"],
+        }
+    # 2) Train Ốc / Train SVHD / Train Thái Cổ (gốc 10k/ngày mỗi module)
+    for feat, fname in (
+        ("train_oc", "Train Ốc"),
+        ("train_svhd", "Train SVHD"),
+        ("train_thai_co", "Train Thái Cổ"),
+    ):
+        for tag, label, days, price in (
+            ("7d", "1 tuần", 7, 70_000),
+            ("30d", "1 tháng", 30, 280_000),
+            ("90d", "3 tháng", 90, 780_000),
+            ("180d", "6 tháng", 180, 1_480_000),
+            ("365d", "1 năm", 365, 2_700_000),
+        ):
+            pid = f"{feat}_{tag}"
+            plans[pid] = {
+                "id": pid,
+                "name": f"{fname} · {label}",
+                "feature": feat,
+                "tier": feat,
+                "max_windows": 99,
+                "skip_windows": 0,
+                "add_windows": 0,
+                "days": days,
+                "amount_vnd": price,
+                "desc": FEATURE_META[feat]["desc"],
+            }
+    # 3) Tàng Bảo Đồ (gốc 15k/ngày)
+    for tag, label, days, price in (
+        ("7d", "1 tuần", 7, 105_000),
+        ("30d", "1 tháng", 30, 420_000),
+        ("90d", "3 tháng", 90, 1_170_000),
+        ("180d", "6 tháng", 180, 2_220_000),
+        ("365d", "1 năm", 365, 4_050_000),
+    ):
+        pid = f"tbd_{tag}"
+        plans[pid] = {
+            "id": pid,
+            "name": f"Tàng Bảo Đồ · {label}",
+            "feature": "tbd",
+            "tier": "tbd",
+            "max_windows": 99,
+            "skip_windows": 0,
+            "add_windows": 0,
+            "days": days,
+            "amount_vnd": price,
+            "desc": FEATURE_META["tbd"]["desc"],
+        }
+    # 4) Skip Animation (3 / 6 / 9 / 12 tháng: 5 cửa sổ gốc & +5 cửa sổ mở rộng)
+    for tag, label, days, p5, padd5 in (
+        ("90d", "3 tháng", 90, 600_000, 300_000),
+        ("180d", "6 tháng", 180, 1_100_000, 550_000),
+        ("270d", "9 tháng", 270, 1_600_000, 800_000),
+        ("365d", "1 năm", 365, 2_000_000, 1_000_000),
+    ):
+        pid5 = f"skip_5_{tag}"
+        plans[pid5] = {
+            "id": pid5,
+            "name": f"Skip Animate (5 cửa sổ) · {label}",
+            "feature": "skip_anim",
+            "tier": "skip_anim",
+            "max_windows": 99,
+            "skip_windows": 5,
+            "add_windows": 0,
+            "days": days,
+            "amount_vnd": p5,
+            "desc": f"Bật Skip Animation tối đa 5 cửa sổ đồng thời trong {label}.",
+        }
+        pida = f"skip_add5_{tag}"
+        plans[pida] = {
+            "id": pida,
+            "name": f"Skip Animate (+5 cửa sổ) · {label}",
+            "feature": "skip_anim",
+            "tier": "skip_anim",
+            "max_windows": 99,
+            "skip_windows": 0,
+            "add_windows": 5,
+            "days": days,
+            "amount_vnd": padd5,
+            "desc": f"Cộng thêm +5 cửa sổ Skip Animation đồng thời (gia hạn {label}).",
+        }
+    return plans
+
+
+PLANS: dict[str, dict[str, Any]] = _build_plans()
 
 app = FastAPI(title="Windy VPT License & VietQR Server", version="1.1.0")
 app.add_middleware(
@@ -118,19 +217,57 @@ def _require_admin(token: str | None) -> None:
         raise HTTPException(status_code=401, detail="Sai Admin Token")
 
 
+def _resolve_entitlements(row: dict[str, Any], now: int) -> tuple[dict[str, int], int]:
+    """Chuẩn hóa quyền theo từng module + số cửa sổ Skip Animate.
+    Key VIP/friend hoặc key cũ không có entitlements tự hưởng toàn quyền theo expires_at."""
+    key_u = str(row.get("key") or "").upper()
+    plan_s = str(row.get("plan") or "").lower()
+    exp = int(row.get("expires_at") or 0)
+    raw_ent = row.get("entitlements")
+    ent: dict[str, int] = {}
+    if isinstance(raw_ent, dict):
+        for k, v in raw_ent.items():
+            try:
+                ent[str(k)] = int(v)
+            except Exception:
+                pass
+    skip_w = int(row.get("skip_max_windows") or 0)
+    # Key VIP / friend (tặng bạn bè) hoặc key đời cũ chưa tách module → toàn quyền
+    if plan_s == "friend" or key_u.startswith("VIP-") or (not ent and plan_s in ("solo_7", "solo_30", "team3_30", "multi_30")):
+        for f in ALL_FEATURES:
+            ent[f] = max(ent.get(f, 0), exp)
+        skip_w = max(skip_w, int(row.get("max_windows") or 99))
+    return ent, skip_w
+
+
 def _issue_or_extend_for_order(order: dict[str, Any], tx_id: str) -> str:
     now = _now()
     add_sec = int(order["days"]) * 86400
+    plan = PLANS.get(order["plan_id"], {})
+    feat = str(plan.get("feature") or "daily_pack")
+    set_skip_w = int(plan.get("skip_windows") or 0)
+    add_skip_w = int(plan.get("add_windows") or 0)
+
     existing_key = (order.get("existing_key") or "").strip().upper()
     if existing_key:
         row = store.get_license(existing_key)
         if row is not None:
-            base_exp = max(int(row["expires_at"]), now)
-            new_exp = base_exp + add_sec
+            ent, cur_skip_w = _resolve_entitlements(row, now)
+            base_f = max(int(ent.get(feat, 0)), now)
+            ent[feat] = base_f + add_sec
+            new_skip_w = cur_skip_w + add_skip_w if add_skip_w > 0 else max(cur_skip_w, set_skip_w)
+            new_exp = max(int(row["expires_at"]), max(ent.values(), default=now + add_sec))
             new_max = max(int(row["max_windows"]), int(order["max_windows"]))
             store.update_license(
                 existing_key,
-                {"expires_at": new_exp, "max_windows": new_max, "plan": order["plan_id"], "revoked": 0},
+                {
+                    "expires_at": new_exp,
+                    "max_windows": new_max,
+                    "plan": order["plan_id"] if row.get("plan") != "friend" else "friend",
+                    "entitlements": ent,
+                    "skip_max_windows": new_skip_w,
+                    "revoked": 0,
+                },
             )
             store.update_order(
                 order["order_code"],
@@ -139,6 +276,8 @@ def _issue_or_extend_for_order(order: dict[str, Any], tx_id: str) -> str:
             return existing_key
 
     new_key = _gen_key("WND")
+    ent_new = {feat: now + add_sec}
+    skip_new = set_skip_w if set_skip_w > 0 else add_skip_w
     store.insert_license(
         {
             "key": new_key,
@@ -152,6 +291,8 @@ def _issue_or_extend_for_order(order: dict[str, Any], tx_id: str) -> str:
             "note": f"QR Order {order['order_code']}",
             "revoked": 0,
             "created_at": now,
+            "entitlements": ent_new,
+            "skip_max_windows": skip_new,
         }
     )
     store.update_order(
@@ -307,6 +448,7 @@ def get_plans():
     return {
         "ok": True,
         "bank": {"bin": BANK_BIN, "name": BANK_NAME, "account": BANK_ACCOUNT, "owner": BANK_OWNER},
+        "features": FEATURE_META,
         "plans": list(PLANS.values()),
     }
 
@@ -338,11 +480,14 @@ def activate_license(body: ActivateReq):
     store.update_license(key, {"hwid": hwid, "active_session": session_token, "last_seen": now})
     max_w = int(row["max_windows"])
     exp = int(row["expires_at"])
+    ent, skip_w = _resolve_entitlements(row, now)
     return {
         "ok": True,
         "key": key,
         "plan": row["plan"],
         "max_windows": max_w,
+        "skip_max_windows": skip_w,
+        "entitlements": ent,
         "hwid": hwid,
         "expires_at": exp,
         "days_left": max(0, round((exp - now) / 86400, 1)),
@@ -367,10 +512,13 @@ def heartbeat(body: HeartbeatReq):
     if (row.get("active_session") or "") != tok:
         return {"ok": False, "reason": "Key đang được mở ở phiên khác"}
     store.update_license(key, {"last_seen": now})
+    ent, skip_w = _resolve_entitlements(row, now)
     return {
         "ok": True,
         "plan": row["plan"],
         "max_windows": int(row["max_windows"]),
+        "skip_max_windows": skip_w,
+        "entitlements": ent,
         "expires_at": int(row["expires_at"]),
         "days_left": max(0, round((int(row["expires_at"]) - now) / 86400, 1)),
     }
@@ -509,6 +657,18 @@ def admin_create_key(body: AdminCreateKeyReq, x_admin_token: str | None = Header
     key = _gen_key("VIP" if body.plan == "friend" else "WND")
     exp = now + max(1, int(body.days)) * 86400
     max_w = max(1, int(body.max_windows))
+    ent: dict[str, int] = {}
+    skip_w = 0
+    if body.plan == "friend":
+        ent = {f: exp for f in ALL_FEATURES}
+        skip_w = 99
+    elif body.plan in PLANS:
+        p = PLANS[body.plan]
+        feat = str(p.get("feature") or "")
+        if feat in ALL_FEATURES:
+            ent = {feat: exp}
+        if feat == "skip_anim":
+            skip_w = max(5, int(p.get("skip_windows") or max_w))
     store.insert_license(
         {
             "key": key,
@@ -522,9 +682,11 @@ def admin_create_key(body: AdminCreateKeyReq, x_admin_token: str | None = Header
             "note": body.note.strip(),
             "revoked": 0,
             "created_at": now,
+            "entitlements": ent,
+            "skip_max_windows": skip_w,
         }
     )
-    return {"ok": True, "key": key, "expires_at": exp, "max_windows": max_w}
+    return {"ok": True, "key": key, "expires_at": exp, "max_windows": max_w, "entitlements": ent, "skip_max_windows": skip_w}
 
 
 @app.post("/api/admin/keys/{key}/reset-hwid")
@@ -612,10 +774,13 @@ ADMIN_HTML = """<!doctype html>
     </div>
     <div class="row">
       <select id="c_plan">
-        <option value="friend">Tặng bạn bè (VIP Toàn quyền)</option>
-        <option value="solo_30">Solo (1 cửa sổ)</option>
-        <option value="team3_30">Team (3 cửa sổ)</option>
-        <option value="multi_30">Multi (Không giới hạn)</option>
+        <option value="friend">Tặng bạn bè (VIP Toàn quyền 6 gói + 99 CS)</option>
+        <option value="daily_pack_30d">Q Ngày + Pet + KNS</option>
+        <option value="train_oc_30d">Train Ốc</option>
+        <option value="train_svhd_30d">Train SVHD</option>
+        <option value="train_thai_co_30d">Train Thái Cổ</option>
+        <option value="tbd_30d">Tàng Bảo Đồ</option>
+        <option value="skip_5_90d">Skip Animate (5 cửa sổ)</option>
       </select>
       <select id="c_win">
         <option value="99">Toàn quyền (Không giới hạn CS)</option>

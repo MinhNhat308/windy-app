@@ -7,6 +7,7 @@ Tự động chọn backend theo biến môi trường:
 """
 from __future__ import annotations
 
+import json
 import os
 import sqlite3
 from typing import Any
@@ -114,10 +115,20 @@ class _SQLStore:
                     last_seen BIGINT DEFAULT 0,
                     note TEXT DEFAULT '',
                     revoked INTEGER NOT NULL DEFAULT 0,
-                    created_at BIGINT NOT NULL
+                    created_at BIGINT NOT NULL,
+                    entitlements_json TEXT DEFAULT '{}',
+                    skip_max_windows INTEGER NOT NULL DEFAULT 0
                 )
                 """,
             )
+            for col_sql in (
+                "ALTER TABLE licenses ADD COLUMN entitlements_json TEXT DEFAULT '{}'",
+                "ALTER TABLE licenses ADD COLUMN skip_max_windows INTEGER NOT NULL DEFAULT 0",
+            ):
+                try:
+                    self._exec(conn, col_sql)
+                except Exception:
+                    pass
             self._exec(
                 conn,
                 """
@@ -141,32 +152,55 @@ class _SQLStore:
         finally:
             conn.close()
 
+    @staticmethod
+    def _unpack_lic(row: dict[str, Any] | None) -> dict[str, Any] | None:
+        if not row:
+            return None
+        d = dict(row)
+        raw_e = d.pop("entitlements_json", None)
+        if "entitlements" not in d:
+            try:
+                d["entitlements"] = json.loads(raw_e) if raw_e else {}
+            except Exception:
+                d["entitlements"] = {}
+        d["skip_max_windows"] = int(d.get("skip_max_windows") or 0)
+        return d
+
+    @staticmethod
+    def _pack_lic(doc: dict[str, Any]) -> dict[str, Any]:
+        d = dict(doc)
+        if "entitlements" in d:
+            d["entitlements_json"] = json.dumps(d.pop("entitlements") or {}, ensure_ascii=False)
+        return d
+
     def get_license(self, key: str) -> dict[str, Any] | None:
         conn = self._connect()
         try:
             r = self._exec(conn, "SELECT * FROM licenses WHERE key = ?", (key,)).fetchone()
-            return dict(r) if r else None
+            return self._unpack_lic(dict(r)) if r else None
         finally:
             conn.close()
 
     def insert_license(self, doc: dict[str, Any]) -> None:
-        cols = list(doc.keys())
+        packed = self._pack_lic(doc)
+        cols = list(packed.keys())
         qs = ",".join("?" for _ in cols)
         conn = self._connect()
         try:
             self._exec(
                 conn,
                 f"INSERT INTO licenses ({','.join(cols)}) VALUES ({qs})",
-                tuple(doc[c] for c in cols),
+                tuple(packed[c] for c in cols),
             )
             conn.commit()
         finally:
             conn.close()
 
     def update_license(self, key: str, fields: dict[str, Any], inc: dict[str, int] | None = None) -> None:
+        packed = self._pack_lic(fields)
         sets: list[str] = []
         vals: list[Any] = []
-        for k, v in fields.items():
+        for k, v in packed.items():
             sets.append(f"{k} = ?")
             vals.append(v)
         if inc:
@@ -187,7 +221,7 @@ class _SQLStore:
         conn = self._connect()
         try:
             rows = self._exec(conn, "SELECT * FROM licenses ORDER BY created_at DESC").fetchall()
-            return [dict(r) for r in rows]
+            return [self._unpack_lic(dict(r)) for r in rows]  # type: ignore[misc]
         finally:
             conn.close()
 
