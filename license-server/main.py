@@ -605,13 +605,16 @@ def heartbeat(body: HeartbeatReq):
         "expires_at": int(row["expires_at"]),
         "nonce": nonce,
     }
-    return {
+    resp_hb: dict[str, Any] = {
         "ok": True,
         **signed_obj,
-        "disabled_features": disabled,
         "days_left": max(0, round((int(row["expires_at"]) - now) / 86400, 1)),
         "ed25519_sig": _ed25519_sign(signed_obj),
     }
+    # Chỉ gửi key `disabled_features` trong heartbeat khi có tính năng đang tắt (cứu 100% client v1.5.12 không bị deadlock khi bình thường!)
+    if disabled:
+        resp_hb["disabled_features"] = disabled
+    return resp_hb
 
 
 @app.post("/api/license/skip-payload")
