@@ -832,7 +832,8 @@ def admin_create_key(body: AdminCreateKeyReq, x_admin_token: str | None = Header
         if feat in ALL_FEATURES:
             ent = {feat: exp}
         if feat == "skip_anim":
-            skip_w = max(5, int(p.get("skip_windows") or max_w))
+            skip_w = max(5, int(body.max_windows) if int(body.max_windows) >= 5 else int(p.get("skip_windows") or 5))
+        max_w = 99
     store.insert_license(
         {
             "key": key,
@@ -947,9 +948,11 @@ ADMIN_HTML = """<!doctype html>
         <option value="skip_5_90d">Skip Animate (5 cửa sổ)</option>
       </select>
       <select id="c_win">
-        <option value="99">Toàn quyền (Không giới hạn CS)</option>
-        <option value="1">1 cửa sổ</option>
-        <option value="3">3 cửa sổ</option>
+        <option value="99">Không giới hạn cửa sổ (VIP / Gói thường)</option>
+        <option value="5">5 cửa sổ Skip Animate</option>
+        <option value="10">10 cửa sổ Skip Animate</option>
+        <option value="15">15 cửa sổ Skip Animate</option>
+        <option value="20">20 cửa sổ Skip Animate</option>
       </select>
       <input id="c_days" type="number" min="1" value="30" style="width:90px" /> ngày
       <input id="c_note" placeholder="Tên bạn bè / ghi chú..." style="min-width:220px" />
@@ -1036,7 +1039,7 @@ async function loadAll() {
   $("tb_lic").innerHTML = d.licenses.map(l => `
     <tr>
       <td><code>${l.key}</code></td>
-      <td>${l.plan} · <b>${l.max_windows >= 99 ? 'Multi' : l.max_windows + ' CS'}</b></td>
+      <td>${l.plan} · <b>${(l.skip_max_windows || 0) >= 99 ? 'VIP (∞ CS)' : (l.skip_max_windows || 0) > 0 ? `Skip ${l.skip_max_windows} CS` : 'Không giới hạn CS'}</b></td>
       <td><code>${l.hwid || '(chưa gắn)'}</code></td>
       <td>${fmtDate(l.expires_at)}</td>
       <td>${l.revoked ? '<span class="badge bad">Thu hồi</span>' : l.expired ? '<span class="badge bad">Hết hạn</span>' : l.online ? '<span class="badge on">Online</span>' : '<span class="badge off">Offline</span>'}</td>
