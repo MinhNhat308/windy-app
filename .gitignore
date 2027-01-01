@@ -16,6 +16,7 @@ ui/node_modules/
 ui/.next/
 state_tu_hanh.json
 state_*.json
+/battle_profiles.sqlite3*
 
 # Logs and scratch captures (runtime noise, not source)
 *.log
@@ -45,3 +46,8 @@ account/link_account.xlsx
 account/account.json
 account/autoAccount.xlsx
 backup/launch_config.json
+
+# Local secrets & native build artifacts (NEVER commit)
+_render_secrets_DO_NOT_COMMIT.txt
+build/protected_pyd/
+license-server/licenses.db

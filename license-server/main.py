@@ -30,6 +30,23 @@ import storage
 ADMIN_TOKEN = os.environ.get("WINDY_ADMIN_TOKEN", "windy-admin-2026")
 WEBHOOK_SECRET = os.environ.get("WINDY_WEBHOOK_SECRET", "windy-sepay-secret-2026")
 SIGNING_SECRET = os.environ.get("WINDY_SIGNING_SECRET", "windy-hmac-secret-2026")
+ED25519_PRIV_B64 = os.environ.get("WINDY_ED25519_PRIV_B64", "").strip()
+SKIP_PAYLOAD_B64 = os.environ.get("WINDY_SKIP_PAYLOAD_B64", "").strip()
+
+_ED25519_KEY = None
+if ED25519_PRIV_B64:
+    try:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        _ED25519_KEY = Ed25519PrivateKey.from_private_bytes(base64.b64decode(ED25519_PRIV_B64))
+    except Exception as _e:
+        print(f"[license-server] WARNING: Invalid WINDY_ED25519_PRIV_B64: {_e}", flush=True)
+
+
+def _ed25519_sign(obj: dict[str, Any]) -> str:
+    if _ED25519_KEY is None:
+        return ""
+    msg = json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return base64.b64encode(_ED25519_KEY.sign(msg)).decode("ascii")
 
 BANK_BIN = os.environ.get("WINDY_BANK_BIN", "TCB")
 BANK_NAME = os.environ.get("WINDY_BANK_NAME", "Techcombank")
@@ -306,12 +323,21 @@ def _issue_or_extend_for_order(order: dict[str, Any], tx_id: str) -> str:
 class ActivateReq(BaseModel):
     key: str
     hwid: str
+    nonce: str = ""
 
 
 class HeartbeatReq(BaseModel):
     key: str
     hwid: str
     session_token: str
+    nonce: str = ""
+
+
+class SkipPayloadReq(BaseModel):
+    key: str
+    hwid: str
+    session_token: str
+    nonce: str
 
 
 class CreateOrderReq(BaseModel):
@@ -481,18 +507,24 @@ def activate_license(body: ActivateReq):
     max_w = int(row["max_windows"])
     exp = int(row["expires_at"])
     ent, skip_w = _resolve_entitlements(row, now)
-    return {
-        "ok": True,
+    nonce = (body.nonce or "").strip()
+    signed_obj = {
         "key": key,
+        "hwid": hwid,
         "plan": row["plan"],
         "max_windows": max_w,
         "skip_max_windows": skip_w,
         "entitlements": ent,
-        "hwid": hwid,
         "expires_at": exp,
-        "days_left": max(0, round((exp - now) / 86400, 1)),
         "session_token": session_token,
+        "nonce": nonce,
+    }
+    return {
+        "ok": True,
+        **signed_obj,
+        "days_left": max(0, round((exp - now) / 86400, 1)),
         "signature": _sign_license(key, hwid, max_w, exp, session_token),
+        "ed25519_sig": _ed25519_sign(signed_obj),
     }
 
 
@@ -513,14 +545,69 @@ def heartbeat(body: HeartbeatReq):
         return {"ok": False, "reason": "Key đang được mở ở phiên khác"}
     store.update_license(key, {"last_seen": now})
     ent, skip_w = _resolve_entitlements(row, now)
-    return {
-        "ok": True,
+    nonce = (body.nonce or "").strip()
+    signed_obj = {
+        "key": key,
+        "hwid": hwid,
         "plan": row["plan"],
         "max_windows": int(row["max_windows"]),
         "skip_max_windows": skip_w,
         "entitlements": ent,
         "expires_at": int(row["expires_at"]),
+        "nonce": nonce,
+    }
+    return {
+        "ok": True,
+        **signed_obj,
         "days_left": max(0, round((int(row["expires_at"]) - now) / 86400, 1)),
+        "ed25519_sig": _ed25519_sign(signed_obj),
+    }
+
+
+@app.post("/api/license/skip-payload")
+def get_skip_payload(body: SkipPayloadReq):
+    """Phát gói cấu hình Skip Animation đã mã hóa AES-256-GCM + ký Ed25519 cho phiên đã xác thực."""
+    key = body.key.strip().upper()
+    hwid = body.hwid.strip().upper()
+    tok = body.session_token.strip()
+    nonce = body.nonce.strip()
+    if not key or not hwid or not tok or len(nonce) < 12:
+        raise HTTPException(status_code=400, detail="Thiếu tham số xác thực phiên Skip")
+    row = store.get_license(key)
+    if row is None or int(row.get("revoked") or 0):
+        raise HTTPException(status_code=403, detail="Key không hợp lệ hoặc đã bị thu hồi")
+    now = _now()
+    if int(row["expires_at"]) <= now:
+        raise HTTPException(status_code=403, detail="Key đã hết hạn")
+    if (row.get("hwid") or "").strip().upper() != hwid:
+        raise HTTPException(status_code=403, detail="Sai mã máy (HWID)")
+    if (row.get("active_session") or "") != tok:
+        raise HTTPException(status_code=403, detail="Phiên bản quyền không hợp lệ")
+    ent, skip_w = _resolve_entitlements(row, now)
+    if int(ent.get("skip_anim") or 0) <= now or skip_w <= 0:
+        raise HTTPException(status_code=403, detail="Key chưa có gói Skip Animation hoặc đã hết hạn")
+    if not SKIP_PAYLOAD_B64:
+        raise HTTPException(status_code=503, detail="Server chưa cấu hình WINDY_SKIP_PAYLOAD_B64")
+
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    aes_key = hashlib.sha256(f"WINDY-SKIP-V1|{tok}|{hwid}|{nonce}".encode("utf-8")).digest()
+    iv = os.urandom(12)
+    ct = AESGCM(aes_key).encrypt(iv, SKIP_PAYLOAD_B64.encode("ascii"), nonce.encode("utf-8"))
+    iv_b64 = base64.b64encode(iv).decode("ascii")
+    ct_b64 = base64.b64encode(ct).decode("ascii")
+    signed_obj = {
+        "key": key,
+        "hwid": hwid,
+        "nonce": nonce,
+        "iv": iv_b64,
+        "ct": ct_b64,
+        "skip_max_windows": skip_w,
+    }
+    return {
+        "ok": True,
+        **signed_obj,
+        "ed25519_sig": _ed25519_sign(signed_obj),
     }
 
 
