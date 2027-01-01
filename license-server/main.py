@@ -55,6 +55,35 @@ BANK_OWNER = os.environ.get("WINDY_BANK_OWNER", "WINDY VPT")
 
 ALL_FEATURES = ("daily_pack", "train_oc", "train_svhd", "train_thai_co", "tbd", "skip_anim")
 
+CONTROLLABLE_FEATURES: list[tuple[str, str]] = [
+    ("daily_pack", "Q Ngày + Bắt Pet + KNS (Trả phí)"),
+    ("train_oc", "Train Ốc (Trả phí)"),
+    ("train_svhd", "Train SVHD (Trả phí)"),
+    ("train_thai_co", "Train Thái Cổ (Trả phí)"),
+    ("tbd", "Tàng Bảo Đồ (Trả phí)"),
+    ("skip_anim", "Skip Animation (Trả phí)"),
+    ("farm", "Auto Farm (Miễn phí)"),
+    ("boss", "Auto Boss Tộc (Miễn phí)"),
+    ("matam", "Auto Ma Tâm (Miễn phí)"),
+    ("events", "Sự Kiện Mùa (Miễn phí)"),
+    ("aomathap", "Ảo Ma Tháp (Miễn phí)"),
+    ("chumadien", "Chu Ma Điện (Miễn phí)"),
+    ("vohan", "Auto Vô Hạn (Miễn phí)"),
+    ("autoclick", "Auto Click (Miễn phí)"),
+]
+CONTROLLABLE_FEATURE_IDS = {fid for fid, _ in CONTROLLABLE_FEATURES}
+
+
+def _get_disabled_features() -> dict[str, str]:
+    flags = store.get_feature_flags()
+    out: dict[str, str] = {}
+    for fid, fname in CONTROLLABLE_FEATURES:
+        row = flags.get(fid)
+        if row and not row.get("enabled", True):
+            msg = (row.get("message") or "").strip() or f"Tính năng [{fname}] hiện đang tạm tắt bảo trì từ máy chủ."
+            out[fid] = msg
+    return out
+
 FEATURE_META: dict[str, dict[str, str]] = {
     "daily_pack": {
         "name": "Q Ngày + Bắt Pet & Dung Hợp + KNS",
@@ -359,6 +388,11 @@ class AdminExtendReq(BaseModel):
     max_windows: int | None = None
 
 
+class AdminFeatureFlagReq(BaseModel):
+    enabled: bool = True
+    message: str = ""
+
+
 # --- Public / Client Endpoints ---
 @app.get("/api/health")
 def health():
@@ -479,6 +513,18 @@ def get_plans():
     }
 
 
+@app.get("/api/features/status")
+def features_status(nonce: str = Query(default="")):
+    """Trả danh sách tính năng đang tạm tắt/bảo trì (có chữ ký Ed25519 chống giả mạo)."""
+    disabled = _get_disabled_features()
+    signed_obj = {"disabled_features": disabled, "nonce": nonce.strip(), "ts": _now()}
+    return {
+        "ok": True,
+        **signed_obj,
+        "ed25519_sig": _ed25519_sign(signed_obj),
+    }
+
+
 @app.post("/api/license/activate")
 def activate_license(body: ActivateReq):
     key = body.key.strip().upper()
@@ -507,6 +553,7 @@ def activate_license(body: ActivateReq):
     max_w = int(row["max_windows"])
     exp = int(row["expires_at"])
     ent, skip_w = _resolve_entitlements(row, now)
+    disabled = _get_disabled_features()
     nonce = (body.nonce or "").strip()
     signed_obj = {
         "key": key,
@@ -522,6 +569,7 @@ def activate_license(body: ActivateReq):
     return {
         "ok": True,
         **signed_obj,
+        "disabled_features": disabled,
         "days_left": max(0, round((exp - now) / 86400, 1)),
         "signature": _sign_license(key, hwid, max_w, exp, session_token),
         "ed25519_sig": _ed25519_sign(signed_obj),
@@ -545,6 +593,7 @@ def heartbeat(body: HeartbeatReq):
         return {"ok": False, "reason": "Key đang được mở ở phiên khác"}
     store.update_license(key, {"last_seen": now})
     ent, skip_w = _resolve_entitlements(row, now)
+    disabled = _get_disabled_features()
     nonce = (body.nonce or "").strip()
     signed_obj = {
         "key": key,
@@ -559,6 +608,7 @@ def heartbeat(body: HeartbeatReq):
     return {
         "ok": True,
         **signed_obj,
+        "disabled_features": disabled,
         "days_left": max(0, round((int(row["expires_at"]) - now) / 86400, 1)),
         "ed25519_sig": _ed25519_sign(signed_obj),
     }
@@ -567,6 +617,9 @@ def heartbeat(body: HeartbeatReq):
 @app.post("/api/license/skip-payload")
 def get_skip_payload(body: SkipPayloadReq):
     """Phát gói cấu hình Skip Animation đã mã hóa AES-256-GCM + ký Ed25519 cho phiên đã xác thực."""
+    disabled = _get_disabled_features()
+    if "skip_anim" in disabled:
+        raise HTTPException(status_code=503, detail=disabled["skip_anim"])
     key = body.key.strip().upper()
     hwid = body.hwid.strip().upper()
     tok = body.session_token.strip()
@@ -734,7 +787,28 @@ def admin_overview(x_admin_token: str | None = Header(default=None), token: str 
         l["online"] = bool(l.get("last_seen") and (now - int(l["last_seen"])) < 120)
         l["expired"] = int(l["expires_at"]) <= now
     ords = store.list_orders(100)
-    return {"ok": True, "db": store.kind, "licenses": lics, "orders": ords}
+    raw_flags = store.get_feature_flags()
+    flags_list = []
+    for fid, fname in CONTROLLABLE_FEATURES:
+        row = raw_flags.get(fid)
+        flags_list.append({
+            "feature": fid,
+            "name": fname,
+            "enabled": bool(row.get("enabled", True)) if row else True,
+            "message": str(row.get("message") or "") if row else "",
+            "updated_at": int(row.get("updated_at") or 0) if row else 0,
+        })
+    return {"ok": True, "db": store.kind, "licenses": lics, "orders": ords, "feature_flags": flags_list}
+
+
+@app.post("/api/admin/features/{feature}")
+def admin_set_feature_flag(feature: str, body: AdminFeatureFlagReq, x_admin_token: str | None = Header(default=None)):
+    _require_admin(x_admin_token)
+    fid = feature.strip()
+    if fid not in CONTROLLABLE_FEATURE_IDS:
+        raise HTTPException(status_code=400, detail=f"Tính năng '{fid}' không hợp lệ")
+    store.set_feature_flag(fid, bool(body.enabled), (body.message or "").strip(), _now())
+    return {"ok": True, "feature": fid, "enabled": bool(body.enabled), "message": (body.message or "").strip()}
 
 
 @app.post("/api/admin/keys")
@@ -882,6 +956,15 @@ ADMIN_HTML = """<!doctype html>
   </div>
 
   <div class="card">
+    <h3 style="margin:0 0 8px">Bật / Tắt bảo trì từng tính năng từ xa (Remote Kill-Switch)</h3>
+    <div style="font-size:12px;color:#94a3b8;margin-bottom:8px">Khi tắt 1 tính năng tại đây, toàn bộ máy khách sẽ tự khóa &amp; tự dừng tính năng đó trong tối đa 45 giây (không cần cập nhật .exe).</div>
+    <table>
+      <thead><tr><th>Tính năng</th><th>Trạng thái</th><th>Thông báo bảo trì gửi tới khách</th><th>Thao tác</th></tr></thead>
+      <tbody id="tb_flags"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
     <h3 style="margin:0 0 8px">Danh sách License Key</h3>
     <table>
       <thead><tr><th>Key</th><th>Gói / Cửa sổ</th><th>Mã máy (HWID)</th><th>Hết hạn</th><th>Trạng thái</th><th>Ghi chú</th><th>Thao tác</th></tr></thead>
@@ -936,6 +1019,17 @@ async function loadAll() {
   $("btn_logout").style.display = "inline-block";
   const d = await r.json();
   $("msg").textContent = `Đã đăng nhập · DB: ${d.db} · ${d.licenses.length} key, ${d.orders.length} đơn.`;
+  $("tb_flags").innerHTML = (d.feature_flags || []).map(f => `
+    <tr>
+      <td><b>${f.name}</b><br/><code style="font-size:11px">${f.feature}</code></td>
+      <td>${f.enabled ? '<span class="badge on">Đang mở</span>' : '<span class="badge bad">Đang tắt / Bảo trì</span>'}</td>
+      <td><input id="fm_${f.feature}" value="${(f.message || '').replace(/"/g, '&quot;')}" placeholder="VD: Đang bảo trì cập nhật theo game..." style="width:100%;min-width:240px" /></td>
+      <td class="row">
+        ${f.enabled
+          ? `<button class="danger" onclick="toggleFeature('${f.feature}', false)">Tắt / Bảo trì</button>`
+          : `<button class="ok" onclick="toggleFeature('${f.feature}', true)">Mở lại</button>`}
+      </td>
+    </tr>`).join("");
   $("tb_lic").innerHTML = d.licenses.map(l => `
     <tr>
       <td><code>${l.key}</code></td>
@@ -991,6 +1085,14 @@ async function resetHwid(k) { await fetch(`/api/admin/keys/${k}/reset-hwid`, { m
 async function extendKey(k) { await fetch(`/api/admin/keys/${k}/extend`, { method:"POST", headers:hdr(), body: JSON.stringify({ days: 30 }) }); loadAll(); }
 async function revokeKey(k) { if (confirm("Thu hồi key " + k + "?")) { await fetch(`/api/admin/keys/${k}/revoke`, { method:"POST", headers:hdr() }); loadAll(); } }
 async function approveOrder(c) { await fetch(`/api/admin/orders/${c}/approve`, { method:"POST", headers:hdr() }); loadAll(); }
+async function toggleFeature(fid, enabled) {
+  const msg = ($("fm_" + fid)?.value || "").trim();
+  await fetch(`/api/admin/features/${fid}`, {
+    method: "POST", headers: hdr(),
+    body: JSON.stringify({ enabled, message: msg })
+  });
+  loadAll();
+}
 if (savedTok) loadAll();
 </script>
 </body>

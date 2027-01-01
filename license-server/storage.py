@@ -31,8 +31,10 @@ class _MongoStore:
         self._db = self._client[db_name]
         self._lic = self._db["licenses"]
         self._ord = self._db["orders"]
+        self._flags = self._db["feature_flags"]
         self._lic.create_index("key", unique=True)
         self._ord.create_index("order_code", unique=True)
+        self._flags.create_index("feature", unique=True)
 
     @staticmethod
     def _clean(doc: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -72,6 +74,26 @@ class _MongoStore:
 
     def list_orders(self, limit: int = 100) -> list[dict[str, Any]]:
         return [self._clean(d) for d in self._ord.find().sort("created_at", -1).limit(limit)]  # type: ignore[misc]
+
+    def get_feature_flags(self) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
+        for d in self._flags.find():
+            c = self._clean(d)
+            if c and c.get("feature"):
+                out[str(c["feature"])] = {
+                    "feature": str(c["feature"]),
+                    "enabled": bool(c.get("enabled", True)),
+                    "message": str(c.get("message") or ""),
+                    "updated_at": int(c.get("updated_at") or 0),
+                }
+        return out
+
+    def set_feature_flag(self, feature: str, enabled: bool, message: str, updated_at: int) -> None:
+        self._flags.update_one(
+            {"feature": feature},
+            {"$set": {"feature": feature, "enabled": bool(enabled), "message": message, "updated_at": int(updated_at)}},
+            upsert=True,
+        )
 
 
 class _SQLStore:
@@ -148,6 +170,17 @@ class _SQLStore:
                 )
                 """,
             )
+            self._exec(
+                conn,
+                """
+                CREATE TABLE IF NOT EXISTS feature_flags (
+                    feature TEXT PRIMARY KEY,
+                    enabled INTEGER NOT NULL DEFAULT 1,
+                    message TEXT DEFAULT '',
+                    updated_at BIGINT DEFAULT 0
+                )
+                """,
+            )
             conn.commit()
         finally:
             conn.close()
@@ -192,6 +225,17 @@ class _SQLStore:
                 f"INSERT INTO licenses ({','.join(cols)}) VALUES ({qs})",
                 tuple(packed[c] for c in cols),
             )
+            self._exec(
+                conn,
+                """
+                CREATE TABLE IF NOT EXISTS feature_flags (
+                    feature TEXT PRIMARY KEY,
+                    enabled INTEGER NOT NULL DEFAULT 1,
+                    message TEXT DEFAULT '',
+                    updated_at BIGINT DEFAULT 0
+                )
+                """,
+            )
             conn.commit()
         finally:
             conn.close()
@@ -213,6 +257,17 @@ class _SQLStore:
         conn = self._connect()
         try:
             self._exec(conn, f"UPDATE licenses SET {', '.join(sets)} WHERE key = ?", tuple(vals))
+            self._exec(
+                conn,
+                """
+                CREATE TABLE IF NOT EXISTS feature_flags (
+                    feature TEXT PRIMARY KEY,
+                    enabled INTEGER NOT NULL DEFAULT 1,
+                    message TEXT DEFAULT '',
+                    updated_at BIGINT DEFAULT 0
+                )
+                """,
+            )
             conn.commit()
         finally:
             conn.close()
@@ -243,6 +298,17 @@ class _SQLStore:
                 f"INSERT INTO orders ({','.join(cols)}) VALUES ({qs})",
                 tuple(doc[c] for c in cols),
             )
+            self._exec(
+                conn,
+                """
+                CREATE TABLE IF NOT EXISTS feature_flags (
+                    feature TEXT PRIMARY KEY,
+                    enabled INTEGER NOT NULL DEFAULT 1,
+                    message TEXT DEFAULT '',
+                    updated_at BIGINT DEFAULT 0
+                )
+                """,
+            )
             conn.commit()
         finally:
             conn.close()
@@ -255,6 +321,17 @@ class _SQLStore:
         conn = self._connect()
         try:
             self._exec(conn, f"UPDATE orders SET {', '.join(sets)} WHERE order_code = ?", tuple(vals))
+            self._exec(
+                conn,
+                """
+                CREATE TABLE IF NOT EXISTS feature_flags (
+                    feature TEXT PRIMARY KEY,
+                    enabled INTEGER NOT NULL DEFAULT 1,
+                    message TEXT DEFAULT '',
+                    updated_at BIGINT DEFAULT 0
+                )
+                """,
+            )
             conn.commit()
         finally:
             conn.close()
@@ -264,6 +341,49 @@ class _SQLStore:
         try:
             rows = self._exec(conn, "SELECT * FROM orders ORDER BY created_at DESC LIMIT ?", (int(limit),)).fetchall()
             return [dict(r) for r in rows]
+        finally:
+            conn.close()
+
+    def get_feature_flags(self) -> dict[str, dict[str, Any]]:
+        conn = self._connect()
+        try:
+            rows = self._exec(conn, "SELECT * FROM feature_flags").fetchall()
+            out: dict[str, dict[str, Any]] = {}
+            for r in rows:
+                d = dict(r)
+                f = str(d.get("feature") or "")
+                if f:
+                    out[f] = {
+                        "feature": f,
+                        "enabled": bool(int(d.get("enabled", 1))),
+                        "message": str(d.get("message") or ""),
+                        "updated_at": int(d.get("updated_at") or 0),
+                    }
+            return out
+        finally:
+            conn.close()
+
+    def set_feature_flag(self, feature: str, enabled: bool, message: str, updated_at: int) -> None:
+        conn = self._connect()
+        try:
+            if self.is_pg:
+                self._exec(
+                    conn,
+                    """
+                    INSERT INTO feature_flags (feature, enabled, message, updated_at)
+                    VALUES (?, ?, ?, ?)
+                    ON CONFLICT (feature) DO UPDATE
+                    SET enabled = EXCLUDED.enabled, message = EXCLUDED.message, updated_at = EXCLUDED.updated_at
+                    """,
+                    (feature, 1 if enabled else 0, message, int(updated_at)),
+                )
+            else:
+                self._exec(
+                    conn,
+                    "INSERT OR REPLACE INTO feature_flags (feature, enabled, message, updated_at) VALUES (?, ?, ?, ?)",
+                    (feature, 1 if enabled else 0, message, int(updated_at)),
+                )
+            conn.commit()
         finally:
             conn.close()
 
